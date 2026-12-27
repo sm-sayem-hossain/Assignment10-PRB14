@@ -6,26 +6,37 @@ import { toast } from "sonner";
 import {
   ArrowRight,
   Banknote,
+  Check,
   CreditCard,
   MapPin,
   Phone,
+  Plus,
   ShieldCheck,
   User as UserIcon,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { BangladeshLocationPicker } from "@/components/shared/BangladeshLocationPicker";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { DashboardSkeleton } from "@/components/shared/SkeletonLoaders";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useStoreData } from "@/context/StoreDataContext";
+import {
+  MAX_SAVED_ADDRESSES,
+  getDeliveryChargeByDistrict,
+  getDeliveryZone,
+  getDeliveryZoneLabel,
+} from "@/data/bangladeshLocations";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/utils";
-import type { Order, PaymentMethod } from "@/types";
+import type { Order, PaymentMethod, SavedAddress } from "@/types";
+
+const ADDRESS_LABELS = ["Home", "Office", "Other"] as const;
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { user, isAuthReady } = useAuth();
+  const { user, isAuthReady, saveAddresses } = useAuth();
   const {
     cartItems,
     cartSubtotal,
@@ -35,9 +46,29 @@ export default function CheckoutPage() {
   } = useCart();
   const { validateCoupon } = useStoreData();
 
-  const [customerName, setCustomerName] = useState(() => user?.name || "");
-  const [contactNumber, setContactNumber] = useState(() => user?.phone || "");
-  const [deliveryAddress, setDeliveryAddress] = useState(() => user?.address || "");
+  const savedAddresses = useMemo(() => user?.savedAddresses ?? [], [user?.savedAddresses]);
+  const defaultSaved = useMemo(
+    () => savedAddresses.find((a) => a.isDefault) ?? savedAddresses[0] ?? null,
+    [savedAddresses]
+  );
+
+  const [selectedAddressId, setSelectedAddressId] = useState<string | "new">(
+    () => defaultSaved?.id ?? "new"
+  );
+  const [addressLabel, setAddressLabel] = useState<string>("Home");
+  const [customerName, setCustomerName] = useState(
+    () => defaultSaved?.recipientName || user?.name || ""
+  );
+  const [contactNumber, setContactNumber] = useState(
+    () => defaultSaved?.contactNumber || user?.phone || ""
+  );
+  const [division, setDivision] = useState(() => defaultSaved?.division || "Dhaka");
+  const [district, setDistrict] = useState(() => defaultSaved?.district || "Dhaka");
+  const [thana, setThana] = useState(() => defaultSaved?.thana || "");
+  const [streetAddress, setStreetAddress] = useState(
+    () => defaultSaved?.streetAddress || ""
+  );
+  const [saveAsDefault, setSaveAsDefault] = useState(true);
   const [note, setNote] = useState("");
   const [addressConfirmed, setAddressConfirmed] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("Stripe");
@@ -49,14 +80,57 @@ export default function CheckoutPage() {
     }
   }, [isAuthReady, user, router]);
 
+  const activeSavedAddress = useMemo(() => {
+    if (selectedAddressId === "new") return null;
+    return savedAddresses.find((a) => a.id === selectedAddressId) ?? null;
+  }, [selectedAddressId, savedAddresses]);
+
+  const effectiveDivision = activeSavedAddress?.division ?? division;
+  const effectiveDistrict = activeSavedAddress?.district ?? district;
+  const effectiveThana = activeSavedAddress?.thana ?? thana;
+  const effectiveStreet = activeSavedAddress?.streetAddress ?? streetAddress;
+  const effectiveName = activeSavedAddress?.recipientName ?? customerName;
+  const effectivePhone = activeSavedAddress?.contactNumber ?? contactNumber;
+
   const couponEval = useMemo(() => {
     if (!appliedCouponCode) return { valid: false, discount: 0 };
     return validateCoupon(appliedCouponCode, cartSubtotal);
   }, [appliedCouponCode, cartSubtotal, validateCoupon]);
 
   const discount = couponEval.valid ? couponEval.discount : 0;
-  const deliveryCharge = cartSubtotal >= 1500 || cartSubtotal === 0 ? 0 : 60;
+  const deliveryCharge =
+    cartSubtotal <= 0
+      ? 0
+      : effectiveDistrict
+      ? getDeliveryChargeByDistrict(effectiveDistrict)
+      : 60;
+  const zoneLabel = effectiveDistrict ? getDeliveryZoneLabel(effectiveDistrict) : "Select District";
   const totalAmount = Math.max(0, cartSubtotal - discount + deliveryCharge);
+
+  const canSaveMoreAddresses = savedAddresses.length < MAX_SAVED_ADDRESSES;
+
+  const handleSelectSaved = (addr: SavedAddress) => {
+    setSelectedAddressId(addr.id);
+    setAddressConfirmed(false);
+  };
+
+  const handleStartNewAddress = () => {
+    setSelectedAddressId("new");
+    setAddressLabel(
+      savedAddresses.some((a) => a.label === "Home")
+        ? savedAddresses.some((a) => a.label === "Office")
+          ? "Other"
+          : "Office"
+        : "Home"
+    );
+    setCustomerName(user?.name || "");
+    setContactNumber(user?.phone || "");
+    setDivision("Dhaka");
+    setDistrict("Dhaka");
+    setThana("");
+    setStreetAddress("");
+    setAddressConfirmed(false);
+  };
 
   if (!isAuthReady || !user) {
     return (
@@ -87,19 +161,56 @@ export default function CheckoutPage() {
     );
   }
 
-  const handleConfirmAddress = (e: React.FormEvent) => {
+  const handleConfirmAddress = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!customerName.trim() || !contactNumber.trim() || !deliveryAddress.trim()) {
-      toast.error("Please fill in your name, contact number, and delivery address.");
+
+    if (
+      !effectiveName.trim() ||
+      !effectivePhone.trim() ||
+      !effectiveDivision ||
+      !effectiveDistrict ||
+      !effectiveThana ||
+      !effectiveStreet.trim()
+    ) {
+      toast.error(
+        "Please complete recipient name, phone, division, district, thana, and street address."
+      );
       return;
     }
+
+    if (selectedAddressId === "new" && saveAsDefault && canSaveMoreAddresses) {
+      const newEntry: SavedAddress = {
+        id: `addr-${Date.now()}`,
+        label: addressLabel,
+        recipientName: effectiveName.trim(),
+        contactNumber: effectivePhone.trim(),
+        division: effectiveDivision,
+        district: effectiveDistrict,
+        thana: effectiveThana,
+        streetAddress: effectiveStreet.trim(),
+        isDefault: true,
+      };
+      const nextList: SavedAddress[] = [
+        newEntry,
+        ...savedAddresses.map((a) => ({ ...a, isDefault: false })),
+      ].slice(0, MAX_SAVED_ADDRESSES);
+
+      const savedRes = await saveAddresses(nextList);
+      if (savedRes.ok) {
+        setSelectedAddressId(newEntry.id);
+        toast.success(`Saved "${addressLabel}" as your default address`);
+      }
+    }
+
     setAddressConfirmed(true);
-    toast.success("Delivery address confirmed. Select a payment method.");
+    toast.success(`Delivery confirmed (${getDeliveryZoneLabel(effectiveDistrict)} · ${formatCurrency(getDeliveryChargeByDistrict(effectiveDistrict))})`);
   };
 
   const finalizeOrder = async () => {
     setProcessing(true);
     try {
+      const fullAddress = `${effectiveStreet.trim()}, ${effectiveThana}, ${effectiveDistrict}, ${effectiveDivision}`;
+
       const orderRes = await apiFetch<{
         success?: boolean;
         order?: Order;
@@ -112,9 +223,14 @@ export default function CheckoutPage() {
             quantity,
           })),
           deliveryInfo: {
-            customerName: customerName.trim(),
-            contactNumber: contactNumber.trim(),
-            deliveryAddress: deliveryAddress.trim(),
+            customerName: effectiveName.trim(),
+            contactNumber: effectivePhone.trim(),
+            deliveryAddress: fullAddress,
+            division: effectiveDivision,
+            district: effectiveDistrict,
+            thana: effectiveThana,
+            streetAddress: effectiveStreet.trim(),
+            deliveryZone: getDeliveryZone(effectiveDistrict),
             deliverySlot,
             note: note.trim() || undefined,
           },
@@ -156,7 +272,6 @@ export default function CheckoutPage() {
         const sslRes = await apiFetch<{
           success?: boolean;
           gatewayUrl?: string;
-          mode?: string;
           message?: string;
         }>("/api/payments/sslcommerz/init", {
           method: "POST",
@@ -174,7 +289,6 @@ export default function CheckoutPage() {
         return;
       }
 
-      // Cash on Delivery — confirmed directly in MongoDB
       clearCart();
       setProcessing(false);
       toast.success("Order placed with Cash on Delivery");
@@ -197,103 +311,223 @@ export default function CheckoutPage() {
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#0D110D]">
             Delivery & Checkout
           </h1>
+          <p className="text-xs sm:text-sm text-[#646B64] mt-1.5">
+            Inside Dhaka {formatCurrency(60)} · Outside Dhaka {formatCurrency(120)} · Save up to {MAX_SAVED_ADDRESSES} delivery addresses
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left: Delivery Address + Payment Gateway */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: Delivery + Payment */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Delivery Address Form */}
             <form
               onSubmit={handleConfirmAddress}
               className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#132A17] block mb-1">
                     Step 01
                   </span>
                   <h2 className="text-xl font-semibold text-[#0D110D]">
-                    Delivery Address Details
+                    Delivery Address
                   </h2>
                 </div>
                 {addressConfirmed && (
                   <button
                     type="button"
                     onClick={() => setAddressConfirmed(false)}
-                    className="text-xs font-semibold text-[#132A17] underline cursor-pointer"
+                    className="text-xs font-bold text-[#132A17] hover:underline cursor-pointer"
                   >
-                    Edit Address
+                    Change
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
-                    Customer Name
-                  </label>
-                  <div className="relative">
-                    <UserIcon
-                      size={15}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]"
-                    />
-                    <input
-                      type="text"
-                      required
-                      disabled={addressConfirmed}
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Full recipient name"
-                      className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
-                    />
+              {/* Saved Addresses Picker (up to 3) */}
+              {savedAddresses.length > 0 && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#646B64]">
+                    <span>Saved Addresses ({savedAddresses.length}/{MAX_SAVED_ADDRESSES})</span>
+                    {canSaveMoreAddresses && !addressConfirmed && selectedAddressId !== "new" && (
+                      <button
+                        type="button"
+                        onClick={handleStartNewAddress}
+                        className="inline-flex items-center gap-1 text-[#132A17] hover:underline cursor-pointer normal-case tracking-normal text-xs font-semibold"
+                      >
+                        <Plus size={13} />
+                        <span>Add New Address</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {savedAddresses.map((addr) => {
+                      const active = selectedAddressId === addr.id;
+                      return (
+                        <button
+                          key={addr.id}
+                          type="button"
+                          disabled={addressConfirmed}
+                          onClick={() => handleSelectSaved(addr)}
+                          className={`rounded-2xl p-4 text-left transition-all cursor-pointer disabled:cursor-default ${
+                            active
+                              ? "bg-[#132A17] text-[#FFFFFF]"
+                              : "bg-[#F8F9F5] text-[#0D110D] hover:bg-[#EFF1EB]"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="text-xs font-bold">{addr.label}</span>
+                            <span
+                              className={`text-[10px] font-semibold ${
+                                active ? "text-[#C9DC73]" : "text-[#646B64]"
+                              }`}
+                            >
+                              {addr.isDefault ? "Default" : formatCurrency(getDeliveryChargeByDistrict(addr.district))}
+                            </span>
+                          </div>
+                          <p className={`text-xs font-semibold truncate ${active ? "text-[#FFFFFF]" : "text-[#0D110D]"}`}>
+                            {addr.recipientName} · {addr.contactNumber}
+                          </p>
+                          <p
+                            className={`text-[11px] mt-1 line-clamp-2 leading-relaxed ${
+                              active ? "text-[#D2DED3]" : "text-[#646B64]"
+                            }`}
+                          >
+                            {addr.streetAddress}, {addr.thana}, {addr.district}
+                          </p>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
+              )}
 
-                <div>
-                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
-                    Contact Number
-                  </label>
-                  <div className="relative">
-                    <Phone
-                      size={15}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]"
-                    />
-                    <input
-                      type="tel"
-                      required
-                      disabled={addressConfirmed}
-                      value={contactNumber}
-                      onChange={(e) => setContactNumber(e.target.value)}
-                      placeholder="+880 17XX-XXXXXX"
-                      className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
-                    />
+              {/* New Address Form */}
+              {(selectedAddressId === "new" || savedAddresses.length === 0) && (
+                <div className="space-y-4 pt-1">
+                  {savedAddresses.length > 0 && !addressConfirmed && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-[#0D110D]">
+                        New Delivery Address
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (defaultSaved) setSelectedAddressId(defaultSaved.id);
+                        }}
+                        className="text-xs text-[#646B64] hover:text-[#0D110D] cursor-pointer"
+                      >
+                        Use saved address
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {ADDRESS_LABELS.map((lbl) => (
+                      <button
+                        key={lbl}
+                        type="button"
+                        disabled={addressConfirmed}
+                        onClick={() => setAddressLabel(lbl)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                          addressLabel === lbl
+                            ? "bg-[#132A17] text-[#FFFFFF]"
+                            : "bg-[#F8F9F5] text-[#646B64] hover:text-[#0D110D]"
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
                   </div>
-                </div>
-              </div>
 
-              <div>
-                <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
-                  Delivery Address
-                </label>
-                <div className="relative">
-                  <MapPin
-                    size={15}
-                    className="absolute left-4 top-4 text-[#646B64]"
-                  />
-                  <textarea
-                    rows={2}
-                    required
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                        Recipient Name
+                      </label>
+                      <div className="relative">
+                        <UserIcon size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]" />
+                        <input
+                          type="text"
+                          required
+                          disabled={addressConfirmed}
+                          value={customerName}
+                          onChange={(e) => setCustomerName(e.target.value)}
+                          placeholder="Full name"
+                          className="w-full rounded-2xl bg-[#F8F9F5] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                        Contact Number
+                      </label>
+                      <div className="relative">
+                        <Phone size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]" />
+                        <input
+                          type="tel"
+                          required
+                          disabled={addressConfirmed}
+                          value={contactNumber}
+                          onChange={(e) => setContactNumber(e.target.value)}
+                          placeholder="01XXXXXXXXX"
+                          className="w-full rounded-2xl bg-[#F8F9F5] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <BangladeshLocationPicker
+                    division={division}
+                    district={district}
+                    thana={thana}
                     disabled={addressConfirmed}
-                    value={deliveryAddress}
-                    onChange={(e) => setDeliveryAddress(e.target.value)}
-                    placeholder="House, road, apartment, neighborhood..."
-                    className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                    onChange={(next) => {
+                      setDivision(next.division);
+                      setDistrict(next.district);
+                      setThana(next.thana);
+                    }}
                   />
+
+                  <div>
+                    <label className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                      House / Road / Area Details
+                    </label>
+                    <div className="relative">
+                      <MapPin size={15} className="absolute left-4 top-3.5 text-[#646B64]" />
+                      <textarea
+                        required
+                        rows={2}
+                        disabled={addressConfirmed}
+                        value={streetAddress}
+                        onChange={(e) => setStreetAddress(e.target.value)}
+                        placeholder="House 14, Road 7, Block D..."
+                        className="w-full rounded-2xl bg-[#F8F9F5] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  {canSaveMoreAddresses && !addressConfirmed && (
+                    <label className="inline-flex items-center gap-2.5 text-xs text-[#3F463F] cursor-pointer select-none">
+                      <button
+                        type="button"
+                        onClick={() => setSaveAsDefault((v) => !v)}
+                        className={`w-4.5 h-4.5 rounded-md flex items-center justify-center transition-colors ${
+                          saveAsDefault ? "bg-[#132A17] text-[#FFFFFF]" : "bg-[#E6E8E3]"
+                        }`}
+                        aria-label="Toggle save as default address"
+                      >
+                        {saveAsDefault && <Check size={12} />}
+                      </button>
+                      <span>Save this as my default delivery address</span>
+                    </label>
+                  )}
                 </div>
-              </div>
+              )}
 
               <div>
-                <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+                <label className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
                   Courier Note (Optional)
                 </label>
                 <input
@@ -302,7 +536,7 @@ export default function CheckoutPage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Call upon arrival at the main gate"
-                  className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                  className="w-full rounded-2xl bg-[#F8F9F5] disabled:opacity-70 px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
                 />
               </div>
 
@@ -332,16 +566,16 @@ export default function CheckoutPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     {
-                      id: "SSLCommerz" as const,
-                      label: "SSLCommerz",
-                      detail: "Cards, bKash, Nagad",
-                      icon: ShieldCheck,
-                    },
-                    {
                       id: "Stripe" as const,
                       label: "Stripe Checkout",
                       detail: "Global Debit & Credit",
                       icon: CreditCard,
+                    },
+                    {
+                      id: "SSLCommerz" as const,
+                      label: "SSLCommerz",
+                      detail: "Cards, bKash, Nagad",
+                      icon: ShieldCheck,
                     },
                     {
                       id: "Cash on Delivery" as const,
@@ -360,7 +594,7 @@ export default function CheckoutPage() {
                         className={`p-4 rounded-2xl text-left transition-all cursor-pointer ${
                           active
                             ? "bg-[#132A17] text-[#FFFFFF]"
-                            : "bg-[#FFFFFF] text-[#0D110D] hover:bg-[#FFFFFF]"
+                            : "bg-[#F8F9F5] text-[#0D110D] hover:bg-[#EFF1EB]"
                         }`}
                       >
                         <Icon size={18} className="mb-2.5" />
@@ -377,23 +611,21 @@ export default function CheckoutPage() {
                   })}
                 </div>
 
-                <div className="pt-2 space-y-3">
-                  <button
-                    type="button"
-                    disabled={processing}
-                    onClick={() => void finalizeOrder()}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#0D110D] hover:bg-[#132A17] disabled:opacity-50 text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                  >
-                    <span>
-                      {processing
-                        ? "Processing Order..."
-                        : paymentMethod === "Cash on Delivery"
-                        ? `Place COD Order · ${formatCurrency(totalAmount)}`
-                        : `Pay ${formatCurrency(totalAmount)} via ${paymentMethod}`}
-                    </span>
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  disabled={processing}
+                  onClick={() => void finalizeOrder()}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#0D110D] hover:bg-[#132A17] disabled:opacity-50 text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  <span>
+                    {processing
+                      ? "Processing Order..."
+                      : paymentMethod === "Cash on Delivery"
+                      ? `Place COD Order · ${formatCurrency(totalAmount)}`
+                      : `Pay ${formatCurrency(totalAmount)} via ${paymentMethod}`}
+                  </span>
+                  <ArrowRight size={15} />
+                </button>
               </div>
             )}
           </div>
@@ -439,7 +671,7 @@ export default function CheckoutPage() {
                 </span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-[#A5BDA2]">
+                <div className="flex justify-between text-[#C9DC73]">
                   <span>Coupon Savings</span>
                   <span className="font-mono-tabular">
                     −{formatCurrency(discount)}
@@ -447,9 +679,9 @@ export default function CheckoutPage() {
                 </div>
               )}
               <div className="flex justify-between">
-                <span>Delivery Fee</span>
+                <span>Delivery Fee ({zoneLabel})</span>
                 <span className="font-mono-tabular text-[#FFFFFF]">
-                  {deliveryCharge === 0 ? "Free" : formatCurrency(deliveryCharge)}
+                  {formatCurrency(deliveryCharge)}
                 </span>
               </div>
               <div className="flex justify-between items-baseline pt-3 text-base font-semibold text-[#FFFFFF]">
