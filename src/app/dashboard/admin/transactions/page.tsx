@@ -42,8 +42,8 @@ export default function AdminTransactionsPage() {
                 onClick={() => setStatusFilter(status)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#1E2F20] text-[#FFFFFF]"
-                    : "bg-[#F6F7F6] text-[#59665B] hover:text-[#19221B]"
+                    ? "bg-[#132A17] text-[#FFFFFF]"
+                    : "bg-[#FFFFFF] text-[#646B64] hover:text-[#0D110D]"
                 }`}
               >
                 {status}
@@ -61,10 +61,10 @@ export default function AdminTransactionsPage() {
             onAction={() => setStatusFilter("All")}
           />
         ) : (
-          <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 overflow-x-auto">
+          <div className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#59665B]">
+                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#646B64]">
                   <th className="pb-4 pr-4">Transaction ID</th>
                   <th className="pb-4 pr-4">Order Number</th>
                   <th className="pb-4 pr-4">Customer</th>
@@ -74,40 +74,40 @@ export default function AdminTransactionsPage() {
                   <th className="pb-4">Payment Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E3E5E3]">
+              <tbody className="divide-y divide-[#E6E8E3]">
                 {filtered.map((tx) => (
                   <tr key={tx.id} className="hover:bg-[#FFFFFF]/60 transition-colors">
-                    <td className="py-4 pr-4 font-mono-tabular font-bold text-[#19221B]">
+                    <td className="py-4 pr-4 font-mono-tabular font-bold text-[#0D110D]">
                       {tx.transactionId}
                     </td>
-                    <td className="py-4 pr-4 font-mono-tabular text-[#374439]">
+                    <td className="py-4 pr-4 font-mono-tabular text-[#3F463F]">
                       {tx.orderNumber}
                     </td>
                     <td className="py-4 pr-4 font-semibold">{tx.customerName}</td>
-                    <td className="py-4 pr-4 text-[#59665B]">{tx.method}</td>
+                    <td className="py-4 pr-4 text-[#646B64]">{tx.method}</td>
                     <td className="py-4 pr-4 font-mono-tabular font-semibold">
                       {formatCurrency(tx.amount)}
                     </td>
-                    <td className="py-4 pr-4 text-[#59665B]">
+                    <td className="py-4 pr-4 text-[#646B64]">
                       {new Date(tx.timestamp).toLocaleDateString()}
                     </td>
                     <td className="py-4">
                       <span
                         className={`inline-flex items-center gap-1.5 font-bold ${
                           tx.paymentStatus === "Paid"
-                            ? "text-[#1E2F20]"
+                            ? "text-[#132A17]"
                             : tx.paymentStatus === "Failed"
                             ? "text-[#8C4742]"
-                            : "text-[#4E6B50]"
+                            : "text-[#132A17]"
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
                             tx.paymentStatus === "Paid"
-                              ? "bg-[#1E2F20]"
+                              ? "bg-[#132A17]"
                               : tx.paymentStatus === "Failed"
                               ? "bg-[#8C4742]"
-                              : "bg-[#4E6B50]"
+                              : "bg-[#132A17]"
                           }`}
                         />
                         {tx.paymentStatus}

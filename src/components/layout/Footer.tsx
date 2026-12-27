@@ -36,12 +36,12 @@ export function Footer() {
           className="absolute inset-0 flex flex-col pointer-events-none -bottom-1"
           aria-hidden="true"
         >
-          <div className="h-1/2 w-full bg-[#FFFFFF]" />
-          <div className="h-1/2 w-full bg-[#1E2F20]" />
+          <div className="h-1/2 w-full bg-[#F8F9F5]" />
+          <div className="h-1/2 w-full bg-[#132A17]" />
         </div>
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 md:px-12">
-          <div className="bg-[#1E2F20] rounded-[2rem] sm:rounded-[2.5rem] py-12 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16 shadow-[0_28px_65px_-20px_rgba(20,25,21,0.55)] relative overflow-hidden min-h-[380px] flex flex-col justify-between">
+          <div className="bg-[#132A17] rounded-[2rem] sm:rounded-[2.5rem] py-12 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16 shadow-[0_28px_65px_-20px_rgba(20,25,21,0.55)] relative overflow-hidden min-h-[380px] flex flex-col justify-between">
             <div className="absolute inset-0 pointer-events-auto z-0 opacity-85">
               <BotanicalWaves dotColor="rgba(167, 200, 179, 0.36)" />
             </div>
@@ -74,7 +74,7 @@ export function Footer() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubscribe} className="relative">
-                    <div className="relative flex items-center bg-[#121D14]/70 hover:bg-[#121D14]/85 focus-within:bg-[#121D14] backdrop-blur-xl rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-all duration-300 overflow-hidden h-14">
+                    <div className="relative flex items-center bg-[#0C1C0F]/70 hover:bg-[#0C1C0F]/85 focus-within:bg-[#0C1C0F] backdrop-blur-xl rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-all duration-300 overflow-hidden h-14">
                       <div className="pl-5 pr-2 text-[#8EA090] shrink-0">
                         <Mail size={16} />
                       </div>
@@ -90,7 +90,7 @@ export function Footer() {
                         type="submit"
                         className="group relative h-full rounded-full p-[2.5px] overflow-hidden shrink-0 cursor-pointer active:scale-95 transition-transform"
                       >
-                        <div className="relative h-full bg-[#FFFFFF] text-[#19221B] px-6 sm:px-7 rounded-full flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider hover:bg-[#ECEEED] transition-colors">
+                        <div className="relative h-full bg-[#FFFFFF] text-[#0D110D] px-6 sm:px-7 rounded-full flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider hover:bg-[#F2F3EF] transition-colors">
                           <span>Subscribe</span>
                           <ArrowUpRight
                             size={14}
@@ -105,7 +105,7 @@ export function Footer() {
             </div>
 
             {/* Four Calm Guarantees Inside Banner */}
-            <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 p-4 sm:p-5 mt-10 rounded-2xl bg-[#121D14]/45 backdrop-blur-sm">
+            <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 p-4 sm:p-5 mt-10 rounded-2xl bg-[#0C1C0F]/45 backdrop-blur-sm">
               <div className="flex items-center gap-3">
                 <Leaf className="w-5 h-5 text-[#A5BDA2] shrink-0" />
                 <div>
@@ -156,7 +156,7 @@ export function Footer() {
       </div>
 
       {/* Main 5-Column Directory */}
-      <div className="w-full bg-[#1E2F20] text-[#FFFFFF] pt-12 sm:pt-16 pb-20 md:pb-10 -mt-px">
+      <div className="w-full bg-[#132A17] text-[#FFFFFF] pt-12 sm:pt-16 pb-20 md:pb-10 -mt-px">
         <div className="max-w-[1320px] mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 pb-10">
             {/* Brand Info */}
@@ -190,7 +190,7 @@ export function Footer() {
                 <a
                   href="#"
                   aria-label="Instagram"
-                  className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#C4D1C5] hover:bg-[#1E2F20] hover:text-[#FFFFFF] transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#C4D1C5] hover:bg-[#132A17] hover:text-[#FFFFFF] transition-colors"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
@@ -199,7 +199,7 @@ export function Footer() {
                 <a
                   href="#"
                   aria-label="Facebook"
-                  className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#C4D1C5] hover:bg-[#1E2F20] hover:text-[#FFFFFF] transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#C4D1C5] hover:bg-[#132A17] hover:text-[#FFFFFF] transition-colors"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -208,7 +208,7 @@ export function Footer() {
                 <a
                   href="#"
                   aria-label="X"
-                  className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#C4D1C5] hover:bg-[#1E2F20] hover:text-[#FFFFFF] transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#C4D1C5] hover:bg-[#132A17] hover:text-[#FFFFFF] transition-colors"
                 >
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />

@@ -95,11 +95,11 @@ export default function ManagerAddProductPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-8 rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5"
+          className="lg:col-span-8 rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Product Name
               </label>
               <input
@@ -108,18 +108,18 @@ export default function ManagerAddProductPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Organic Red Bell Peppers"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Grocery Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as GroceryCategory)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -132,19 +132,19 @@ export default function ManagerAddProductPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Store Name
               </label>
               <input
                 type="text"
                 readOnly
                 value={user?.storeName || "GreenValley Harvest"}
-                className="w-full rounded-2xl bg-[#FFFFFF]/65 px-4 py-3 text-sm font-semibold text-[#59665B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF]/65 px-4 py-3 text-sm font-semibold text-[#646B64] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Unit / Weight
               </label>
               <input
@@ -153,14 +153,14 @@ export default function ManagerAddProductPage() {
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
                 placeholder="e.g. 500g, 1 kg, 1 Litre"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Regular Price (৳)
               </label>
               <input
@@ -170,12 +170,12 @@ export default function ManagerAddProductPage() {
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="280"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Discounted Price (Optional)
               </label>
               <input
@@ -184,12 +184,12 @@ export default function ManagerAddProductPage() {
                 value={discountPrice}
                 onChange={(e) => setDiscountPrice(e.target.value)}
                 placeholder="240"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Stock Quantity
               </label>
               <input
@@ -198,14 +198,14 @@ export default function ManagerAddProductPage() {
                 min={0}
                 value={stock}
                 onChange={(e) => setStock(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Product Image URL
               </label>
               <input
@@ -213,16 +213,16 @@ export default function ManagerAddProductPage() {
                 required
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Or Upload Local Image
               </label>
-              <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#ECEEED] px-4 py-3 text-xs font-semibold text-[#19221B] cursor-pointer transition-colors">
-                <ImagePlus size={15} className="text-[#1E2F20]" />
+              <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#F2F3EF] px-4 py-3 text-xs font-semibold text-[#0D110D] cursor-pointer transition-colors">
+                <ImagePlus size={15} className="text-[#132A17]" />
                 <span>Choose Image File</span>
                 <input
                   type="file"
@@ -236,14 +236,14 @@ export default function ManagerAddProductPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                 Harvest Origin
               </label>
               <input
                 type="text"
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
 
@@ -252,16 +252,16 @@ export default function ManagerAddProductPage() {
                 type="checkbox"
                 checked={organic}
                 onChange={(e) => setOrganic(e.target.checked)}
-                className="w-4 h-4 accent-[#1E2F20]"
+                className="w-4 h-4 accent-[#132A17]"
               />
-              <span className="text-xs font-semibold text-[#19221B]">
+              <span className="text-xs font-semibold text-[#0D110D]">
                 Certified Organic Harvest
               </span>
             </label>
           </div>
 
           <div>
-            <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+            <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
               Product Description
             </label>
             <textarea
@@ -270,13 +270,13 @@ export default function ManagerAddProductPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe freshness, tasting notes, and packaging..."
-              className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+              className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 bg-[#19221B] hover:bg-[#1E2F20] text-[#FFFFFF] px-7 py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#0D110D] hover:bg-[#132A17] text-[#FFFFFF] px-7 py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             <Plus size={15} />
             <span>Add Product</span>
@@ -284,7 +284,7 @@ export default function ManagerAddProductPage() {
         </form>
 
         {/* Live Card Preview */}
-        <div className="lg:col-span-4 rounded-[2rem] bg-[#1E2F20] text-[#FFFFFF] p-5 space-y-4">
+        <div className="lg:col-span-4 rounded-[2rem] bg-[#132A17] text-[#FFFFFF] p-5 space-y-4">
           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A5BDA2] block">
             Live Storefront Preview
           </span>

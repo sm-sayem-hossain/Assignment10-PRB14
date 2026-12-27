@@ -37,8 +37,8 @@ export function ProductCard({
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className={`group flex flex-col justify-between transition-all duration-300 ${
         isDark
-          ? "rounded-[1.6rem] p-3 bg-[#1E2F20] hover:bg-[#142116] text-[#FFFFFF]"
-          : "bg-transparent text-[#19221B]"
+          ? "rounded-[1.6rem] p-3 bg-[#132A17] hover:bg-[#0C1C0F] text-[#FFFFFF]"
+          : "bg-transparent text-[#0D110D]"
       }`}
     >
       {/* Frameless Edge-to-Edge Image */}
@@ -67,8 +67,8 @@ export function ProductCard({
           aria-label={favored ? "Remove from wishlist" : "Save to wishlist"}
           className={`absolute top-3 right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer z-10 active:scale-90 ${
             favored
-              ? "bg-[#1E2F20] text-[#FFFFFF] shadow-sm"
-              : "bg-white/90 backdrop-blur-md text-[#19221B] hover:bg-white shadow-sm"
+              ? "bg-[#132A17] text-[#FFFFFF] shadow-sm"
+              : "bg-white/90 backdrop-blur-md text-[#0D110D] hover:bg-white shadow-sm"
           }`}
         >
           <Heart
@@ -94,10 +94,10 @@ export function ProductCard({
                 outOfStock
                   ? "text-[#8C4742]"
                   : lowStock
-                  ? "text-[#4E6B50]"
+                  ? "text-[#132A17]"
                   : isDark
                   ? "text-[#A5BDA2]"
-                  : "text-[#1E2F20]"
+                  : "text-[#132A17]"
               }`}
             >
               <span
@@ -105,10 +105,10 @@ export function ProductCard({
                   outOfStock
                     ? "bg-[#8C4742]"
                     : lowStock
-                    ? "bg-[#4E6B50]"
+                    ? "bg-[#132A17]"
                     : isDark
                     ? "bg-[#A5BDA2]"
-                    : "bg-[#1E2F20]"
+                    : "bg-[#132A17]"
                 }`}
               />
               {outOfStock ? "Sold Out" : lowStock ? `${product.stock} left` : "Fresh"}
@@ -120,7 +120,7 @@ export function ProductCard({
               className={`text-sm sm:text-[15px] font-medium leading-snug line-clamp-1 transition-colors ${
                 isDark
                   ? "text-[#FFFFFF] group-hover:text-[#D8E3D9]"
-                  : "text-[#19221B] group-hover:text-[#1E2F20]"
+                  : "text-[#0D110D] group-hover:text-[#132A17]"
               }`}
             >
               {product.name}
@@ -138,7 +138,7 @@ export function ProductCard({
             {discountPct > 0 && (
               <span
                 className={`text-[11px] font-medium ${
-                  isDark ? "text-[#A5BDA2]" : "text-[#4E6B50]"
+                  isDark ? "text-[#A5BDA2]" : "text-[#132A17]"
                 }`}
               >
                 · Save {discountPct}%
@@ -152,7 +152,7 @@ export function ProductCard({
           <div className="flex items-baseline gap-2">
             <span
               className={`font-mono-tabular text-lg font-semibold tracking-tight ${
-                isDark ? "text-[#FFFFFF]" : "text-[#19221B]"
+                isDark ? "text-[#FFFFFF]" : "text-[#0D110D]"
               }`}
             >
               {formatCurrency(activePrice)}
@@ -176,7 +176,7 @@ export function ProductCard({
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                   isDark
                     ? "bg-[#273B29] text-[#FFFFFF] hover:bg-[#314734]"
-                    : "bg-[#F4F5F3] text-[#19221B] hover:bg-[#E7E9E6]"
+                    : "bg-[#F4F5F3] text-[#0D110D] hover:bg-[#E7E9E6]"
                 }`}
               >
                 <ArrowUpRight size={15} />
@@ -193,10 +193,10 @@ export function ProductCard({
               aria-label={`Add ${product.name} to basket`}
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 ${
                 outOfStock
-                  ? "opacity-40 cursor-not-allowed bg-[#59665B]/20 text-[#9FB0A1]"
+                  ? "opacity-40 cursor-not-allowed bg-[#646B64]/20 text-[#9FB0A1]"
                   : isDark
-                  ? "bg-[#FFFFFF] text-[#19221B] hover:bg-[#ECEEED] cursor-pointer"
-                  : "bg-[#1E2F20] text-[#FFFFFF] hover:bg-[#142116] cursor-pointer"
+                  ? "bg-[#FFFFFF] text-[#0D110D] hover:bg-[#F2F3EF] cursor-pointer"
+                  : "bg-[#132A17] text-[#FFFFFF] hover:bg-[#0C1C0F] cursor-pointer"
               }`}
             >
               <ShoppingBag size={14} strokeWidth={2} />

@@ -66,8 +66,8 @@ export default function ManagerOverviewPage() {
     const low = storeProducts.filter((p) => p.stock > 0 && p.stock <= 6).length;
     const empty = storeProducts.filter((p) => p.stock <= 0).length;
     return [
-      { label: "Healthy Stock", value: healthy, color: "#1E2F20" },
-      { label: "Low Stock (1–6)", value: low, color: "#4E6B50" },
+      { label: "Healthy Stock", value: healthy, color: "#132A17" },
+      { label: "Low Stock (1–6)", value: low, color: "#132A17" },
       { label: "Out of Stock", value: empty, color: "#B6C5B4" },
     ];
   }, [storeProducts]);
@@ -98,17 +98,17 @@ export default function ManagerOverviewPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#F6F7F6] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                className="rounded-[1.75rem] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#59665B]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#646B64]">
                     {stat.label}
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#1E2F20] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#132A17] flex items-center justify-center">
                     <Icon size={15} />
                   </div>
                 </div>
-                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-[#19221B]">
+                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-[#0D110D]">
                   {stat.value}
                 </span>
               </div>

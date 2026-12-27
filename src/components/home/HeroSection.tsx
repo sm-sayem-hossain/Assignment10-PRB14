@@ -1,324 +1,412 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Heart, Search, ShoppingBag } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Play,
+  Search,
+  ShoppingBag,
+} from "lucide-react";
+import { useStoreData } from "@/context/StoreDataContext";
 import { useCart } from "@/context/CartContext";
-import { useWishlist } from "@/context/WishlistContext";
-
-const FIXED_HERO_BACKDROP =
-  "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1800&auto=format&fit=crop&q=80";
+import { formatCurrency } from "@/lib/utils";
+import type { GroceryCategory } from "@/types";
 
 const HERO_SLIDES = [
   {
     id: 1,
-    titleTop: "Enjoy",
-    titleBottom: "Fresh",
-    subtitle: "Groceries for you",
-    description:
-      "Add a touch of natural freshness and flavor to your kitchen! Our farm-direct produce is picked before sunrise, chilled within the hour, and delivered straight from trusted neighborhood grocers.",
-    caption: "Connect with harvest",
-    outlineCta: { label: "Explore Catalogue", href: "/shop" },
-    filledCta: { label: "Fresh Offers", href: "/#offers" },
-    cardImage:
-      "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&auto=format&fit=crop&q=85",
-    backdropImage:
-      "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1800&auto=format&fit=crop&q=80",
+    titleLine1: "Freshness for a",
+    titleLine2: "healthier kitchen.",
+    subtitle:
+      "The simplest way to stock your kitchen with dawn-harvested produce, pasture dairy, and artisan pantry staples.",
+    tag: "greenvalley-harvest",
+    rating: "4.9",
+    soldLabel: "180+ sold",
+    backdrop:
+      "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1400&auto=format&fit=crop&q=80",
+    spotlightImage:
+      "https://images.unsplash.com/photo-1601039641847-7857b994d704?w=700&auto=format&fit=crop&q=85",
+    spotlightName: "Hass Avocados",
+    ctaHref: "/shop?category=Fresh+Produce",
   },
   {
     id: 2,
-    titleTop: "Artisan",
-    titleBottom: "Pantry",
-    subtitle: "Single-origin staples",
-    description:
-      "Discover cold-pressed olive oils, raw Sundarbans wildflower honey, stone-milled grains, and aged Chinigura rice curated directly from independent neighborhood producers.",
-    caption: "Artisan Pantry Studio",
-    outlineCta: { label: "Shop Pantry", href: "/shop?category=Pantry+Essentials" },
-    filledCta: { label: "View Stores", href: "/#partner-stores" },
-    cardImage:
-      "https://images.unsplash.com/photo-1506617564039-2f3b650b7010?w=900&auto=format&fit=crop&q=85",
-    backdropImage:
-      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1800&auto=format&fit=crop&q=80",
+    titleLine1: "Artisan staples",
+    titleLine2: "crafted locally.",
+    subtitle:
+      "Cold-pressed olive oils, raw Sundarbans honey, and aged aromatic rice sourced directly from independent pantries.",
+    tag: "artisan-pantry",
+    rating: "4.8",
+    soldLabel: "120+ sold",
+    backdrop:
+      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1400&auto=format&fit=crop&q=80",
+    spotlightImage:
+      "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=700&auto=format&fit=crop&q=85",
+    spotlightName: "Wildflower Honey",
+    ctaHref: "/shop?category=Pantry+Essentials",
   },
   {
     id: 3,
-    titleTop: "Morning",
-    titleBottom: "Dairy",
-    subtitle: "Chilled every dawn",
-    description:
-      "Glass-bottled grass-fed A2 milk, free-range heritage eggs, and slow-fermented stone hearth sourdough routed through constant 4°C neighborhood hubs every morning.",
-    caption: "Coastal Fresh & Dairy",
-    outlineCta: { label: "Shop Dairy", href: "/shop?category=Dairy+%26+Eggs" },
-    filledCta: { label: "Open Basket", href: "/cart" },
-    cardImage:
-      "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=900&auto=format&fit=crop&q=85",
-    backdropImage:
-      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1800&auto=format&fit=crop&q=80",
+    titleLine1: "Morning dairy",
+    titleLine2: "chilled every dawn.",
+    subtitle:
+      "Grass-fed A2 glass-bottled milk, free-range heritage eggs, and crusty sourdough routed at constant 4°C.",
+    tag: "coastal-fresh-dairy",
+    rating: "4.9",
+    soldLabel: "210+ sold",
+    backdrop:
+      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1400&auto=format&fit=crop&q=80",
+    spotlightImage:
+      "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700&auto=format&fit=crop&q=85",
+    spotlightName: "Grass-Fed Whole Milk",
+    ctaHref: "/shop?category=Dairy+%26+Eggs",
   },
 ];
 
+const QUICK_CATEGORIES: Array<{ label: string; value: "All" | GroceryCategory }> = [
+  { label: "All", value: "All" },
+  { label: "Produce", value: "Fresh Produce" },
+  { label: "Dairy", value: "Dairy & Eggs" },
+  { label: "Pantry", value: "Pantry Essentials" },
+  { label: "Bakery", value: "Bakery & Grains" },
+];
+
 export function HeroSection() {
-  const { user, isAuthReady, getDashboardPath } = useAuth();
-  const { cartCount } = useCart();
-  const { wishlistCount } = useWishlist();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const router = useRouter();
+  const { products } = useStoreData();
+  const { addToCart } = useCart();
+
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState<"All" | GroceryCategory>("All");
+  const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5600);
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
     return () => clearInterval(timer);
   }, []);
 
-  const slide = HERO_SLIDES[activeIndex];
+  const slide = HERO_SLIDES[activeSlide];
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
+  const showcasedProducts = useMemo(() => {
+    const q = searchText.trim().toLowerCase();
+    return products
+      .filter((p) => {
+        if (selectedCategory !== "All" && p.category !== selectedCategory) return false;
+        if (q && !`${p.name} ${p.category} ${p.storeName}`.toLowerCase().includes(q)) {
+          return false;
+        }
+        return true;
+      })
+      .slice(0, 4);
+  }, [products, selectedCategory, searchText]);
 
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchText.trim()) {
+      router.push(`/shop?category=${encodeURIComponent(selectedCategory)}`);
+    }
   };
 
   return (
-    <section className="w-full">
-      {/* 1. EXACT PROPORTIONAL FROSTED BOTANICAL HERO (FIXED BACKDROP) */}
-      <div className="gb-hero bg-[#142116]">
-        <div className="absolute inset-0">
-          <Image
-            src={FIXED_HERO_BACKDROP}
-            alt="Fresh botanical background"
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-        </div>
-
-        <div className="gb-hero-wrap">
-          <div className="gb-hero-panel">
-            {/* Single Primary Hero Navigation (Top bar only appears after scrolling past hero) */}
-            <nav className="gb-hero-nav">
-              <Link href="/" className="font-semibold">
-                HOME
-              </Link>
-              <Link href="/shop">SHOP</Link>
-              <Link href="/#offers">OFFERS</Link>
-              <Link href="/#partner-stores">STORES</Link>
-              {isAuthReady && user ? (
-                <Link href={getDashboardPath()}>DASHBOARD</Link>
-              ) : (
-                <>
-                  <Link href="/login">LOGIN</Link>
-                  <Link href="/register">REGISTER</Link>
-                </>
-              )}
-              <div className="flex items-center gap-[10px]">
-                <Link href="/shop" aria-label="Search groceries">
-                  <Search size={13} strokeWidth={1.6} />
-                </Link>
-                <Link href="/wishlist" aria-label="Wishlist" className="relative">
-                  <Heart size={13} strokeWidth={1.6} />
-                  {wishlistCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 text-[8px] font-bold">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </Link>
-                <Link href="/cart" aria-label="Shopping basket" className="relative">
-                  <ShoppingBag size={13} strokeWidth={1.6} />
-                  {cartCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 text-[8px] font-bold">
-                      {cartCount}
-                    </span>
-                  )}
-                </Link>
-              </div>
-            </nav>
-
-            {/* Square Overlapping Product/Produce Photo */}
-            <div
-              className="gb-hero-abs gb-hero-photo bg-[#1E2F20]"
-              style={{ "--x": 62, "--y": 86 } as React.CSSProperties}
-            >
+    <section className="w-full overflow-x-clip">
+      {/* 1. UPPER CRISP IVORY-WHITE HERO SHEET */}
+      <div className="relative z-10 bg-[#F8F9F5] rounded-b-[2.5rem] sm:rounded-b-[3rem] pt-10 sm:pt-14 pb-16 sm:pb-20">
+        <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            {/* Left Copy & Metrics */}
+            <div className="lg:col-span-5 space-y-6">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={slide.cardImage}
-                  initial={{ opacity: 0.35 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0.35 }}
-                  transition={{ duration: 0.45 }}
-                  className="relative w-full h-full"
+                  key={slide.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35 }}
+                  className="space-y-4"
                 >
+                  <h1 className="text-4xl sm:text-5xl lg:text-[3.45rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#0D110D]">
+                    {slide.titleLine1}
+                    <br />
+                    {slide.titleLine2}
+                  </h1>
+                  <p className="text-sm text-[#646B64] leading-relaxed max-w-sm">
+                    {slide.subtitle}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* CTA Buttons matching reference */}
+              <div className="flex flex-wrap items-center gap-5 pt-1">
+                <Link
+                  href={slide.ctaHref}
+                  className="inline-flex items-center justify-center rounded-xl bg-[#0D110D] hover:bg-[#132A17] text-white px-7 py-3 text-xs font-medium transition-colors"
+                >
+                  Shop now
+                </Link>
+                <a
+                  href="#freshness-craft"
+                  className="inline-flex items-center gap-2.5 text-xs font-medium text-[#0D110D] hover:opacity-70 transition-opacity"
+                >
+                  <span>How it works</span>
+                  <span className="w-7 h-7 rounded-full border border-[#0D110D]/25 flex items-center justify-center">
+                    <Play size={11} className="fill-[#0D110D] ml-0.5" />
+                  </span>
+                </a>
+              </div>
+
+              {/* Clean Stats Row */}
+              <div className="flex items-center gap-10 pt-6 sm:pt-8">
+                <div>
+                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D]">
+                    {products.length}+
+                  </p>
+                  <p className="text-xs text-[#646B64] mt-0.5">
+                    Fresh items daily
+                  </p>
+                </div>
+                <div>
+                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D]">
+                    45m
+                  </p>
+                  <p className="text-xs text-[#646B64] mt-0.5">
+                    Cold-chain dispatch
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Botanical Backdrop + Overlapping Spotlight Product Card */}
+            <div className="lg:col-span-7 flex flex-col items-end">
+              <div className="relative w-full max-w-[600px] pt-10 sm:pt-12 pb-6">
+                {/* Dark Lush Leaf Backdrop Card */}
+                <div className="relative w-full h-[270px] sm:h-[310px] rounded-[2rem] overflow-hidden bg-[#132A17]">
                   <Image
-                    src={slide.cardImage}
-                    alt={slide.subtitle}
+                    src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1400&auto=format&fit=crop&q=80"
+                    alt="Deep green botanical background"
                     fill
                     priority
                     className="object-cover"
-                    sizes="360px"
+                    sizes="(max-width: 1024px) 100vw, 600px"
                   />
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                  {/* Subtle Editorial Vertical Hairlines */}
+                  <div
+                    className="absolute inset-y-0 left-10 flex gap-3 pointer-events-none opacity-20"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <span key={i} className="w-px h-full bg-white" />
+                    ))}
+                  </div>
+                  <div className="absolute inset-0 bg-[#0C1C0F]/25" />
 
-            {/* Bold Stacked Headline */}
-            <AnimatePresence mode="wait">
-              <motion.h1
-                key={slide.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.35 }}
-                className="gb-hero-abs gb-hero-h1"
-                style={{ "--x": 592, "--y": 102 } as React.CSSProperties}
-              >
-                {slide.titleTop}
-                <br />
-                {slide.titleBottom}
-              </motion.h1>
-            </AnimatePresence>
+                  {/* Bottom-Left Frosted Tag */}
+                  <div className="absolute bottom-5 left-5 sm:left-7 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-medium">
+                    <span>{slide.tag}</span>
+                    <span className="w-2 h-2 rounded-full bg-white" />
+                  </div>
+                </div>
 
-            {/* Subtitle + Hairline + Copy */}
-            <div
-              className="gb-hero-abs"
-              style={{ "--x": 318, "--y": 204 } as React.CSSProperties}
-            >
-              <h2 className="gb-hero-h2">{slide.subtitle}</h2>
-              <p className="gb-hero-copy">{slide.description}</p>
-            </div>
+                {/* Overlapping White-Framed Spotlight Product Card */}
+                <div className="absolute top-0 right-5 sm:right-12 w-[180px] sm:w-[215px]">
+                  <div className="rounded-[2rem] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(13,17,13,0.32)]">
+                    <div className="relative h-[175px] sm:h-[205px] rounded-[1.5rem] overflow-hidden bg-[#0A0F0B]">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={slide.spotlightImage}
+                          initial={{ opacity: 0.35, scale: 1.05 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0.35 }}
+                          transition={{ duration: 0.4 }}
+                          className="relative w-full h-full"
+                        >
+                          <Image
+                            src={slide.spotlightImage}
+                            alt={slide.spotlightName}
+                            fill
+                            priority
+                            className="object-cover"
+                            sizes="215px"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                    <div className="py-3 text-center">
+                      <p className="text-xs font-semibold text-[#0D110D]">
+                        {slide.soldLabel}
+                      </p>
+                      <p className="text-[10px] text-[#646B64] truncate px-2">
+                        {slide.spotlightName}
+                      </p>
+                    </div>
+                  </div>
 
-            {/* Bottom CTA Row */}
-            <div
-              className="gb-hero-abs gb-hero-cta"
-              style={{ "--x": 28, "--y": 368 } as React.CSSProperties}
-            >
-              <span>{slide.caption}</span>
-              <Link className="gb-hero-btn" href={slide.outlineCta.href}>
-                {slide.outlineCta.label}
-              </Link>
-              <Link
-                className="gb-hero-btn gb-hero-btn-fill"
-                href={slide.filledCta.href}
-              >
-                {slide.filledCta.label}
-              </Link>
-            </div>
+                  {/* Single Signature Lime-Chartreuse Rating Circle */}
+                  <div className="absolute -left-5 bottom-11 w-11 h-11 rounded-full bg-[#D2DF57] text-[#0D110D] flex items-center justify-center text-xs font-semibold shadow-md">
+                    {slide.rating}
+                  </div>
+                </div>
+              </div>
 
-            {/* Subtle 3-Slide Navigation Controls */}
-            <div className="gb-hero-controls">
-              <span className="font-mono-tabular text-[11px] opacity-75 mr-1">
-                0{activeIndex + 1} / 0{HERO_SLIDES.length}
-              </span>
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous slide"
-                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#F6F7F6] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ArrowLeft size={13} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next slide"
-                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#F6F7F6] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ArrowRight size={13} />
-              </button>
+              {/* Minimal 3-Slide Controls */}
+              <div className="flex items-center gap-2.5 pr-2">
+                <span className="font-mono-tabular text-[11px] text-[#646B64] mr-1">
+                  0{activeSlide + 1} / 0{HERO_SLIDES.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlide(
+                      (p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                    )
+                  }
+                  aria-label="Previous slide"
+                  className="w-8 h-8 rounded-full border border-[#DCE0D8] hover:bg-[#0D110D] hover:text-white hover:border-[#0D110D] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ArrowLeft size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlide((p) => (p + 1) % HERO_SLIDES.length)
+                  }
+                  aria-label="Next slide"
+                  className="w-8 h-8 rounded-full border border-[#DCE0D8] hover:bg-[#0D110D] hover:text-white hover:border-[#0D110D] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ArrowRight size={13} />
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 2. EDITORIAL MARKET TICKET & ABOUT SECTION */}
-      <div
-        id="about-greenbasket"
-        className="relative z-20 -mt-10 rounded-t-[2.4rem] bg-[#FFFFFF] w-full pt-12 sm:pt-16 pb-10 scroll-mt-24"
-      >
-        <div className="w-full max-w-[1320px] mx-auto px-5 md:px-12">
-          <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-4 -mb-6 sm:-mb-9">
-            <div>
-              <p className="text-xs sm:text-sm font-normal uppercase tracking-[0.14em] text-[#19221B] mb-1">
-                You Got a Ticket to the
-              </p>
-              <h2 className="inline-block bg-[#FFFFFF] pr-5 pb-2 rounded-br-2xl text-3xl sm:text-5xl md:text-[3.4rem] font-medium uppercase tracking-[0.04em] text-[#19221B] leading-[1.04]">
-                GreenBasket Market
-              </h2>
-            </div>
-            <span className="text-xs font-medium text-[#59665B] pt-1">
-              Enjoy Freshness
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14 sm:mb-16">
-            <div className="md:col-span-5">
-              <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#F6F7F6]">
-                <Image
-                  src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&auto=format&fit=crop&q=85"
-                  alt="Fresh green organic leaves and vegetables"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 42vw"
-                />
-              </div>
+      {/* 2. LOWER CURVED DEEP FOREST "SHOP NOW" BAND */}
+      <div className="bg-[#132A17] text-white -mt-12 pt-20 sm:pt-24 pb-16 sm:pb-20">
+        <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
+          {/* Top Category Pills + Dark Rounded Search Bar */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div className="flex flex-wrap items-center gap-2">
+              {QUICK_CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat.value;
+                return (
+                  <button
+                    key={cat.label}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.value)}
+                    className={`px-5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                      active
+                        ? "bg-white text-[#132A17]"
+                        : "border border-white/25 text-white/90 hover:border-white/60"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="md:col-span-7 relative md:pl-12">
-              <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#F6F7F6]">
-                <Image
-                  src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1100&auto=format&fit=crop&q=85"
-                  alt="Handpicked fresh grocery harvest"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 58vw"
-                />
-              </div>
-
-              <div className="hidden sm:block absolute left-2 bottom-4 bg-[#FFFFFF] px-4 py-2.5 rounded-tr-2xl">
-                <p className="text-base sm:text-xl font-normal uppercase tracking-[0.06em] leading-[1.1] text-[#19221B] text-right">
-                  Taste
-                  <span className="block">The</span>
-                  <span className="block">World of</span>
-                  <span className="block font-semibold text-[#1E2F20]">Harvest</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#F6F7F6] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em]">
-              About GreenBasket
-            </span>
-            <p className="text-xl sm:text-2xl font-normal text-[#19221B] leading-[1.42] tracking-tight max-w-xl">
-              We connect modern households directly with trusted local grocers, morning farms, and chilled artisan pantries.
-            </p>
-          </div>
-
-          <div className="lg:col-span-6 lg:pl-12 space-y-6 pt-1">
-            <div className="flex justify-end">
-              <span className="text-xs font-medium text-[#59665B]">
-                Direct Harvest Collective
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-[#59665B] leading-relaxed max-w-md">
-              Every order is hand-packed by partner store managers and routed through insulated 45-minute delivery windows so leafy greens, dairy, and bakery drops arrive exactly as picked.
-            </p>
-            <Link
-              href="/shop"
-              className="group inline-flex items-center gap-4 bg-[#1E2F20] hover:bg-[#142116] text-white pl-5 pr-1.5 py-1.5 rounded-full text-xs font-medium uppercase tracking-wider transition-colors"
+            <form
+              onSubmit={handleSearchSubmit}
+              className="relative flex items-center w-full md:w-[270px] rounded-xl bg-[#0C1C0F] border border-white/20 overflow-hidden"
             >
-              <span>Explore Shop</span>
-              <span className="w-7 h-7 rounded-full bg-white text-[#19221B] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRight size={14} />
-              </span>
-            </Link>
+              <input
+                type="text"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                placeholder="Search"
+                className="w-full bg-transparent pl-4 pr-11 py-2.5 text-xs text-white placeholder:text-white/55 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Search groceries"
+                className="absolute right-1 w-8 h-8 rounded-lg bg-white text-[#0D110D] flex items-center justify-center hover:bg-[#D2DF57] transition-colors cursor-pointer"
+              >
+                <Search size={14} />
+              </button>
+            </form>
           </div>
-        </div>
+
+          {/* Shop Now Label + 4 Crisp White Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-2 pt-2 space-y-2.5">
+              <h2 className="text-2xl font-medium tracking-tight text-white">
+                Shop now
+              </h2>
+              <p className="text-xs text-white/70 leading-relaxed max-w-[180px]">
+                Discover fresh seasonal essentials picked daily for your kitchen.
+              </p>
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D2DF57] hover:underline pt-1"
+              >
+                <span>View all ({products.length})</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+              {showcasedProducts.length === 0 ? (
+                <div className="col-span-full rounded-[1.6rem] bg-[#0C1C0F] py-12 text-center text-xs text-white/75">
+                  No groceries matched &ldquo;{searchText}&rdquo;. Clear search to view all items.
+                </div>
+              ) : (
+                showcasedProducts.map((product) => {
+                  const activePrice = product.discountPrice ?? product.price;
+                  return (
+                    <div
+                      key={product.id}
+                      className="group relative bg-white text-[#0D110D] rounded-[1.6rem] p-3.5 pt-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+                    >
+                      {/* Top Row: Price Left + Floating Cart Button Right */}
+                      <div className="flex items-start justify-between mb-3">
+                        <span className="font-mono-tabular text-base font-semibold text-[#0D110D]">
+                          {formatCurrency(activePrice)}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={product.stock <= 0}
+                          onClick={() => addToCart(product, 1)}
+                          aria-label={`Add ${product.name} to basket`}
+                          className="w-9 h-9 -mt-1 -mr-1 rounded-full bg-[#F8F9F5] hover:bg-[#132A17] hover:text-white text-[#0D110D] shadow-sm flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
+                        >
+                          <ShoppingBag size={14} />
+                        </button>
+                      </div>
+
+                      <Link
+                        href={`/shop/${product.id}`}
+                        className="relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden bg-[#F8F9F5] block mb-3"
+                      >
+                        <Image
+                          src={product.image}
+                          alt={product.name}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          sizes="(max-width: 768px) 50vw, 220px"
+                        />
+                      </Link>
+
+                      <Link href={`/shop/${product.id}`}>
+                        <h3 className="text-xs sm:text-sm font-medium text-[#0D110D] line-clamp-1 group-hover:text-[#132A17]">
+                          {product.name}
+                        </h3>
+                        <p className="text-[11px] text-[#646B64] truncate mt-0.5">
+                          {product.unit} · {product.storeName}
+                        </p>
+                      </Link>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

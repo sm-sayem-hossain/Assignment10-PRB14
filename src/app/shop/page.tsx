@@ -6,7 +6,7 @@ import { ProductGridSkeleton } from "@/components/shared/SkeletonLoaders";
 
 export default function ShopPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#19221B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F9F5] text-[#0D110D]">
       <Navbar />
       <main className="flex-1">
         <Suspense

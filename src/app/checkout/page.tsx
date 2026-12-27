@@ -59,7 +59,7 @@ export default function CheckoutPage() {
 
   if (!isAuthReady || !user) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
+      <div className="min-h-screen flex flex-col bg-[#F8F9F5]">
         <Navbar />
         <main className="flex-1 max-w-[1200px] w-full mx-auto px-5 py-14">
           <DashboardSkeleton />
@@ -70,7 +70,7 @@ export default function CheckoutPage() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
+      <div className="min-h-screen flex flex-col bg-[#F8F9F5]">
         <Navbar />
         <main className="flex-1 max-w-[1000px] w-full mx-auto px-5 py-16">
           <EmptyState
@@ -145,15 +145,15 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#19221B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F9F5] text-[#0D110D]">
       <Navbar />
 
       <main className="flex-1 w-full max-w-[1220px] mx-auto px-5 md:px-10 py-10 sm:py-14">
         <div className="mb-8 sm:mb-10">
-          <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#59665B] block mb-2">
+          <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#646B64] block mb-2">
             Step-by-Step Fulfillment
           </span>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#19221B]">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#0D110D]">
             Delivery & Checkout
           </h1>
         </div>
@@ -164,14 +164,14 @@ export default function CheckoutPage() {
             {/* Delivery Address Form */}
             <form
               onSubmit={handleConfirmAddress}
-              className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5"
+              className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1E2F20] block mb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#132A17] block mb-1">
                     Step 01
                   </span>
-                  <h2 className="text-xl font-semibold text-[#19221B]">
+                  <h2 className="text-xl font-semibold text-[#0D110D]">
                     Delivery Address Details
                   </h2>
                 </div>
@@ -179,7 +179,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setAddressConfirmed(false)}
-                    className="text-xs font-semibold text-[#1E2F20] underline cursor-pointer"
+                    className="text-xs font-semibold text-[#132A17] underline cursor-pointer"
                   >
                     Edit Address
                   </button>
@@ -188,13 +188,13 @@ export default function CheckoutPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                     Customer Name
                   </label>
                   <div className="relative">
                     <UserIcon
                       size={15}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6D7A6F]"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]"
                     />
                     <input
                       type="text"
@@ -203,19 +203,19 @@ export default function CheckoutPage() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Full recipient name"
-                      className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                      className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                     Contact Number
                   </label>
                   <div className="relative">
                     <Phone
                       size={15}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6D7A6F]"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]"
                     />
                     <input
                       type="tel"
@@ -224,20 +224,20 @@ export default function CheckoutPage() {
                       value={contactNumber}
                       onChange={(e) => setContactNumber(e.target.value)}
                       placeholder="+880 17XX-XXXXXX"
-                      className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                      className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+                <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                   Delivery Address
                 </label>
                 <div className="relative">
                   <MapPin
                     size={15}
-                    className="absolute left-4 top-4 text-[#6D7A6F]"
+                    className="absolute left-4 top-4 text-[#646B64]"
                   />
                   <textarea
                     rows={2}
@@ -246,13 +246,13 @@ export default function CheckoutPage() {
                     value={deliveryAddress}
                     onChange={(e) => setDeliveryAddress(e.target.value)}
                     placeholder="House, road, apartment, neighborhood..."
-                    className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                    className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
+                <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
                   Courier Note (Optional)
                 </label>
                 <input
@@ -261,14 +261,14 @@ export default function CheckoutPage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Call upon arrival at the main gate"
-                  className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                  className="w-full rounded-2xl bg-[#FFFFFF] disabled:opacity-70 px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
                 />
               </div>
 
               {!addressConfirmed && (
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-[#19221B] hover:bg-[#1E2F20] text-[#FFFFFF] px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#0D110D] hover:bg-[#132A17] text-[#FFFFFF] px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <span>Continue to Payment</span>
                   <ArrowRight size={14} />
@@ -278,12 +278,12 @@ export default function CheckoutPage() {
 
             {/* Step 02: Payment Selection */}
             {addressConfirmed && (
-              <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5">
+              <div className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 space-y-5">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1E2F20] block mb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#132A17] block mb-1">
                     Step 02
                   </span>
-                  <h2 className="text-xl font-semibold text-[#19221B]">
+                  <h2 className="text-xl font-semibold text-[#0D110D]">
                     Select Payment Method
                   </h2>
                 </div>
@@ -318,15 +318,15 @@ export default function CheckoutPage() {
                         onClick={() => setPaymentMethod(method.id)}
                         className={`p-4 rounded-2xl text-left transition-all cursor-pointer ${
                           active
-                            ? "bg-[#1E2F20] text-[#FFFFFF]"
-                            : "bg-[#FFFFFF] text-[#19221B] hover:bg-[#FFFFFF]"
+                            ? "bg-[#132A17] text-[#FFFFFF]"
+                            : "bg-[#FFFFFF] text-[#0D110D] hover:bg-[#FFFFFF]"
                         }`}
                       >
                         <Icon size={18} className="mb-2.5" />
                         <p className="text-xs font-bold">{method.label}</p>
                         <p
                           className={`text-[11px] mt-0.5 ${
-                            active ? "text-[#D2DED3]" : "text-[#59665B]"
+                            active ? "text-[#D2DED3]" : "text-[#646B64]"
                           }`}
                         >
                           {method.detail}
@@ -341,7 +341,7 @@ export default function CheckoutPage() {
                     type="button"
                     disabled={processing}
                     onClick={() => finalizeOrder("success")}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#19221B] hover:bg-[#1E2F20] disabled:opacity-50 text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#0D110D] hover:bg-[#132A17] disabled:opacity-50 text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     <span>
                       {processing
@@ -354,7 +354,7 @@ export default function CheckoutPage() {
                   </button>
 
                   {paymentMethod !== "Cash on Delivery" && (
-                    <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#59665B] pt-1">
+                    <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#646B64] pt-1">
                       <button
                         type="button"
                         disabled={processing}
@@ -367,7 +367,7 @@ export default function CheckoutPage() {
                         type="button"
                         disabled={processing}
                         onClick={() => finalizeOrder("cancel")}
-                        className="hover:text-[#19221B] underline cursor-pointer"
+                        className="hover:text-[#0D110D] underline cursor-pointer"
                       >
                         Test Cancelled Payment Route
                       </button>
@@ -379,7 +379,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Right: Order Summary */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-28 rounded-[2rem] bg-[#1E2F20] text-[#FFFFFF] p-6 sm:p-8 space-y-5">
+          <aside className="lg:col-span-5 lg:sticky lg:top-28 rounded-[2rem] bg-[#132A17] text-[#FFFFFF] p-6 sm:p-8 space-y-5">
             <h2 className="text-lg font-semibold tracking-tight">
               Order Summary
             </h2>

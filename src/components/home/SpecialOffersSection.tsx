@@ -23,14 +23,14 @@ export function SpecialOffersSection() {
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#F6F7F6] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#132A17] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
               Seasonal Reductions
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#19221B]">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
               Special Offers
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#59665B] max-w-sm leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
             Direct harvest surpluses and weekly partner reductions across fresh produce, pantry staples, and wild catch.
           </p>
         </div>
@@ -46,12 +46,12 @@ export function SpecialOffersSection() {
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="group rounded-[1.5rem] bg-[#F6F7F6] hover:bg-[#ECEEED] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
+                className="group rounded-[1.5rem] bg-[#FFFFFF] hover:bg-[#F2F3EF] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
               >
                 <div className="flex gap-4 items-center">
                   <Link
                     href={`/shop/${item.id}`}
-                    className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-[#ECEEED] shrink-0 block"
+                    className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-[#F2F3EF] shrink-0 block"
                   >
                     <Image
                       src={item.image}
@@ -63,23 +63,23 @@ export function SpecialOffersSection() {
                   </Link>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#4E6B50] mb-1">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#132A17] mb-1">
                       {pct}% Off · Save {formatCurrency(savings)}
                     </p>
                     <Link href={`/shop/${item.id}`}>
-                      <h3 className="text-base font-medium text-[#19221B] line-clamp-1 group-hover:text-[#1E2F20] transition-colors">
+                      <h3 className="text-base font-medium text-[#0D110D] line-clamp-1 group-hover:text-[#132A17] transition-colors">
                         {item.name}
                       </h3>
                     </Link>
-                    <p className="text-xs text-[#59665B] mt-0.5 truncate">
+                    <p className="text-xs text-[#646B64] mt-0.5 truncate">
                       {item.storeName} · {item.unit}
                     </p>
 
                     <div className="flex items-baseline gap-2.5 mt-3">
-                      <span className="font-mono-tabular text-xl font-semibold text-[#19221B]">
+                      <span className="font-mono-tabular text-xl font-semibold text-[#0D110D]">
                         {formatCurrency(item.discountPrice ?? item.price)}
                       </span>
-                      <span className="font-mono-tabular text-xs line-through text-[#78857A]">
+                      <span className="font-mono-tabular text-xs line-through text-[#7A817A]">
                         {formatCurrency(item.price)}
                       </span>
                     </div>
@@ -87,16 +87,16 @@ export function SpecialOffersSection() {
                 </div>
 
                 <div className="flex items-center justify-between pt-4 mt-4">
-                  <span className="text-[11px] text-[#59665B]">
+                  <span className="text-[11px] text-[#646B64]">
                     {item.stock > 0 ? `${item.stock} units available` : "Restocking soon"}
                   </span>
 
                   <Link
                     href={`/shop/${item.id}`}
-                    className="inline-flex items-center gap-2.5 bg-[#1E2F20] hover:bg-[#142116] text-white pl-4 pr-1.5 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2.5 bg-[#132A17] hover:bg-[#0C1C0F] text-white pl-4 pr-1.5 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-wider transition-colors"
                   >
                     <span>Shop Now</span>
-                    <span className="w-6 h-6 rounded-full bg-white text-[#19221B] flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-white text-[#0D110D] flex items-center justify-center">
                       <ArrowRight size={12} />
                     </span>
                   </Link>

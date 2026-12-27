@@ -88,7 +88,7 @@ export function FreshnessStickySection() {
     >
       {/* Editorial Top Banner inspired by the reference greenhouse showcase */}
       <div className="relative mb-12">
-        <div className="relative w-full h-[280px] sm:h-[340px] rounded-[2rem] overflow-hidden bg-[#1E2F20]">
+        <div className="relative w-full h-[280px] sm:h-[340px] rounded-[2rem] overflow-hidden bg-[#132A17]">
           <Image
             src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1600&auto=format&fit=crop&q=80"
             alt="Botanical harvest greenhouse"
@@ -96,20 +96,20 @@ export function FreshnessStickySection() {
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#142116]/85 via-[#142116]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C1C0F]/85 via-[#0C1C0F]/35 to-transparent" />
 
           <div className="absolute bottom-7 left-7 sm:bottom-10 sm:left-10 max-w-md text-white">
             <h3 className="text-2xl sm:text-3xl font-medium tracking-tight mb-2">
               Harvested to order
             </h3>
-            <p className="text-xs sm:text-sm text-[#ECEEED] font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#F2F3EF] font-light leading-relaxed">
               Every batch goes through strict cold-chain selection before reaching your kitchen table.
             </p>
           </div>
         </div>
 
-        <div className="hidden md:block absolute right-0 -top-4 bg-[#FFFFFF] pl-6 pb-3 rounded-bl-3xl max-w-md">
-          <p className="text-2xl lg:text-[2rem] font-normal text-[#19221B] leading-[1.15] text-right">
+        <div className="hidden md:block absolute right-0 -top-4 bg-[#F8F9F5] pl-6 pb-3 rounded-bl-3xl max-w-md">
+          <p className="text-2xl lg:text-[2rem] font-normal text-[#0D110D] leading-[1.15] text-right">
             When groceries are
             <span className="block">not just a checklist</span>
           </p>
@@ -119,21 +119,21 @@ export function FreshnessStickySection() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#F6F7F6] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#132A17] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
             Sourcing & Cold Chain
           </span>
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#19221B]">
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
             How Freshness Travels
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-[#59665B] max-w-sm leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
           Scroll through our four-step quality standard designed around farm proximity and chilled dispatch.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-6 lg:sticky lg:top-28">
-          <div className="relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[1.85rem] overflow-hidden bg-[#1E2F20]">
+          <div className="relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[1.85rem] overflow-hidden bg-[#132A17]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.number}
@@ -150,7 +150,7 @@ export function FreshnessStickySection() {
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#142116]/85 via-[#142116]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C1C0F]/85 via-[#0C1C0F]/15 to-transparent" />
               </motion.div>
             </AnimatePresence>
 
@@ -179,33 +179,33 @@ export function FreshnessStickySection() {
                 onMouseEnter={() => setActiveChapter(index)}
                 className={`gb-story-chapter rounded-[1.75rem] p-6 sm:p-7 transition-all duration-300 cursor-default ${
                   isActive
-                    ? "bg-[#F6F7F6] opacity-100"
-                    : "bg-[#F6F7F6]/50 opacity-60 hover:opacity-90"
+                    ? "bg-[#FFFFFF] opacity-100"
+                    : "bg-[#FFFFFF]/50 opacity-60 hover:opacity-90"
                 }`}
               >
                 <div className="flex items-center gap-3 mb-2.5">
-                  <span className="font-mono-tabular text-xs font-semibold text-[#1E2F20]">
+                  <span className="font-mono-tabular text-xs font-semibold text-[#132A17]">
                     {chapter.number}
                   </span>
-                  <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#59665B]">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64]">
                     {chapter.eyebrow}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-medium tracking-tight text-[#19221B] mb-2">
+                <h3 className="text-xl font-medium tracking-tight text-[#0D110D] mb-2">
                   {chapter.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#59665B] leading-relaxed mb-5">
+                <p className="text-xs sm:text-sm text-[#646B64] leading-relaxed mb-5">
                   {chapter.description}
                 </p>
 
                 <div className="grid grid-cols-2 gap-3.5">
                   {chapter.metrics.map((m) => (
                     <div key={m.label} className="rounded-2xl bg-[#FFFFFF] px-4 py-3">
-                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#59665B] block">
+                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#646B64] block">
                         {m.label}
                       </span>
-                      <span className="text-sm font-medium text-[#19221B] mt-0.5 block">
+                      <span className="text-sm font-medium text-[#0D110D] mt-0.5 block">
                         {m.value}
                       </span>
                     </div>

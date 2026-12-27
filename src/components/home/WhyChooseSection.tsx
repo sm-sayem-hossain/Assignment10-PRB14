@@ -58,14 +58,14 @@ export function WhyChooseSection() {
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#F6F7F6] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#132A17] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
               Why Choose GreenBasket?
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#19221B]">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
               Designed Around Freshness & Trust
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#59665B] max-w-sm leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
             Quality organic produce, fair local store pricing, fast home delivery, and secure checkout built into one seamless marketplace.
           </p>
         </div>
@@ -79,7 +79,7 @@ export function WhyChooseSection() {
             className="group relative block h-[300px] text-white no-underline outline-none"
           >
             {/* Image Area: compresses upward from bottom on hover */}
-            <div className="absolute top-0 left-0 right-0 bottom-0 group-hover:bottom-[56px] group-focus-visible:bottom-[56px] rounded-[28px] overflow-hidden bg-[#1E2F20] transition-[bottom] duration-[400ms] ease-out group-focus-visible:outline-[3px] group-focus-visible:outline-[#8fbf7f] group-focus-visible:outline-offset-2">
+            <div className="absolute top-0 left-0 right-0 bottom-0 group-hover:bottom-[56px] group-focus-visible:bottom-[56px] rounded-[28px] overflow-hidden bg-[#132A17] transition-[bottom] duration-[400ms] ease-out group-focus-visible:outline-[3px] group-focus-visible:outline-[#8fbf7f] group-focus-visible:outline-offset-2">
               <Image
                 src={card.image}
                 alt={card.title}
@@ -103,7 +103,7 @@ export function WhyChooseSection() {
             </div>
 
             {/* Pill CTA revealed below image */}
-            <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 whitespace-nowrap flex items-center gap-2.5 h-[44px] pl-[18px] pr-[6px] rounded-full bg-[#1E2F20] text-xs font-bold tracking-wider uppercase transition-all duration-[400ms]">
+            <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 whitespace-nowrap flex items-center gap-2.5 h-[44px] pl-[18px] pr-[6px] rounded-full bg-[#132A17] text-xs font-bold tracking-wider uppercase transition-all duration-[400ms]">
               <span>{card.ctaLabel}</span>
               <span className="w-8 h-8 rounded-full bg-white text-[#111111] grid place-items-center">
                 <ArrowRight size={15} strokeWidth={2.2} />

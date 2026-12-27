@@ -8,18 +8,18 @@ import { Footer } from "@/components/layout/Footer";
 
 export default function PaymentCancelPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#19221B]">
+    <div className="min-h-screen flex flex-col bg-[#F8F9F5] text-[#0D110D]">
       <Navbar />
       <main className="flex-1 flex items-center px-5 py-16">
-        <div className="max-w-xl w-full mx-auto rounded-[2.2rem] bg-[#F6F7F6] p-8 sm:p-12 text-center space-y-6">
+        <div className="max-w-xl w-full mx-auto rounded-[2.2rem] bg-[#FFFFFF] p-8 sm:p-12 text-center space-y-6">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#4E6B50] block mb-2">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#132A17] block mb-2">
               Checkout Cancelled
             </span>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#19221B]">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D]">
               Payment session was cancelled
             </h1>
-            <p className="text-xs sm:text-sm text-[#59665B] mt-2 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#646B64] mt-2 leading-relaxed">
               No charges were made. Your grocery items remain ready in your basket whenever you wish to complete checkout.
             </p>
           </div>
@@ -27,14 +27,14 @@ export default function PaymentCancelPage() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
               href="/cart"
-              className="inline-flex items-center gap-2 bg-[#19221B] text-[#FFFFFF] hover:bg-[#1E2F20] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 bg-[#0D110D] text-[#FFFFFF] hover:bg-[#132A17] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <ArrowLeft size={14} />
               <span>Return to Basket</span>
             </Link>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#19221B] hover:bg-[#ECEEED] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#0D110D] hover:bg-[#F2F3EF] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <ShoppingBag size={14} />
               <span>Continue Browsing</span>

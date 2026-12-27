@@ -57,22 +57,22 @@ export default function CustomerOrdersPage() {
             return (
               <div
                 key={order.id}
-                className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-7 space-y-5"
+                className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-7 space-y-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="font-mono-tabular font-semibold text-[#19221B]">
+                      <span className="font-mono-tabular font-semibold text-[#0D110D]">
                         {order.orderNumber}
                       </span>
-                      <span className="text-[#59665B]">
+                      <span className="text-[#646B64]">
                         {new Date(order.createdAt).toLocaleDateString()}
                       </span>
-                      <span className="text-[#59665B]">
+                      <span className="text-[#646B64]">
                         {order.storeName}
                       </span>
                     </div>
-                    <p className="text-xs text-[#374439] mt-2">
+                    <p className="text-xs text-[#3F463F] mt-2">
                       {order.items
                         .map((i) => `${i.quantity}× ${i.name}`)
                         .join(" · ")}
@@ -81,10 +81,10 @@ export default function CustomerOrdersPage() {
 
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="font-mono-tabular text-lg font-semibold text-[#19221B]">
+                      <p className="font-mono-tabular text-lg font-semibold text-[#0D110D]">
                         {formatCurrency(order.totalAmount)}
                       </p>
-                      <p className="text-[11px] font-semibold text-[#59665B]">
+                      <p className="text-[11px] font-semibold text-[#646B64]">
                         {order.paymentStatus} · {order.paymentMethod}
                       </p>
                     </div>
@@ -111,10 +111,10 @@ export default function CustomerOrdersPage() {
                 ) : (
                   <div className="rounded-2xl bg-[#FFFFFF] p-4 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#1E2F20]">
+                      <span className="font-bold text-[#132A17]">
                         Status: {order.orderStatus}
                       </span>
-                      <span className="text-[#59665B]">
+                      <span className="text-[#646B64]">
                         {order.deliveryInfo.deliverySlot || "Express Delivery"}
                       </span>
                     </div>
@@ -124,7 +124,7 @@ export default function CustomerOrdersPage() {
                           key={step}
                           title={step}
                           className={`h-1.5 rounded-full transition-colors ${
-                            i <= stepIdx ? "bg-[#1E2F20]" : "bg-[#E3E5E3]"
+                            i <= stepIdx ? "bg-[#132A17]" : "bg-[#E6E8E3]"
                           }`}
                         />
                       ))}

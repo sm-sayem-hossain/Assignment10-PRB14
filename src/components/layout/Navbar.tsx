@@ -13,7 +13,7 @@ import {
   Home,
   LayoutDashboard,
   LogOut,
-  Search,
+  Menu,
   ShoppingBag,
   SlidersHorizontal,
   Store,
@@ -49,13 +49,7 @@ const SHOP_MEGA_DATA = {
   ],
 };
 
-export function Navbar({
-  onFilterClick,
-  showAfterScroll = false,
-}: {
-  onFilterClick?: () => void;
-  showAfterScroll?: boolean;
-}) {
+export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isAuthReady, logout, getDashboardPath } = useAuth();
@@ -69,12 +63,11 @@ export function Navbar({
   const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () =>
-      setIsScrolled(window.scrollY > (showAfterScroll ? 420 : 20));
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [showAfterScroll]);
+  }, []);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -104,144 +97,80 @@ export function Navbar({
 
   return (
     <>
-      {/* Full-screen subtle blurred backdrop when Mega Menu opens */}
+      {/* Backdrop overlay when Mega Menu opens */}
       <AnimatePresence>
         {megaOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="fixed inset-0 w-screen h-screen bg-[#19221B]/30 backdrop-blur-md z-40"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 w-screen h-screen bg-[#0D110D]/25 backdrop-blur-sm z-40"
             onClick={() => setMegaOpen(false)}
           />
         )}
       </AnimatePresence>
 
       <div
-        className={`w-full transition-all duration-300 ${
-          showAfterScroll
-            ? `fixed top-0 left-0 right-0 z-50 ${
-                isScrolled
-                  ? "translate-y-0 opacity-100 pointer-events-auto bg-[#FFFFFF]/95 backdrop-blur-md shadow-[0_8px_28px_-16px_rgba(20,26,21,0.18)]"
-                  : "-translate-y-full opacity-0 pointer-events-none"
-              }`
-            : `sticky top-0 z-50 ${
-                megaOpen
-                  ? "bg-[#FFFFFF]"
-                  : isScrolled
-                  ? "bg-[#FFFFFF]/92 backdrop-blur-md"
-                  : "bg-[#FFFFFF]/90 backdrop-blur-xs"
-              }`
+        className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
+          megaOpen
+            ? "bg-[#F8F9F5] border-[#E6E8E3]"
+            : isScrolled
+            ? "bg-[#F8F9F5]/95 backdrop-blur-md border-[#E6E8E3]"
+            : "bg-[#F8F9F5] border-[#E6E8E3]"
         }`}
         onMouseLeave={() => setMegaOpen(false)}
       >
-        <header
-          className={`w-full max-w-[1400px] mx-auto px-5 md:px-12 flex items-center justify-between transition-all duration-300 ease-out relative ${
-            isScrolled ? "py-2" : "py-4 sm:py-5"
-          }`}
-        >
-          {/* Brand Logo */}
-          <Link
-            href="/"
-            className={`flex items-center gap-2.5 group transition-transform duration-300 ${
-              isScrolled ? "scale-[0.92] origin-left" : "scale-100"
-            }`}
-          >
-            <GreenBasketLogoMark className="w-8 h-8 transition-transform duration-300 group-hover:scale-105" />
-            <div className="flex flex-col leading-none">
-              <span className="text-lg sm:text-xl font-semibold tracking-tight text-[#19221B]">
-                GreenBasket
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.22em] text-[#59665B] font-semibold hidden sm:block mt-0.5">
-                Smart Grocery Market
-              </span>
-            </div>
-          </Link>
-
-          {/* Center Navigation Links (Desktop) */}
-          <nav
-            className={`hidden md:flex items-center gap-7 font-semibold tracking-wider uppercase transition-all duration-300 ${
-              isScrolled ? "text-[11px]" : "text-xs"
-            }`}
-          >
-            <Link
-              href="/"
-              onMouseEnter={() => setMegaOpen(false)}
-              className={`py-1.5 transition-colors ${
-                pathname === "/"
-                  ? "text-[#19221B] font-semibold"
-                  : "text-[#59665B] hover:text-[#19221B]"
-              }`}
+        <header className="w-full max-w-[1320px] mx-auto px-5 md:px-10 h-[72px] grid grid-cols-3 items-center relative">
+          {/* Left: Minimal Menu + Links */}
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => setMegaOpen((v) => !v)}
+              className="hidden md:inline-flex items-center gap-2 text-xs font-medium text-[#0D110D] hover:opacity-65 transition-opacity cursor-pointer"
+              aria-label="Toggle Menu"
             >
-              Home
-            </Link>
+              <Menu size={16} strokeWidth={1.8} />
+              <span>Menu</span>
+            </button>
 
-            <div
-              className="relative py-1.5"
-              onMouseEnter={() => setMegaOpen(true)}
-            >
+            <nav className="hidden lg:flex items-center gap-5 text-xs font-medium">
+              <Link
+                href="/"
+                className={
+                  pathname === "/"
+                    ? "text-[#0D110D] font-semibold"
+                    : "text-[#646B64] hover:text-[#0D110D] transition-colors"
+                }
+              >
+                Home
+              </Link>
               <Link
                 href="/shop"
-                className={`flex items-center gap-1 transition-colors ${
-                  megaOpen || isShopPage
-                    ? "text-[#19221B] font-semibold"
-                    : "text-[#59665B] hover:text-[#19221B]"
-                }`}
+                onMouseEnter={() => setMegaOpen(true)}
+                className={
+                  isShopPage
+                    ? "text-[#0D110D] font-semibold"
+                    : "text-[#646B64] hover:text-[#0D110D] transition-colors"
+                }
               >
-                <span>Shop</span>
-                <ChevronDown
-                  size={12}
-                  className={`transition-transform duration-300 ${
-                    megaOpen ? "rotate-180" : ""
-                  }`}
-                />
+                Shop
               </Link>
-            </div>
-
-            {isAuthReady && user ? (
-              <Link
-                href={dashboardHref}
-                onMouseEnter={() => setMegaOpen(false)}
-                className={`py-1.5 transition-colors ${
-                  pathname.startsWith("/dashboard")
-                    ? "text-[#1E2F20] font-semibold"
-                    : "text-[#59665B] hover:text-[#19221B]"
-                }`}
-              >
-                Dashboard
-              </Link>
-            ) : (
-              <>
+              {isAuthReady && user && (
                 <Link
-                  href="/login"
-                  onMouseEnter={() => setMegaOpen(false)}
-                  className={`py-1.5 transition-colors ${
-                    pathname === "/login"
-                      ? "text-[#19221B] font-semibold"
-                      : "text-[#59665B] hover:text-[#19221B]"
-                  }`}
+                  href={dashboardHref}
+                  className={
+                    pathname.startsWith("/dashboard")
+                      ? "text-[#132A17] font-semibold"
+                      : "text-[#646B64] hover:text-[#0D110D] transition-colors"
+                  }
                 >
-                  Login
+                  Dashboard
                 </Link>
-                <Link
-                  href="/register"
-                  onMouseEnter={() => setMegaOpen(false)}
-                  className={`py-1.5 transition-colors ${
-                    pathname === "/register"
-                      ? "text-[#19221B] font-semibold"
-                      : "text-[#59665B] hover:text-[#19221B]"
-                  }`}
-                >
-                  Register
-                </Link>
-              </>
-            )}
-          </nav>
+              )}
+            </nav>
 
-          {/* Right Action Controls */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Filter Toggle on Shop page */}
+            {/* Mobile Filter Button on Shop */}
             {isShopPage && (
               <button
                 type="button"
@@ -251,77 +180,64 @@ export function Navbar({
                     window.dispatchEvent(new CustomEvent("open-shop-filter"));
                   }
                 }}
-                className="lg:hidden w-9 h-9 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] flex items-center justify-center text-[#19221B] transition-colors cursor-pointer"
+                className="lg:hidden w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#0D110D] shadow-xs cursor-pointer"
                 aria-label="Open catalog filters"
               >
                 <SlidersHorizontal size={15} />
               </button>
             )}
+          </div>
 
-            {/* Quick Search Link */}
-            <Link
-              href="/shop"
-              className="hidden sm:flex w-9 h-9 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] items-center justify-center text-[#19221B] transition-colors"
-              aria-label="Search groceries"
-              title="Search groceries"
-            >
-              <Search size={15} />
+          {/* Center: Clean Brand Logo & Wordmark */}
+          <div className="flex justify-center">
+            <Link href="/" className="flex items-center gap-2 group">
+              <GreenBasketLogoMark className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
+              <span className="text-base sm:text-lg font-semibold tracking-tight text-[#0D110D]">
+                GreenBasket
+              </span>
             </Link>
+          </div>
 
-            {/* Wishlist Link */}
+          {/* Right: Icons + Primary Dark Pill CTA */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3">
             <Link
               href="/wishlist"
-              className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
-                pathname === "/wishlist"
-                  ? "bg-[#1E2F20] text-[#FFFFFF]"
-                  : "bg-[#F6F7F6] hover:bg-[#ECEEED] text-[#19221B]"
-              }`}
-              aria-label="Saved wishlist"
-              title="Wishlist"
+              className="relative hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-[#0D110D] hover:bg-white transition-colors"
+              aria-label="Wishlist"
             >
               <Heart
-                size={15}
-                className={
-                  wishlistCount > 0 && pathname !== "/wishlist"
-                    ? "fill-[#1E2F20] text-[#1E2F20]"
-                    : ""
-                }
+                size={16}
+                className={wishlistCount > 0 ? "fill-[#132A17] text-[#132A17]" : ""}
               />
               {wishlistCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#4E6B50] text-[#FFFFFF] text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#132A17] text-white text-[9px] font-semibold flex items-center justify-center">
                   {wishlistCount}
                 </span>
               )}
             </Link>
 
-            {/* Cart Pill */}
             <Link
               href="/cart"
-              className={`hidden sm:flex items-center gap-2 rounded-full transition-all font-semibold tracking-wide ${
-                isScrolled ? "px-3 py-1.5 text-[11px]" : "px-4 py-2 text-xs"
-              } ${
-                pathname === "/cart"
-                  ? "bg-[#1E2F20] text-[#FFFFFF]"
-                  : "bg-[#1E2F20] text-[#FFFFFF] hover:bg-[#1E2F20]"
-              }`}
+              className="relative flex w-9 h-9 rounded-full items-center justify-center text-[#0D110D] hover:bg-white transition-colors"
+              aria-label="Shopping Basket"
             >
-              <ShoppingBag size={14} />
-              <span>Basket</span>
-              <span className="font-mono-tabular px-1.5 py-0.5 rounded-full bg-[#FFFFFF]/15 text-[10px]">
-                {cartCount}
-              </span>
+              <ShoppingBag size={16} />
+              {cartCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#132A17] text-white text-[9px] font-semibold flex items-center justify-center font-mono-tabular">
+                  {cartCount}
+                </span>
+              )}
             </Link>
 
-            {/* Authenticated Profile Dropdown */}
-            {isAuthReady && user && (
+            {isAuthReady && user ? (
               <div className="relative" ref={profileRef}>
                 <button
                   type="button"
                   onClick={() => setProfileOpen((p) => !p)}
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] transition-colors cursor-pointer"
-                  aria-label="Open profile menu"
+                  className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-[#0D110D] text-white text-xs font-medium cursor-pointer hover:bg-[#132A17] transition-colors"
+                  aria-label="Profile menu"
                 >
-                  <div className="relative w-7 h-7 rounded-full overflow-hidden bg-[#1E2F20]/15">
+                  <div className="relative w-6 h-6 rounded-full overflow-hidden bg-white/15">
                     <Image
                       src={user.photoUrl}
                       alt={user.name}
@@ -329,14 +245,12 @@ export function Navbar({
                       className="object-cover"
                     />
                   </div>
-                  <span className="hidden lg:inline text-xs font-semibold text-[#19221B] max-w-[110px] truncate">
+                  <span className="hidden sm:inline max-w-[90px] truncate">
                     {user.name.split(" ")[0]}
                   </span>
                   <ChevronDown
                     size={12}
-                    className={`text-[#59665B] transition-transform duration-200 ${
-                      profileOpen ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform ${profileOpen ? "rotate-180" : ""}`}
                   />
                 </button>
 
@@ -346,79 +260,91 @@ export function Navbar({
                       initial={{ opacity: 0, y: 8, scale: 0.96 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute right-0 top-full mt-3 w-64 rounded-3xl bg-[#FFFFFF] shadow-[0_24px_60px_-15px_rgba(20,25,21,0.2)] p-2 z-50"
+                      transition={{ duration: 0.16 }}
+                      className="absolute right-0 top-full mt-3 w-60 rounded-2xl bg-white shadow-[0_20px_50px_-15px_rgba(13,17,13,0.18)] p-2 z-50"
                     >
-                      <div className="px-3.5 py-3 rounded-2xl bg-[#F6F7F6]/75 mb-1.5">
-                        <p className="text-xs font-bold text-[#19221B] truncate">
+                      <div className="px-3 py-2.5 rounded-xl bg-[#F8F9F5] mb-1">
+                        <p className="text-xs font-semibold text-[#0D110D] truncate">
                           {user.name}
                         </p>
-                        <p className="text-[11px] text-[#59665B] truncate">
+                        <p className="text-[11px] text-[#646B64] truncate">
                           {user.email}
                         </p>
-                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#1E2F20] font-bold mt-1.5">
+                        <p className="text-[10px] uppercase tracking-[0.14em] text-[#132A17] font-semibold mt-1">
                           {roleLabel}
                         </p>
                       </div>
-
                       <Link
                         href={dashboardHref}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#F6F7F6] transition-colors"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#0D110D] hover:bg-[#F8F9F5]"
                       >
-                        <LayoutDashboard size={14} className="text-[#1E2F20]" />
-                        <span>Dashboard Overview</span>
+                        <LayoutDashboard size={14} className="text-[#132A17]" />
+                        <span>Dashboard</span>
                       </Link>
-
                       <Link
                         href={`${dashboardHref}/profile`}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#F6F7F6] transition-colors"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#0D110D] hover:bg-[#F8F9F5]"
                       >
-                        <UserIcon size={14} className="text-[#59665B]" />
-                        <span>Profile Settings</span>
+                        <UserIcon size={14} className="text-[#646B64]" />
+                        <span>Profile</span>
                       </Link>
-
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#8C4742] hover:bg-[#F7EFEF] transition-colors mt-1 cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#8C4742] hover:bg-[#F7EFEF] mt-1 cursor-pointer"
                       >
                         <LogOut size={14} />
-                        <span>Sign Out</span>
+                        <span>Sign out</span>
                       </button>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/register"
+                  className="hidden md:inline-block text-xs font-medium text-[#646B64] hover:text-[#0D110D] px-2 transition-colors"
+                >
+                  Register
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex items-center justify-center rounded-xl bg-[#0D110D] hover:bg-[#132A17] text-white px-4 sm:px-5 py-2 text-xs font-medium transition-colors"
+                >
+                  Sign in
+                </Link>
+              </div>
             )}
           </div>
         </header>
 
-        {/* Borderless Apple-Style Mega Menu for Shop */}
+        {/* Clean Full-Width Mega Menu */}
         <AnimatePresence>
           {megaOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -16 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-full left-0 w-full bg-[#FFFFFF] shadow-[0_28px_60px_-20px_rgba(20,25,21,0.18)] z-50 overflow-hidden"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute top-full left-0 w-full bg-[#F8F9F5] shadow-[0_24px_50px_-20px_rgba(13,17,13,0.16)] z-50"
               onMouseLeave={() => setMegaOpen(false)}
             >
-              <div className="w-full max-w-[1400px] mx-auto px-6 md:px-16 pt-8 pb-14">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-                  <div className="md:col-span-5 space-y-3">
-                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#59665B] block mb-2">
+              <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 pt-8 pb-12">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+                  <div className="md:col-span-5 space-y-2.5">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64] block mb-2">
                       Grocery Aisles
                     </span>
-                    <ul className="space-y-2">
+                    <ul className="space-y-1.5">
                       {SHOP_MEGA_DATA.aisles.map((item) => (
                         <li key={item.name}>
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-xl lg:text-2xl font-semibold text-[#19221B] tracking-tight hover:text-[#1E2F20] transition-colors block"
+                            className="text-xl lg:text-2xl font-medium text-[#0D110D] hover:text-[#132A17] transition-colors block"
                           >
                             {item.name}
                           </Link>
@@ -427,19 +353,19 @@ export function Navbar({
                     </ul>
                   </div>
 
-                  <div className="md:col-span-4 space-y-3 pt-1">
-                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#59665B] block mb-3">
-                      Partner Grocers
+                  <div className="md:col-span-4 space-y-2.5">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64] block mb-2">
+                      Partner Stores
                     </span>
-                    <ul className="space-y-3">
+                    <ul className="space-y-2.5">
                       {SHOP_MEGA_DATA.stores.map((item) => (
                         <li key={item.name}>
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-sm font-semibold text-[#374439] hover:text-[#19221B] transition-colors flex items-center gap-2"
+                            className="text-sm text-[#0D110D] hover:text-[#132A17] flex items-center gap-2 transition-colors"
                           >
-                            <Store size={14} className="text-[#1E2F20]" />
+                            <Store size={14} className="text-[#132A17]" />
                             <span>{item.name}</span>
                           </Link>
                         </li>
@@ -447,17 +373,17 @@ export function Navbar({
                     </ul>
                   </div>
 
-                  <div className="md:col-span-3 space-y-3 pt-1">
-                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#59665B] block mb-3">
-                      Curated Picks
+                  <div className="md:col-span-3 space-y-2.5">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64] block mb-2">
+                      Quick Access
                     </span>
-                    <ul className="space-y-3">
+                    <ul className="space-y-2.5">
                       {SHOP_MEGA_DATA.curated.map((item) => (
                         <li key={item.name}>
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-sm font-semibold text-[#374439] hover:text-[#19221B] transition-colors block"
+                            className="text-sm text-[#0D110D] hover:text-[#132A17] block transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -472,7 +398,7 @@ export function Navbar({
         </AnimatePresence>
       </div>
 
-      {/* Mobile Slide-Up Market Sheet */}
+      {/* Mobile Slide-Up Sheet */}
       <AnimatePresence>
         {mobileSheetOpen && (
           <>
@@ -480,25 +406,25 @@ export function Navbar({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-[#19221B]/50 backdrop-blur-sm z-[60] md:hidden"
+              className="fixed inset-0 bg-[#0D110D]/45 backdrop-blur-sm z-[60] md:hidden"
               onClick={() => setMobileSheetOpen(false)}
             />
             <motion.div
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-[#FFFFFF] rounded-t-[2rem] shadow-2xl z-[70] md:hidden flex flex-col overflow-hidden pb-8"
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-[#F8F9F5] rounded-t-[2rem] shadow-2xl z-[70] md:hidden flex flex-col overflow-hidden pb-8"
             >
-              <div className="w-12 h-1.5 bg-[#E3E5E3] rounded-full mx-auto mt-3 mb-2" />
+              <div className="w-10 h-1 bg-[#D6D9D2] rounded-full mx-auto mt-3 mb-2" />
               <div className="flex items-center justify-between px-6 py-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#19221B]">
-                  Browse Market Aisles
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0D110D]">
+                  Browse Aisles
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#F6F7F6] flex items-center justify-center text-[#19221B]"
+                  className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#0D110D]"
                   aria-label="Close drawer"
                 >
                   <X size={16} />
@@ -511,29 +437,12 @@ export function Navbar({
                       key={item.name}
                       href={item.href}
                       onClick={() => setMobileSheetOpen(false)}
-                      className="flex items-center justify-between py-2.5 text-lg font-semibold text-[#19221B]"
+                      className="flex items-center justify-between py-2.5 text-lg font-medium text-[#0D110D]"
                     >
                       <span>{item.name}</span>
-                      <ArrowUpRight size={16} className="text-[#59665B]" />
+                      <ArrowUpRight size={16} className="text-[#646B64]" />
                     </Link>
                   ))}
-                </div>
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-2">
-                    Partner Stores
-                  </span>
-                  <div className="space-y-2">
-                    {SHOP_MEGA_DATA.stores.map((s) => (
-                      <Link
-                        key={s.name}
-                        href={s.href}
-                        onClick={() => setMobileSheetOpen(false)}
-                        className="block py-1 text-sm font-semibold text-[#374439]"
-                      >
-                        {s.name}
-                      </Link>
-                    ))}
-                  </div>
                 </div>
               </div>
             </motion.div>
@@ -541,23 +450,23 @@ export function Navbar({
         )}
       </AnimatePresence>
 
-      {/* Mobile Frosted Bottom Navigation */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#FFFFFF]/85 backdrop-blur-2xl shadow-[0_-10px_30px_rgba(20,25,21,0.08)] px-2 pt-2 pb-3">
+      {/* Mobile Bottom Nav */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#F8F9F5]/92 backdrop-blur-xl border-t border-[#E6E8E3] px-2 pt-2 pb-3">
         <nav className="grid grid-cols-4 items-center max-w-md mx-auto">
           <Link
             href="/"
-            className="flex flex-col items-center gap-1 py-1 text-[10px] font-bold"
+            className="flex flex-col items-center gap-1 py-1 text-[10px] font-medium"
           >
             <div
               className={`px-3.5 py-1 rounded-full transition-colors ${
                 pathname === "/"
-                  ? "bg-[#1E2F20] text-[#FFFFFF]"
-                  : "text-[#59665B]"
+                  ? "bg-[#132A17] text-white"
+                  : "text-[#646B64]"
               }`}
             >
               <Home size={17} />
             </div>
-            <span className={pathname === "/" ? "text-[#19221B]" : "text-[#59665B]"}>
+            <span className={pathname === "/" ? "text-[#0D110D]" : "text-[#646B64]"}>
               Home
             </span>
           </Link>
@@ -565,13 +474,11 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileSheetOpen((v) => !v)}
-            className="flex flex-col items-center gap-1 py-1 text-[10px] font-bold cursor-pointer"
+            className="flex flex-col items-center gap-1 py-1 text-[10px] font-medium cursor-pointer"
           >
             <div
               className={`relative px-3.5 py-1 rounded-full transition-colors ${
-                isShopPage
-                  ? "bg-[#1E2F20] text-[#FFFFFF]"
-                  : "text-[#59665B]"
+                isShopPage ? "bg-[#132A17] text-white" : "text-[#646B64]"
               }`}
             >
               <Store size={17} />
@@ -582,20 +489,20 @@ export function Navbar({
                 }`}
               />
             </div>
-            <span className={isShopPage ? "text-[#19221B]" : "text-[#59665B]"}>
+            <span className={isShopPage ? "text-[#0D110D]" : "text-[#646B64]"}>
               Shop
             </span>
           </button>
 
           <Link
             href={user ? dashboardHref : "/login"}
-            className="flex flex-col items-center gap-1 py-1 text-[10px] font-bold"
+            className="flex flex-col items-center gap-1 py-1 text-[10px] font-medium"
           >
             <div
               className={`px-3.5 py-1 rounded-full transition-colors ${
                 pathname.startsWith("/dashboard") || pathname === "/login"
-                  ? "bg-[#1E2F20] text-[#FFFFFF]"
-                  : "text-[#59665B]"
+                  ? "bg-[#132A17] text-white"
+                  : "text-[#646B64]"
               }`}
             >
               {user ? <LayoutDashboard size={17} /> : <UserIcon size={17} />}
@@ -603,8 +510,8 @@ export function Navbar({
             <span
               className={
                 pathname.startsWith("/dashboard") || pathname === "/login"
-                  ? "text-[#19221B]"
-                  : "text-[#59665B]"
+                  ? "text-[#0D110D]"
+                  : "text-[#646B64]"
               }
             >
               {user ? "Dashboard" : "Account"}
@@ -613,23 +520,23 @@ export function Navbar({
 
           <Link
             href="/cart"
-            className="flex flex-col items-center gap-1 py-1 text-[10px] font-bold"
+            className="flex flex-col items-center gap-1 py-1 text-[10px] font-medium"
           >
             <div
               className={`relative px-3.5 py-1 rounded-full transition-colors ${
                 pathname === "/cart"
-                  ? "bg-[#1E2F20] text-[#FFFFFF]"
-                  : "text-[#59665B]"
+                  ? "bg-[#132A17] text-white"
+                  : "text-[#646B64]"
               }`}
             >
               <ShoppingBag size={17} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#4E6B50] text-[#FFFFFF] text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#132A17] text-white text-[9px] font-semibold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
             </div>
-            <span className={pathname === "/cart" ? "text-[#19221B]" : "text-[#59665B]"}>
+            <span className={pathname === "/cart" ? "text-[#0D110D]" : "text-[#646B64]"}>
               Basket
             </span>
           </Link>
