@@ -19,8 +19,9 @@ import { DashboardSkeleton } from "@/components/shared/SkeletonLoaders";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useStoreData } from "@/context/StoreDataContext";
+import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/utils";
-import type { PaymentMethod } from "@/types";
+import type { Order, PaymentMethod } from "@/types";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -39,7 +40,7 @@ export default function CheckoutPage() {
   const [deliveryAddress, setDeliveryAddress] = useState(() => user?.address || "");
   const [note, setNote] = useState("");
   const [addressConfirmed, setAddressConfirmed] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("SSLCommerz");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("Stripe");
   const [processing, setProcessing] = useState(false);
 
   useEffect(() => {
@@ -96,8 +97,64 @@ export default function CheckoutPage() {
     toast.success("Delivery address confirmed. Select a payment method.");
   };
 
-  const finalizeOrder = (outcome: "success" | "fail" | "cancel") => {
+  const finalizeOrder = async (outcome: "success" | "fail" | "cancel") => {
     setProcessing(true);
+
+    if (paymentMethod === "Stripe" && outcome === "success") {
+      try {
+        const orderRes = await apiFetch<{
+          success?: boolean;
+          order?: Order;
+          message?: string;
+        }>("/api/orders", {
+          method: "POST",
+          body: JSON.stringify({
+            items: cartItems.map(({ product, quantity }) => ({
+              productId: product.id,
+              quantity,
+            })),
+            deliveryInfo: {
+              customerName: customerName.trim(),
+              contactNumber: contactNumber.trim(),
+              deliveryAddress: deliveryAddress.trim(),
+              deliverySlot,
+              note: note.trim() || undefined,
+            },
+            paymentMethod: "Stripe",
+            couponCode: couponEval.valid ? appliedCouponCode ?? undefined : undefined,
+          }),
+        });
+
+        if (!orderRes.ok || !orderRes.data.order?.id) {
+          setProcessing(false);
+          toast.error(orderRes.data.message || "Could not create order for Stripe checkout.");
+          return;
+        }
+
+        const stripeRes = await apiFetch<{
+          success?: boolean;
+          url?: string;
+          message?: string;
+        }>("/api/payments/stripe/init", {
+          method: "POST",
+          body: JSON.stringify({ orderId: orderRes.data.order.id }),
+        });
+
+        if (!stripeRes.ok || !stripeRes.data.url) {
+          setProcessing(false);
+          toast.error(stripeRes.data.message || "Could not start Stripe Checkout session.");
+          return;
+        }
+
+        toast.success("Redirecting to Stripe Checkout...");
+        window.location.href = stripeRes.data.url;
+        return;
+      } catch {
+        setProcessing(false);
+        toast.error("Unable to connect to Stripe Checkout. Please try again.");
+        return;
+      }
+    }
 
     const isPaid = outcome === "success" && paymentMethod !== "Cash on Delivery";
     const order = createOrder({

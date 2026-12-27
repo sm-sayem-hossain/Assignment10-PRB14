@@ -1,22 +1,67 @@
 "use client";
 
-import React, { Suspense, useMemo } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ArrowRight, ShoppingBag } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { useCart } from "@/context/CartContext";
 import { useStoreData } from "@/context/StoreDataContext";
+import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/utils";
+import type { Order } from "@/types";
 
 function PaymentSuccessContent() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("orderId");
+  const sessionId = searchParams.get("session_id");
+  const tranId = searchParams.get("tran_id");
   const { orders } = useStoreData();
+  const { clearCart } = useCart();
+
+  const [verifiedOrder, setVerifiedOrder] = useState<Order | null>(null);
+  const [verifying, setVerifying] = useState(Boolean(sessionId));
+
+  useEffect(() => {
+    if (!sessionId) return;
+    let active = true;
+
+    const verifyStripe = async () => {
+      try {
+        const res = await apiFetch<{
+          success?: boolean;
+          verified?: boolean;
+          order?: Order;
+        }>("/api/payments/stripe/verify", {
+          method: "POST",
+          skipAuth: true,
+          body: JSON.stringify({
+            sessionId,
+            transactionId: tranId || undefined,
+          }),
+        });
+        if (active && res.ok && res.data.order) {
+          setVerifiedOrder(res.data.order);
+          if (res.data.verified) {
+            clearCart();
+          }
+        }
+      } catch {
+      } finally {
+        if (active) setVerifying(false);
+      }
+    };
+
+    void verifyStripe();
+    return () => {
+      active = false;
+    };
+  }, [sessionId, tranId, clearCart]);
 
   const order = useMemo(
-    () => orders.find((o) => o.id === orderId) ?? orders[0],
-    [orders, orderId]
+    () => verifiedOrder ?? orders.find((o) => o.id === orderId) ?? orders[0],
+    [verifiedOrder, orders, orderId]
   );
 
   return (
@@ -27,13 +72,17 @@ function PaymentSuccessContent() {
 
       <div>
         <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#132A17] block mb-2">
-          Order Confirmed
+          {verifying ? "Verifying Payment" : "Order Confirmed"}
         </span>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D]">
-          Thank you for your grocery order
+          {verifying
+            ? "Confirming your Stripe payment..."
+            : "Thank you for your grocery order"}
         </h1>
         <p className="text-xs sm:text-sm text-[#646B64] mt-2 leading-relaxed">
-          Your order has been dispatched to the partner store manager and your basket has been cleared.
+          {verifying
+            ? "Please hold on for a moment while we verify your transaction receipt."
+            : "Your order has been dispatched to the partner store manager and your basket has been cleared."}
         </p>
       </div>
 
