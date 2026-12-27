@@ -13,7 +13,6 @@ import {
   Home,
   LayoutDashboard,
   LogOut,
-  Menu,
   ShoppingBag,
   SlidersHorizontal,
   Store,
@@ -35,15 +34,9 @@ const SHOP_MEGA_DATA = {
     { name: "Pantry Essentials", href: "/shop?category=Pantry+Essentials" },
     { name: "Beverages & Tea", href: "/shop?category=Beverages" },
   ],
-  stores: [
-    { name: "GreenValley Harvest", href: "/shop?store=store-1" },
-    { name: "Artisan Pantry Studio", href: "/shop?store=store-2" },
-    { name: "Coastal Fresh & Dairy", href: "/shop?store=store-3" },
-    { name: "Dhaka Hearth Bakery", href: "/shop?store=store-4" },
-  ],
   curated: [
     { name: "Seasonal Harvest Offers", href: "/#offers" },
-    { name: "45-Minute Express Items", href: "/shop?sort=rating" },
+    { name: "Top Rated Harvests", href: "/shop?sort=rating" },
     { name: "Farm-to-Door Cold Chain", href: "/#freshness-craft" },
     { name: "Saved Wishlist", href: "/wishlist" },
   ],
@@ -52,7 +45,7 @@ const SHOP_MEGA_DATA = {
 export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, isAuthReady, logout, getDashboardPath } = useAuth();
+  const { user, stores, isAuthReady, logout, getDashboardPath } = useAuth();
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
 
@@ -112,65 +105,18 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
       </AnimatePresence>
 
       <div
-        className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           megaOpen
-            ? "bg-[#F8F9F5] border-[#E6E8E3]"
+            ? "bg-[#F9FAF4]"
             : isScrolled
-            ? "bg-[#F8F9F5]/95 backdrop-blur-md border-[#E6E8E3]"
-            : "bg-[#F8F9F5] border-[#E6E8E3]"
+            ? "bg-[#F9FAF4]/95 backdrop-blur-md shadow-[0_10px_30px_-24px_rgba(28,47,28,0.28)]"
+            : "bg-[#F9FAF4]"
         }`}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <header className="w-full max-w-[1320px] mx-auto px-5 md:px-10 h-[72px] grid grid-cols-3 items-center relative">
-          {/* Left: Minimal Menu + Links */}
-          <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={() => setMegaOpen((v) => !v)}
-              className="hidden md:inline-flex items-center gap-2 text-xs font-medium text-[#0D110D] hover:opacity-65 transition-opacity cursor-pointer"
-              aria-label="Toggle Menu"
-            >
-              <Menu size={16} strokeWidth={1.8} />
-              <span>Menu</span>
-            </button>
-
-            <nav className="hidden lg:flex items-center gap-5 text-xs font-medium">
-              <Link
-                href="/"
-                className={
-                  pathname === "/"
-                    ? "text-[#0D110D] font-semibold"
-                    : "text-[#646B64] hover:text-[#0D110D] transition-colors"
-                }
-              >
-                Home
-              </Link>
-              <Link
-                href="/shop"
-                onMouseEnter={() => setMegaOpen(true)}
-                className={
-                  isShopPage
-                    ? "text-[#0D110D] font-semibold"
-                    : "text-[#646B64] hover:text-[#0D110D] transition-colors"
-                }
-              >
-                Shop
-              </Link>
-              {isAuthReady && user && (
-                <Link
-                  href={dashboardHref}
-                  className={
-                    pathname.startsWith("/dashboard")
-                      ? "text-[#132A17] font-semibold"
-                      : "text-[#646B64] hover:text-[#0D110D] transition-colors"
-                  }
-                >
-                  Dashboard
-                </Link>
-              )}
-            </nav>
-
-            {/* Mobile Filter Button on Shop */}
+          {/* Left: Brand Logo & Wordmark */}
+          <div className="flex items-center gap-3">
             {isShopPage && (
               <button
                 type="button"
@@ -186,10 +132,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                 <SlidersHorizontal size={15} />
               </button>
             )}
-          </div>
 
-          {/* Center: Clean Brand Logo & Wordmark */}
-          <div className="flex justify-center">
             <Link href="/" className="flex items-center gap-2 group">
               <GreenBasketLogoMark className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
               <span className="text-base sm:text-lg font-semibold tracking-tight text-[#0D110D]">
@@ -197,6 +140,51 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               </span>
             </Link>
           </div>
+
+          {/* Center: Clean Nav Links (Triozen-style hover dropdown on Shop) */}
+          <nav className="hidden md:flex items-center justify-center gap-7 text-xs font-medium">
+            <Link
+              href="/"
+              className={
+                pathname === "/"
+                  ? "text-[#0D110D] font-semibold"
+                  : "text-[#646B64] hover:text-[#0D110D] transition-colors"
+              }
+            >
+              Home
+            </Link>
+            <div
+              className="relative py-2"
+              onMouseEnter={() => setMegaOpen(true)}
+            >
+              <Link
+                href="/shop"
+                className={`inline-flex items-center gap-1 transition-colors ${
+                  isShopPage || megaOpen
+                    ? "text-[#0D110D] font-semibold"
+                    : "text-[#646B64] hover:text-[#0D110D]"
+                }`}
+              >
+                <span>Shop</span>
+                <ChevronDown
+                  size={12}
+                  className={`transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`}
+                />
+              </Link>
+            </div>
+            {isAuthReady && user && (
+              <Link
+                href={dashboardHref}
+                className={
+                  pathname.startsWith("/dashboard")
+                    ? "text-[#1C2F1C] font-semibold"
+                    : "text-[#646B64] hover:text-[#0D110D] transition-colors"
+                }
+              >
+                Dashboard
+              </Link>
+            )}
+          </nav>
 
           {/* Right: Icons + Primary Dark Pill CTA */}
           <div className="flex items-center justify-end gap-2 sm:gap-3">
@@ -242,6 +230,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                       src={user.photoUrl}
                       alt={user.name}
                       fill
+                      unoptimized
                       className="object-cover"
                     />
                   </div>
@@ -358,18 +347,21 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                       Partner Stores
                     </span>
                     <ul className="space-y-2.5">
-                      {SHOP_MEGA_DATA.stores.map((item) => (
-                        <li key={item.name}>
-                          <Link
-                            href={item.href}
-                            onClick={() => setMegaOpen(false)}
-                            className="text-sm text-[#0D110D] hover:text-[#132A17] flex items-center gap-2 transition-colors"
-                          >
-                            <Store size={14} className="text-[#132A17]" />
-                            <span>{item.name}</span>
-                          </Link>
-                        </li>
-                      ))}
+                      {stores
+                        .filter((s) => s.isActive)
+                        .slice(0, 6)
+                        .map((item) => (
+                          <li key={item.id}>
+                            <Link
+                              href={`/shop?store=${encodeURIComponent(item.id)}`}
+                              onClick={() => setMegaOpen(false)}
+                              className="text-sm text-[#0D110D] hover:text-[#1C2F1C] flex items-center gap-2 transition-colors"
+                            >
+                              <Store size={14} className="text-[#1C2F1C]" />
+                              <span>{item.name}</span>
+                            </Link>
+                          </li>
+                        ))}
                     </ul>
                   </div>
 
