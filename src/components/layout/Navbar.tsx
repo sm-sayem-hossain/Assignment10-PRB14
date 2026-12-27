@@ -114,10 +114,10 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
       <div
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           megaOpen
-            ? "bg-[#FAFAF8]"
+            ? "bg-[#FFFFFF]"
             : isScrolled
-            ? "bg-gradient-to-b from-[#FAFAF8]/95 via-[#FAFAF8]/80 to-transparent backdrop-blur-md"
-            : "bg-gradient-to-b from-[#FAFAF8] via-[#FAFAF8]/80 to-transparent backdrop-blur-xs"
+            ? "bg-[#FFFFFF]/92 backdrop-blur-md"
+            : "bg-[#FFFFFF]/90 backdrop-blur-xs"
         }`}
         onMouseLeave={() => setMegaOpen(false)}
       >
@@ -286,8 +286,8 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                 isScrolled ? "px-3 py-1.5 text-[11px]" : "px-4 py-2 text-xs"
               } ${
                 pathname === "/cart"
-                  ? "bg-[#244232] text-[#FAFAF8]"
-                  : "bg-[#141915] text-[#FAFAF8] hover:bg-[#244232]"
+                  ? "bg-[#1F3323] text-[#FAFAF8]"
+                  : "bg-[#18251B] text-[#FAFAF8] hover:bg-[#1F3323]"
               }`}
             >
               <ShoppingBag size={14} />

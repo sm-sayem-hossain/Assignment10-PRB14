@@ -36,12 +36,12 @@ export function Footer() {
           className="absolute inset-0 flex flex-col pointer-events-none -bottom-1"
           aria-hidden="true"
         >
-          <div className="h-1/2 w-full bg-[#FAFAF8]" />
-          <div className="h-1/2 w-full bg-[#151B16]" />
+          <div className="h-1/2 w-full bg-[#FFFFFF]" />
+          <div className="h-1/2 w-full bg-[#18251B]" />
         </div>
 
         <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12">
-          <div className="bg-[#151B16] rounded-[2rem] sm:rounded-[2.5rem] py-12 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16 shadow-[0_28px_65px_-20px_rgba(20,25,21,0.55)] relative overflow-hidden min-h-[380px] flex flex-col justify-between">
+          <div className="bg-[#18251B] rounded-[2rem] sm:rounded-[2.5rem] py-12 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16 shadow-[0_28px_65px_-20px_rgba(20,25,21,0.55)] relative overflow-hidden min-h-[380px] flex flex-col justify-between">
             <div className="absolute inset-0 pointer-events-auto z-0 opacity-85">
               <BotanicalWaves dotColor="rgba(167, 200, 179, 0.36)" />
             </div>
@@ -156,7 +156,7 @@ export function Footer() {
       </div>
 
       {/* Main 5-Column Directory */}
-      <div className="w-full bg-[#151B16] text-[#FAFAF8] pt-12 sm:pt-16 pb-20 md:pb-10 -mt-px">
+      <div className="w-full bg-[#18251B] text-[#FAFAF8] pt-12 sm:pt-16 pb-20 md:pb-10 -mt-px">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 pb-10">
             {/* Brand Info */}

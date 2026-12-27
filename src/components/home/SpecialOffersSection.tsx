@@ -46,7 +46,7 @@ export function SpecialOffersSection() {
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="group rounded-[1.85rem] bg-[#F2F1EC] hover:bg-[#EBE9E1] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
+                className="group rounded-[1.85rem] bg-[#F2F5F1] hover:bg-[#E7ECE6] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
               >
                 <div className="flex gap-4 items-center">
                   <Link

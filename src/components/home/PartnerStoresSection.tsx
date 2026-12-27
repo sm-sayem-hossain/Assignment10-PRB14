@@ -16,7 +16,10 @@ export function PartnerStoresSection() {
   const activeStores = stores.filter((s) => s.isActive);
 
   return (
-    <section className="w-full max-w-[1400px] mx-auto px-5 md:px-12 py-12 sm:py-16">
+    <section
+      id="partner-stores"
+      className="w-full max-w-[1400px] mx-auto px-5 md:px-12 py-12 sm:py-16 scroll-mt-24"
+    >
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
@@ -43,7 +46,7 @@ export function PartnerStoresSection() {
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-[2rem] bg-[#F2F1EC] hover:bg-[#EAE8E0] p-4 transition-colors h-full flex flex-col justify-between"
+                  className="rounded-[2rem] bg-[#F2F5F1] hover:bg-[#E7ECE6] p-4 transition-colors h-full flex flex-col justify-between"
                 >
                   <div>
                     <div className="relative h-48 w-full rounded-[1.4rem] overflow-hidden bg-[#E5E3DC] mb-4">

@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #fafaf8;
-  --bg-surface: #f2f1ec;
+  --bg-canvas: #ffffff;
+  --bg-surface: #f2f5f1;
+  --bg-sage-tint: #e3eae2;
   --bg-elevated: #ffffff;
-  --bg-obsidian: #151b16;
-  --ink-primary: #141915;
-  --ink-muted: #5e665f;
-  --accent-juniper: #244232;
-  --accent-sage: #e6ece7;
-  --accent-earth: #8b6644;
+  --bg-obsidian: #18251b;
+  --ink-primary: #141a15;
+  --ink-muted: #5a655c;
+  --accent-forest: #1f3323;
+  --accent-moss: #2b4430;
+  --accent-sage: #9bb899;
+  --accent-earth: #7a6348;
 }
 
 html {
@@ -25,8 +27,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.font-serif-editorial {
-  font-family: var(--font-serif), Georgia, serif;
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
 }
 
 .font-mono-tabular {
@@ -84,7 +90,7 @@ input[type="range"].gb-range {
 input[type="range"].gb-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
-  background: #e2e1da;
+  background: #dce2db;
 }
 
 input[type="range"].gb-range::-webkit-slider-thumb {
@@ -93,9 +99,9 @@ input[type="range"].gb-range::-webkit-slider-thumb {
   height: 16px;
   width: 16px;
   border-radius: 9999px;
-  background: #244232;
+  background: #1f3323;
   margin-top: -6px;
-  box-shadow: 0 2px 8px rgba(20, 25, 21, 0.25);
+  box-shadow: 0 2px 8px rgba(20, 26, 21, 0.25);
   transition: transform 0.15s ease;
 }
 

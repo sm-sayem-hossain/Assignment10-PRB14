@@ -37,8 +37,8 @@ export function ProductCard({
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className={`group rounded-[1.5rem] sm:rounded-[1.9rem] p-2.5 sm:p-3.5 transition-shadow duration-300 flex flex-col justify-between ${
         isDark
-          ? "bg-[#171E18] hover:bg-[#141A15] text-[#FAFAF8] shadow-[0_18px_40px_-20px_rgba(20,25,21,0.45)]"
-          : "bg-[#F2F1EC] hover:bg-[#EBE9E2] text-[#141915] shadow-[0_14px_34px_-18px_rgba(20,25,21,0.12)]"
+          ? "bg-[#18251B] hover:bg-[#141E16] text-[#FAFAF8] shadow-[0_18px_40px_-20px_rgba(20,26,21,0.45)]"
+          : "bg-[#F2F5F1] hover:bg-[#E7ECE6] text-[#141A15] shadow-[0_14px_34px_-18px_rgba(20,26,21,0.12)]"
       }`}
     >
       {/* Image Container */}
