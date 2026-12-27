@@ -12,14 +12,14 @@ const API_BASE = (
 interface AiModelOption {
   id: string;
   label: string;
-  provider: "groq" | "gemini";
+  provider: "groq";
   note: string;
 }
 
 interface AiProviderItem {
   id: string;
   label: string;
-  provider: "groq" | "gemini";
+  provider: "groq";
   maskedKey: string;
   isActive: boolean;
   status: "healthy" | "cooldown" | "degraded";
@@ -219,7 +219,7 @@ export default function AdminAiSettingsPage() {
     <DashboardShell
       allowedRole="admin"
       title="AI Providers & Failover"
-      subtitle="Monitor Groq/Gemini key usage, switch active models, and manage automatic failover"
+      subtitle="Monitor Groq key usage, switch active models, and manage automatic failover"
     >
       {loading ? (
         <div className="rounded-3xl bg-white p-10 text-center text-xs text-[#646B64]">

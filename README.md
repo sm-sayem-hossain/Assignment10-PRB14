@@ -19,7 +19,7 @@ GreenBasket is an online grocery ordering and neighborhood marketplace platform 
   - **Admin Console:** 8 live KPIs, revenue & order charts, Store Manager activation/deactivation toggles, filterable Transaction ledger, Coupon management, and an **AI Providers** console (`/dashboard/admin/ai-settings`) for live model switching, auto-failover toggles, per-key usage/rate-limit monitoring, and latency testing.
   - **Store Manager Console:** Store-scoped product inventory with edit/delete modals, image-supported product creation, and live order status pipeline (`Pending` through `Delivered`).
   - **Customer Hub:** Order activity metrics, embedded cart view, delivery progress tracker, pending order cancellation, and profile updates.
-- **AI Grocery Shopping Assistant:** Floating catalog-aware concierge wired to the live backend (`/api/ai/chat`) with multi-key Groq failover (and optional Gemini fallback), offering meal-based suggestions, weekly shopping lists, unit/quantity explanations, and in-stock alternatives with one-click basket actions.
+- **AI Grocery Shopping Assistant:** Floating catalog-aware concierge wired to the live backend (`/api/ai/chat`) with multi-key Groq failover, offering meal-based suggestions, weekly shopping lists, unit/quantity explanations, and in-stock alternatives with one-click basket actions.
 - **Resilient UX States:** Custom loading splash screen, skeleton loaders, custom 404 & error boundaries, and bespoke vector empty states across cart, wishlist, search, orders, and transactions.
 
 ## NPM Packages Used
