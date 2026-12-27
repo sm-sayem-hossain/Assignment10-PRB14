@@ -33,7 +33,7 @@ export default function CheckoutPage() {
     appliedCouponCode,
     clearCart,
   } = useCart();
-  const { createOrder, validateCoupon } = useStoreData();
+  const { validateCoupon } = useStoreData();
 
   const [customerName, setCustomerName] = useState(() => user?.name || "");
   const [contactNumber, setContactNumber] = useState(() => user?.phone || "");
@@ -97,47 +97,48 @@ export default function CheckoutPage() {
     toast.success("Delivery address confirmed. Select a payment method.");
   };
 
-  const finalizeOrder = async (outcome: "success" | "fail" | "cancel") => {
+  const finalizeOrder = async () => {
     setProcessing(true);
+    try {
+      const orderRes = await apiFetch<{
+        success?: boolean;
+        order?: Order;
+        message?: string;
+      }>("/api/orders", {
+        method: "POST",
+        body: JSON.stringify({
+          items: cartItems.map(({ product, quantity }) => ({
+            productId: product.id,
+            quantity,
+          })),
+          deliveryInfo: {
+            customerName: customerName.trim(),
+            contactNumber: contactNumber.trim(),
+            deliveryAddress: deliveryAddress.trim(),
+            deliverySlot,
+            note: note.trim() || undefined,
+          },
+          paymentMethod,
+          couponCode: couponEval.valid ? appliedCouponCode ?? undefined : undefined,
+        }),
+      });
 
-    if (paymentMethod === "Stripe" && outcome === "success") {
-      try {
-        const orderRes = await apiFetch<{
-          success?: boolean;
-          order?: Order;
-          message?: string;
-        }>("/api/orders", {
-          method: "POST",
-          body: JSON.stringify({
-            items: cartItems.map(({ product, quantity }) => ({
-              productId: product.id,
-              quantity,
-            })),
-            deliveryInfo: {
-              customerName: customerName.trim(),
-              contactNumber: contactNumber.trim(),
-              deliveryAddress: deliveryAddress.trim(),
-              deliverySlot,
-              note: note.trim() || undefined,
-            },
-            paymentMethod: "Stripe",
-            couponCode: couponEval.valid ? appliedCouponCode ?? undefined : undefined,
-          }),
-        });
+      if (!orderRes.ok || !orderRes.data.order?.id) {
+        setProcessing(false);
+        toast.error(orderRes.data.message || "Could not place your order. Please try again.");
+        return;
+      }
 
-        if (!orderRes.ok || !orderRes.data.order?.id) {
-          setProcessing(false);
-          toast.error(orderRes.data.message || "Could not create order for Stripe checkout.");
-          return;
-        }
+      const createdOrder = orderRes.data.order;
 
+      if (paymentMethod === "Stripe") {
         const stripeRes = await apiFetch<{
           success?: boolean;
           url?: string;
           message?: string;
         }>("/api/payments/stripe/init", {
           method: "POST",
-          body: JSON.stringify({ orderId: orderRes.data.order.id }),
+          body: JSON.stringify({ orderId: createdOrder.id }),
         });
 
         if (!stripeRes.ok || !stripeRes.data.url) {
@@ -149,56 +150,39 @@ export default function CheckoutPage() {
         toast.success("Redirecting to Stripe Checkout...");
         window.location.href = stripeRes.data.url;
         return;
-      } catch {
-        setProcessing(false);
-        toast.error("Unable to connect to Stripe Checkout. Please try again.");
+      }
+
+      if (paymentMethod === "SSLCommerz") {
+        const sslRes = await apiFetch<{
+          success?: boolean;
+          gatewayUrl?: string;
+          mode?: string;
+          message?: string;
+        }>("/api/payments/sslcommerz/init", {
+          method: "POST",
+          body: JSON.stringify({ orderId: createdOrder.id }),
+        });
+
+        if (!sslRes.ok || !sslRes.data.gatewayUrl) {
+          setProcessing(false);
+          toast.error(sslRes.data.message || "SSLCommerz gateway is unavailable right now.");
+          return;
+        }
+
+        clearCart();
+        window.location.href = sslRes.data.gatewayUrl;
         return;
       }
-    }
 
-    const isPaid = outcome === "success" && paymentMethod !== "Cash on Delivery";
-    const order = createOrder({
-      customerId: user.id,
-      customerName: customerName.trim(),
-      customerEmail: user.email,
-      items: cartItems.map(({ product, quantity }) => ({
-        productId: product.id,
-        name: product.name,
-        image: product.image,
-        unit: product.unit,
-        price: product.discountPrice ?? product.price,
-        quantity,
-        storeId: product.storeId,
-        storeName: product.storeName,
-      })),
-      subtotal: cartSubtotal,
-      discount,
-      couponCode: couponEval.valid ? appliedCouponCode ?? undefined : undefined,
-      deliveryCharge,
-      totalAmount,
-      paymentMethod,
-      paymentStatus:
-        outcome === "fail" ? "Failed" : isPaid ? "Paid" : "Unpaid",
-      deliveryInfo: {
-        customerName: customerName.trim(),
-        contactNumber: contactNumber.trim(),
-        deliveryAddress: deliveryAddress.trim(),
-        deliverySlot,
-        note: note.trim() || undefined,
-      },
-    });
-
-    setTimeout(() => {
+      // Cash on Delivery — confirmed directly in MongoDB
+      clearCart();
       setProcessing(false);
-      if (outcome === "success") {
-        clearCart();
-        router.push(`/payment/success?orderId=${order.id}`);
-      } else if (outcome === "fail") {
-        router.push(`/payment/fail?orderId=${order.id}`);
-      } else {
-        router.push(`/payment/cancel?orderId=${order.id}`);
-      }
-    }, 650);
+      toast.success("Order placed with Cash on Delivery");
+      router.push(`/payment/success?orderId=${encodeURIComponent(createdOrder.id)}`);
+    } catch {
+      setProcessing(false);
+      toast.error("Unable to complete checkout. Please check your connection and try again.");
+    }
   };
 
   return (
@@ -397,7 +381,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     disabled={processing}
-                    onClick={() => finalizeOrder("success")}
+                    onClick={() => void finalizeOrder()}
                     className="w-full inline-flex items-center justify-center gap-2 bg-[#0D110D] hover:bg-[#132A17] disabled:opacity-50 text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     <span>
@@ -409,27 +393,6 @@ export default function CheckoutPage() {
                     </span>
                     <ArrowRight size={15} />
                   </button>
-
-                  {paymentMethod !== "Cash on Delivery" && (
-                    <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#646B64] pt-1">
-                      <button
-                        type="button"
-                        disabled={processing}
-                        onClick={() => finalizeOrder("fail")}
-                        className="hover:text-[#8C4742] underline cursor-pointer"
-                      >
-                        Test Failed Payment Route
-                      </button>
-                      <button
-                        type="button"
-                        disabled={processing}
-                        onClick={() => finalizeOrder("cancel")}
-                        className="hover:text-[#0D110D] underline cursor-pointer"
-                      >
-                        Test Cancelled Payment Route
-                      </button>
-                    </div>
-                  )}
                 </div>
               </div>
             )}
