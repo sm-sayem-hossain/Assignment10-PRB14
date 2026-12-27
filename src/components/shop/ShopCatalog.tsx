@@ -576,7 +576,7 @@ function ShopCatalogInner({
                   <ProductCard
                     key={product.id}
                     product={product}
-                    tone="dark"
+                    tone="light"
                     showViewDetails
                   />
                 ))}

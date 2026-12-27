@@ -37,10 +37,10 @@ export function FeaturedSection() {
         </div>
       </Reveal>
 
-      <StaggerGrid className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
+      <StaggerGrid className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
         {featured.map((product) => (
           <StaggerItem key={product.id}>
-            <ProductCard product={product} tone="dark" />
+            <ProductCard product={product} tone="light" />
           </StaggerItem>
         ))}
       </StaggerGrid>

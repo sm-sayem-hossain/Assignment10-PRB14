@@ -158,7 +158,7 @@ export const INITIAL_PRODUCTS: GroceryProduct[] = [
     description:
       "Tree-ripened creamy Hass avocados harvested at peak oil balance, packed in breathable paper trays for effortless slicing.",
     image:
-      "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1601039641847-7857b994d704?w=900&auto=format&fit=crop&q=80",
     storeId: "store-1",
     storeName: "GreenValley Harvest",
     unit: "500g (3 pcs)",

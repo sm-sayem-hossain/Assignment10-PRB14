@@ -69,7 +69,7 @@ interface StoreDataContextValue {
 
 const StoreDataContext = createContext<StoreDataContextValue | null>(null);
 
-const KEY_PRODUCTS = "gb_products_v1";
+const KEY_PRODUCTS = "gb_products_v2";
 const KEY_ORDERS = "gb_orders_v1";
 const KEY_TRANSACTIONS = "gb_transactions_v1";
 const KEY_COUPONS = "gb_coupons_v1";
