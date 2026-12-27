@@ -86,11 +86,8 @@ export function LoginIllustration({ className = "" }: { className?: string }) {
         </filter>
       </defs>
 
-      {/* Background Wall & Floor */}
-      <rect width="640" height="402" fill="url(#studioWall)" />
-      <rect width="640" height="402" fill="url(#windowGlow)" />
-      <rect y="392" width="640" height="208" fill="url(#studioFloor)" />
-      <line x1="0" y1="392" x2="640" y2="392" stroke="#182918" strokeWidth="1.5" strokeOpacity="0.22" />
+      {/* Ambient subtle wall glow only — actual wall & floor live on AuthShell seamlessly */}
+      <rect width="640" height="402" fill="url(#windowGlow)" opacity="0.65" />
 
       {/* Minimal Left Cabinet Silhouette */}
       <g opacity="0.96">

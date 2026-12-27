@@ -95,7 +95,7 @@ input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-box-shadow: 0 0 0 1000px #f4f6ee inset;
   -webkit-text-fill-color: #0d110d;
   caret-color: #0d110d;
   transition: background-color 5000s ease-in-out 0s;
