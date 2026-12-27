@@ -46,10 +46,10 @@ export function PartnerStoresSection() {
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-[1.85rem] bg-[#EEF2EC] hover:bg-[#E3E9E1] p-4 transition-colors h-full flex flex-col justify-between"
+                  className="bg-transparent transition-all h-full flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-48 w-full rounded-[1.35rem] overflow-hidden bg-[#E3E9E1] mb-4">
+                    <div className="relative h-52 w-full rounded-[1.5rem] overflow-hidden bg-[#F5F6F4] mb-4">
                       <Image
                         src={store.coverImage}
                         alt={store.name}

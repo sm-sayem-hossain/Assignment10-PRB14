@@ -35,22 +35,22 @@ export function ProductCard({
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className={`group rounded-[1.6rem] sm:rounded-[1.75rem] p-2.5 sm:p-3 transition-all duration-300 flex flex-col justify-between ${
+      className={`group flex flex-col justify-between transition-all duration-300 ${
         isDark
-          ? "bg-[#1E2F20] hover:bg-[#142116] text-[#FFFFFF] shadow-[0_16px_36px_-20px_rgba(20,26,21,0.4)]"
-          : "bg-[#EEF2EC] hover:bg-[#E3E9E1] text-[#19221B] hover:shadow-[0_18px_40px_-22px_rgba(20,26,21,0.16)]"
+          ? "rounded-[1.6rem] p-3 bg-[#1E2F20] hover:bg-[#142116] text-[#FFFFFF]"
+          : "bg-transparent text-[#19221B]"
       }`}
     >
-      {/* Clean Edge-to-Edge Image Container */}
+      {/* Frameless Edge-to-Edge Image */}
       <Link
         href={`/shop/${product.id}`}
-        className="relative w-full h-44 sm:h-60 rounded-[1.2rem] sm:rounded-[1.3rem] overflow-hidden bg-[#E3E9E1] block"
+        className="relative w-full aspect-[4/4.1] rounded-[1.35rem] overflow-hidden bg-[#F5F6F4] block"
       >
         <Image
           src={product.image}
           alt={product.name}
           fill
-          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] ${
+          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] ${
             outOfStock ? "opacity-55 grayscale-[30%]" : ""
           }`}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -65,10 +65,10 @@ export function ProductCard({
             toggleWishlist(product);
           }}
           aria-label={favored ? "Remove from wishlist" : "Save to wishlist"}
-          className={`absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer z-10 active:scale-90 ${
+          className={`absolute top-3 right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer z-10 active:scale-90 ${
             favored
               ? "bg-[#1E2F20] text-[#FFFFFF] shadow-sm"
-              : "bg-white/85 backdrop-blur-md text-[#19221B] hover:bg-white shadow-sm"
+              : "bg-white/90 backdrop-blur-md text-[#19221B] hover:bg-white shadow-sm"
           }`}
         >
           <Heart
@@ -78,20 +78,19 @@ export function ProductCard({
         </button>
       </Link>
 
-      {/* Content */}
-      <div className="pt-3.5 pb-1 px-1.5 flex-1 flex flex-col justify-between gap-3">
+      {/* Clean Frameless Copy Directly Below Image */}
+      <div className="pt-3.5 px-0.5 flex-1 flex flex-col justify-between gap-2.5">
         <div>
-          {/* Subtle Typographic Meta Row */}
           <div className="flex items-center justify-between gap-2 mb-1">
             <span
-              className={`text-[10px] sm:text-[11px] font-medium truncate ${
-                isDark ? "text-[#9FB0A1]" : "text-[#59665B]"
+              className={`text-[10px] sm:text-[11px] truncate ${
+                isDark ? "text-[#9FB0A1]" : "text-[#6D756E]"
               }`}
             >
               {product.storeName} · {product.unit}
             </span>
             <span
-              className={`flex items-center gap-1.5 text-[10px] font-semibold shrink-0 ${
+              className={`flex items-center gap-1.5 text-[10px] font-medium shrink-0 ${
                 outOfStock
                   ? "text-[#8C4742]"
                   : lowStock
@@ -118,7 +117,7 @@ export function ProductCard({
 
           <Link href={`/shop/${product.id}`} className="block">
             <h3
-              className={`text-sm sm:text-[15px] font-bold leading-snug line-clamp-1 transition-colors ${
+              className={`text-sm sm:text-[15px] font-medium leading-snug line-clamp-1 transition-colors ${
                 isDark
                   ? "text-[#FFFFFF] group-hover:text-[#D8E3D9]"
                   : "text-[#19221B] group-hover:text-[#1E2F20]"
@@ -128,17 +127,17 @@ export function ProductCard({
             </h3>
           </Link>
 
-          <div className="flex items-center gap-1.5 mt-1">
+          <div className="flex items-center gap-1.5 mt-0.5">
             <span
               className={`text-[11px] ${
-                isDark ? "text-[#8EA090]" : "text-[#59665B]"
+                isDark ? "text-[#8EA090]" : "text-[#788079]"
               }`}
             >
               {product.category}
             </span>
             {discountPct > 0 && (
               <span
-                className={`text-[11px] font-semibold ${
+                className={`text-[11px] font-medium ${
                   isDark ? "text-[#A5BDA2]" : "text-[#4E6B50]"
                 }`}
               >
@@ -152,7 +151,7 @@ export function ProductCard({
         <div className="flex items-center justify-between pt-0.5">
           <div className="flex items-baseline gap-2">
             <span
-              className={`font-mono-tabular text-lg sm:text-xl font-semibold tracking-tight ${
+              className={`font-mono-tabular text-lg font-semibold tracking-tight ${
                 isDark ? "text-[#FFFFFF]" : "text-[#19221B]"
               }`}
             >
@@ -161,7 +160,7 @@ export function ProductCard({
             {product.discountPrice && (
               <span
                 className={`font-mono-tabular text-xs line-through ${
-                  isDark ? "text-[#829184]" : "text-[#78857A]"
+                  isDark ? "text-[#829184]" : "text-[#8E958F]"
                 }`}
               >
                 {formatCurrency(product.price)}
@@ -177,7 +176,7 @@ export function ProductCard({
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                   isDark
                     ? "bg-[#273B29] text-[#FFFFFF] hover:bg-[#314734]"
-                    : "bg-[#FFFFFF] text-[#19221B] hover:bg-[#DCE3DA]"
+                    : "bg-[#F4F5F3] text-[#19221B] hover:bg-[#E7E9E6]"
                 }`}
               >
                 <ArrowUpRight size={15} />
@@ -192,15 +191,15 @@ export function ProductCard({
                 addToCart(product, 1);
               }}
               aria-label={`Add ${product.name} to basket`}
-              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 ${
                 outOfStock
                   ? "opacity-40 cursor-not-allowed bg-[#59665B]/20 text-[#9FB0A1]"
                   : isDark
-                  ? "bg-[#FFFFFF] text-[#19221B] hover:bg-[#E3E9E1] cursor-pointer hover:scale-105"
-                  : "bg-[#1E2F20] text-[#FFFFFF] hover:bg-[#19221B] cursor-pointer hover:scale-105"
+                  ? "bg-[#FFFFFF] text-[#19221B] hover:bg-[#E3E9E1] cursor-pointer"
+                  : "bg-[#1E2F20] text-[#FFFFFF] hover:bg-[#142116] cursor-pointer"
               }`}
             >
-              <ShoppingBag size={15} strokeWidth={2.1} />
+              <ShoppingBag size={14} strokeWidth={2} />
             </button>
           </div>
         </div>
