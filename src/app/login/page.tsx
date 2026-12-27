@@ -39,7 +39,9 @@ function LoginFormContent() {
     }
 
     toast.success(`Welcome back, ${res.user.name}`);
-    router.push(redirectTarget || getDashboardPath(res.user.role));
+    const fallbackRoute =
+      res.user.role === "customer" ? "/shop" : getDashboardPath(res.user.role);
+    router.push(redirectTarget || fallbackRoute);
   };
 
   const handleGoogleLogin = async () => {
@@ -49,7 +51,9 @@ function LoginFormContent() {
 
     if (res.ok && res.user) {
       toast.success(`Signed in with Google as ${res.user.name}`);
-      router.push(redirectTarget || getDashboardPath(res.user.role));
+      const fallbackRoute =
+        res.user.role === "customer" ? "/shop" : getDashboardPath(res.user.role);
+      router.push(redirectTarget || fallbackRoute);
     } else {
       toast.error(res.error || "Google sign-in failed.");
     }

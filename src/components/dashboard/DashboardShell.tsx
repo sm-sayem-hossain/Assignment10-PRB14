@@ -10,6 +10,7 @@ import {
   ClipboardList,
   Cpu,
   CreditCard,
+  Home,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -50,6 +51,8 @@ const NAV_BY_ROLE: Record<UserRole, DashNavItem[]> = {
     { label: "Manager Profile", href: "/dashboard/manager/profile", icon: UserIcon },
   ],
   customer: [
+    { label: "Home", href: "/", icon: Home },
+    { label: "Browse Shop", href: "/shop", icon: Store },
     { label: "Overview", href: "/dashboard/customer", icon: LayoutDashboard },
     { label: "My Cart", href: "/dashboard/customer/cart", icon: ShoppingBag },
     { label: "My Orders", href: "/dashboard/customer/orders", icon: Package },
@@ -124,6 +127,7 @@ export function DashboardShell({
           {navItems.map((item) => {
             const Icon = item.icon;
             const isRoot =
+              item.href === "/" ||
               item.href === `/dashboard/${allowedRole}` ||
               item.href === "/dashboard/manager";
             const active = isRoot
@@ -166,12 +170,13 @@ export function DashboardShell({
           <span>Back to Storefront</span>
         </Link>
 
-        <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FFFFFF]">
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#F8F9F5]">
           <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[#F2F3EF] shrink-0">
             <Image
               src={user.photoUrl}
               alt={user.name}
               fill
+              unoptimized
               className="object-cover"
             />
           </div>

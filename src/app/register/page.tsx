@@ -98,7 +98,9 @@ export default function RegisterPage() {
 
     if (res.ok && res.user) {
       toast.success(`Signed in with Google as ${res.user.name}`);
-      router.push(getDashboardPath(res.user.role));
+      router.push(
+        res.user.role === "customer" ? "/shop" : getDashboardPath(res.user.role)
+      );
     } else {
       toast.error(res.error || "Google sign-in failed.");
     }
