@@ -4,7 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { signInWithPopup } from "firebase/auth";
 import { apiFetch, getStoredToken, setStoredToken } from "@/lib/api";
 import { getFirebaseAuth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
-import type { GroceryStore, User, UserRole } from "@/types";
+import type { GroceryStore, SavedAddress, User, UserRole } from "@/types";
 
 interface LoginResult {
   ok: boolean;
@@ -31,8 +31,13 @@ interface AuthContextValue {
   register: (input: RegisterInput) => Promise<{ ok: boolean; error?: string }>;
   logout: () => void;
   updateProfile: (
-    updates: Partial<Pick<User, "name" | "phone" | "address" | "photoUrl" | "storeName">>
+    updates: Partial<
+      Pick<User, "name" | "phone" | "address" | "savedAddresses" | "photoUrl" | "storeName">
+    >
   ) => void;
+  saveAddresses: (
+    addresses: SavedAddress[]
+  ) => Promise<{ ok: boolean; error?: string; user?: User }>;
   toggleManagerStatus: (managerId: string) => void;
   getDashboardPath: (role?: UserRole) => string;
 }
@@ -287,7 +292,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateProfile = (
-    updates: Partial<Pick<User, "name" | "phone" | "address" | "photoUrl" | "storeName">>
+    updates: Partial<
+      Pick<User, "name" | "phone" | "address" | "savedAddresses" | "photoUrl" | "storeName">
+    >
   ) => {
     if (!user) return;
     const optimistic: User = { ...user, ...updates };
@@ -306,6 +313,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         void refreshStores();
       }
     });
+  };
+
+  const saveAddresses = async (
+    addresses: SavedAddress[]
+  ): Promise<{ ok: boolean; error?: string; user?: User }> => {
+    if (!user) return { ok: false, error: "Please sign in first." };
+    try {
+      const res = await apiFetch<{
+        success?: boolean;
+        user?: User;
+        message?: string;
+      }>("/api/auth/profile", {
+        method: "PATCH",
+        body: JSON.stringify({ savedAddresses: addresses.slice(0, 3) }),
+      });
+
+      if (!res.ok || !res.data.user) {
+        return {
+          ok: false,
+          error: res.data.message || "Could not save delivery address.",
+        };
+      }
+
+      persistUserCache(res.data.user);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === res.data.user!.id ? res.data.user! : u))
+      );
+      return { ok: true, user: res.data.user };
+    } catch {
+      return { ok: false, error: "Unable to save address right now." };
+    }
   };
 
   const toggleManagerStatus = (managerId: string) => {
@@ -345,6 +383,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         register,
         logout,
         updateProfile,
+        saveAddresses,
         toggleManagerStatus,
         getDashboardPath,
       }}

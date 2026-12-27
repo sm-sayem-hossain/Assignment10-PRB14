@@ -1,5 +1,17 @@
 export type UserRole = "admin" | "manager" | "customer";
 
+export interface SavedAddress {
+  id: string;
+  label: string;
+  recipientName: string;
+  contactNumber: string;
+  division: string;
+  district: string;
+  thana: string;
+  streetAddress: string;
+  isDefault?: boolean;
+}
+
 export interface User {
   id: string;
   name: string;
@@ -8,6 +20,7 @@ export interface User {
   role: UserRole;
   phone?: string;
   address?: string;
+  savedAddresses?: SavedAddress[];
   storeId?: string;
   storeName?: string;
   isActive: boolean;
@@ -103,6 +116,11 @@ export interface DeliveryAddress {
   customerName: string;
   contactNumber: string;
   deliveryAddress: string;
+  division?: string;
+  district?: string;
+  thana?: string;
+  streetAddress?: string;
+  deliveryZone?: "inside_dhaka" | "outside_dhaka";
   deliverySlot?: string;
   note?: string;
 }
