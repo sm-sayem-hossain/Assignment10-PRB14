@@ -4,7 +4,8 @@ GreenBasket is an online grocery ordering and neighborhood marketplace platform 
 
 ## Live Links
 
-- **Live Client URL:** Pending production deployment (run locally at `http://localhost:3000`)
+- **Live Client URL:** `https://assignment10-prb14.vercel.app`
+- **Live Server API:** `https://assignment10-prb14-server.vercel.app`
 - **Client Repository:** `https://github.com/sm-sayem-hossain/Assignment10-PRB14`
 - **Server Repository:** `https://github.com/sm-sayem-hossain/Assignment10-PRB14-server`
 
@@ -15,10 +16,10 @@ GreenBasket is an online grocery ordering and neighborhood marketplace platform 
 - **Protected Product Details & Verified Reviews:** Authentication-guarded details view with interactive focal zoom gallery, origin/storage tabs, store attribution, stock tracking, and verified purchaser ratings and reviews.
 - **Cart, Wishlist, Coupons & Checkout:** Persistent basket with quantity controls, delivery window selection, coupon code validation (`GREEN10`, `FRESH150`, `HARVEST15`), delivery address capture, and SSLCommerz / Stripe / Cash on Delivery payment callback routes (`/payment/success`, `/payment/fail`, `/payment/cancel`).
 - **Role-Based Dashboards with Visual Analytics:**
-  - **Admin Console:** 8 live KPIs, revenue & order charts, Store Manager activation/deactivation toggles, filterable Transaction ledger, and Coupon management.
+  - **Admin Console:** 8 live KPIs, revenue & order charts, Store Manager activation/deactivation toggles, filterable Transaction ledger, Coupon management, and an **AI Providers** console (`/dashboard/admin/ai-settings`) for live model switching, auto-failover toggles, per-key usage/rate-limit monitoring, and latency testing.
   - **Store Manager Console:** Store-scoped product inventory with edit/delete modals, image-supported product creation, and live order status pipeline (`Pending` through `Delivered`).
   - **Customer Hub:** Order activity metrics, embedded cart view, delivery progress tracker, pending order cancellation, and profile updates.
-- **AI Grocery Shopping Assistant:** Floating catalog-aware concierge offering meal-based suggestions, weekly shopping lists, unit/quantity explanations, and in-stock alternatives with one-click basket actions.
+- **AI Grocery Shopping Assistant:** Floating catalog-aware concierge wired to the live backend (`/api/ai/chat`) with multi-key Groq failover (and optional Gemini fallback), offering meal-based suggestions, weekly shopping lists, unit/quantity explanations, and in-stock alternatives with one-click basket actions.
 - **Resilient UX States:** Custom loading splash screen, skeleton loaders, custom 404 & error boundaries, and bespoke vector empty states across cart, wishlist, search, orders, and transactions.
 
 ## NPM Packages Used
