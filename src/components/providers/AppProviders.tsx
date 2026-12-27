@@ -6,6 +6,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { StoreDataProvider } from "@/context/StoreDataContext";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { AIAssistant } from "@/components/shared/AIAssistant";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         <CartProvider>
           <WishlistProvider>
             {children}
+            <AIAssistant />
             <Toaster
               position="bottom-right"
               toastOptions={{
