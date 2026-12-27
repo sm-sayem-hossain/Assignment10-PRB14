@@ -117,7 +117,7 @@ export function HeroSection() {
   return (
     <section className="w-full overflow-x-clip">
       {/* 1. UPPER CRISP IVORY-WHITE HERO SHEET */}
-      <div className="relative z-10 bg-[#F8F9F5] rounded-b-[2.5rem] sm:rounded-b-[3rem] pt-10 sm:pt-14 pb-16 sm:pb-20">
+      <div className="relative z-10 bg-[#F9FAF4] rounded-b-[2.5rem] sm:rounded-b-[3rem] pt-10 sm:pt-14 pb-16 sm:pb-20">
         <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Copy & Metrics */}
@@ -248,7 +248,7 @@ export function HeroSection() {
                   </div>
 
                   {/* Single Signature Lime-Chartreuse Rating Circle */}
-                  <div className="absolute -left-5 bottom-11 w-11 h-11 rounded-full bg-[#D2DF57] text-[#0D110D] flex items-center justify-center text-xs font-semibold shadow-md">
+                  <div className="absolute -left-5 bottom-11 w-11 h-11 rounded-full bg-[#C9DC73] text-[#0D110D] flex items-center justify-center text-xs font-semibold shadow-md">
                     {slide.rating}
                   </div>
                 </div>
@@ -288,7 +288,7 @@ export function HeroSection() {
       </div>
 
       {/* 2. LOWER CURVED DEEP FOREST "SHOP NOW" BAND */}
-      <div className="bg-[#132A17] text-white -mt-12 pt-20 sm:pt-24 pb-16 sm:pb-20">
+      <div className="bg-[#1C2F1C] text-white -mt-12 pt-20 sm:pt-24 pb-14 sm:pb-18">
         <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
           {/* Top Category Pills + Dark Rounded Search Bar */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
@@ -314,7 +314,7 @@ export function HeroSection() {
 
             <form
               onSubmit={handleSearchSubmit}
-              className="relative flex items-center w-full md:w-[270px] rounded-xl bg-[#0C1C0F] border border-white/20 overflow-hidden"
+              className="relative flex items-center w-full md:w-[270px] rounded-xl bg-[#142414] border border-white/20 overflow-hidden"
             >
               <input
                 type="text"
@@ -344,7 +344,7 @@ export function HeroSection() {
               </p>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D2DF57] hover:underline pt-1"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C9DC73] hover:underline pt-1"
               >
                 <span>View all ({products.length})</span>
                 <ArrowRight size={13} />

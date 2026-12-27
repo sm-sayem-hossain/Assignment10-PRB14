@@ -23,14 +23,14 @@ export function PartnerStoresSection() {
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#132A17] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-[#C9DC73] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
               Neighborhood Collective
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white">
               Partner Grocery Stores
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/70 max-w-sm leading-relaxed">
             Shop directly from curated independent markets, farm co-ops, and dairy specialists across the city.
           </p>
         </div>
@@ -71,21 +71,21 @@ export function PartnerStoresSection() {
                     </div>
 
                     <div className="px-1">
-                      <h3 className="text-lg font-medium text-[#0D110D] group-hover:text-[#132A17] transition-colors">
+                      <h3 className="text-lg font-medium text-white group-hover:text-[#C9DC73] transition-colors">
                         {store.name}
                       </h3>
-                      <p className="text-xs text-[#646B64] mt-1 leading-relaxed">
+                      <p className="text-xs text-white/70 mt-1 leading-relaxed">
                         {store.tagline}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-4 mt-4 px-1 text-xs">
-                    <span className="text-[#646B64] flex items-center gap-1.5">
-                      <MapPin size={12} className="text-[#132A17]" />
+                    <span className="text-white/65 flex items-center gap-1.5">
+                      <MapPin size={12} className="text-[#C9DC73]" />
                       {store.location}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#132A17]">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#C9DC73]">
                       <span>{itemCount} items</span>
                       <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                     </span>

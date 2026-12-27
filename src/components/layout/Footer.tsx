@@ -16,7 +16,7 @@ import {
 import { BotanicalWaves } from "@/components/shared/BotanicalWaves";
 import { GreenBasketLogoMark } from "@/components/shared/Illustrations";
 
-export function Footer() {
+export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -36,12 +36,16 @@ export function Footer() {
           className="absolute inset-0 flex flex-col pointer-events-none -bottom-1"
           aria-hidden="true"
         >
-          <div className="h-1/2 w-full bg-[#F8F9F5]" />
-          <div className="h-1/2 w-full bg-[#132A17]" />
+          <div
+            className={`h-1/2 w-full ${
+              onDarkBase ? "bg-[#1C2F1C]" : "bg-[#F9FAF4]"
+            }`}
+          />
+          <div className="h-1/2 w-full bg-[#1C2F1C]" />
         </div>
 
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 md:px-10">
-          <div className="bg-[#0C1C0F] rounded-[2rem] sm:rounded-[2.5rem] py-12 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16 shadow-[0_24px_60px_-20px_rgba(12,28,15,0.5)] relative overflow-hidden min-h-[360px] flex flex-col justify-between">
+          <div className="bg-[#142414] rounded-[2rem] sm:rounded-[2.5rem] py-12 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16 shadow-[0_24px_60px_-20px_rgba(12,28,15,0.5)] relative overflow-hidden min-h-[360px] flex flex-col justify-between">
             <div className="absolute inset-0 pointer-events-auto z-0 opacity-75">
               <BotanicalWaves dotColor="rgba(255, 255, 255, 0.24)" />
             </div>
@@ -156,7 +160,7 @@ export function Footer() {
       </div>
 
       {/* Main 5-Column Directory */}
-      <div className="w-full bg-[#132A17] text-white pt-14 sm:pt-16 pb-20 md:pb-10 -mt-px">
+      <div className="w-full bg-[#1C2F1C] text-white pt-14 sm:pt-16 pb-20 md:pb-10 -mt-px">
         <div className="max-w-[1320px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 pb-10 border-b border-white/10">
             {/* Brand Info */}

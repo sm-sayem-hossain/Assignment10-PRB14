@@ -108,8 +108,8 @@ export function FreshnessStickySection() {
           </div>
         </div>
 
-        <div className="hidden md:block absolute right-0 -top-4 bg-[#F8F9F5] pl-6 pb-3 rounded-bl-3xl max-w-md">
-          <p className="text-2xl lg:text-[2rem] font-normal text-[#0D110D] leading-[1.15] text-right">
+        <div className="hidden md:block absolute right-0 -top-4 bg-[#1C2F1C] pl-6 pb-3 rounded-bl-3xl max-w-md">
+          <p className="text-2xl lg:text-[2rem] font-normal text-white leading-[1.15] text-right">
             When groceries are
             <span className="block">not just a checklist</span>
           </p>
@@ -119,14 +119,14 @@ export function FreshnessStickySection() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#132A17] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-[#C9DC73] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
             Sourcing & Cold Chain
           </span>
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white">
             How Freshness Travels
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
+        <p className="text-xs sm:text-sm text-white/70 max-w-sm leading-relaxed">
           Scroll through our four-step quality standard designed around farm proximity and chilled dispatch.
         </p>
       </div>
@@ -179,33 +179,62 @@ export function FreshnessStickySection() {
                 onMouseEnter={() => setActiveChapter(index)}
                 className={`gb-story-chapter rounded-[1.75rem] p-6 sm:p-7 transition-all duration-300 cursor-default ${
                   isActive
-                    ? "bg-[#FFFFFF] opacity-100"
-                    : "bg-[#FFFFFF]/50 opacity-60 hover:opacity-90"
+                    ? "bg-white text-[#0D110D] opacity-100"
+                    : "bg-[#142414] text-white opacity-80 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-center gap-3 mb-2.5">
-                  <span className="font-mono-tabular text-xs font-semibold text-[#132A17]">
+                  <span
+                    className={`font-mono-tabular text-xs font-semibold ${
+                      isActive ? "text-[#1C2F1C]" : "text-[#C9DC73]"
+                    }`}
+                  >
                     {chapter.number}
                   </span>
-                  <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64]">
+                  <span
+                    className={`text-[11px] font-medium uppercase tracking-[0.18em] ${
+                      isActive ? "text-[#646B64]" : "text-white/65"
+                    }`}
+                  >
                     {chapter.eyebrow}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-medium tracking-tight text-[#0D110D] mb-2">
+                <h3
+                  className={`text-xl font-medium tracking-tight mb-2 ${
+                    isActive ? "text-[#0D110D]" : "text-white"
+                  }`}
+                >
                   {chapter.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#646B64] leading-relaxed mb-5">
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed mb-5 ${
+                    isActive ? "text-[#646B64]" : "text-white/75"
+                  }`}
+                >
                   {chapter.description}
                 </p>
 
                 <div className="grid grid-cols-2 gap-3.5">
                   {chapter.metrics.map((m) => (
-                    <div key={m.label} className="rounded-2xl bg-[#FFFFFF] px-4 py-3">
-                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#646B64] block">
+                    <div
+                      key={m.label}
+                      className={`rounded-2xl px-4 py-3 ${
+                        isActive ? "bg-[#F9FAF4]" : "bg-white/10"
+                      }`}
+                    >
+                      <span
+                        className={`text-[10px] uppercase tracking-[0.16em] block ${
+                          isActive ? "text-[#646B64]" : "text-white/60"
+                        }`}
+                      >
                         {m.label}
                       </span>
-                      <span className="text-sm font-medium text-[#0D110D] mt-0.5 block">
+                      <span
+                        className={`text-sm font-medium mt-0.5 block ${
+                          isActive ? "text-[#0D110D]" : "text-white"
+                        }`}
+                      >
                         {m.value}
                       </span>
                     </div>

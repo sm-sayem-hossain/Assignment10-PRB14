@@ -11,16 +11,16 @@ import { PartnerStoresSection } from "@/components/home/PartnerStoresSection";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F5] text-[#0D110D]">
+    <div className="min-h-screen flex flex-col bg-[#1C2F1C] text-white">
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 bg-[#1C2F1C]">
         <HeroSection />
         <WhyChooseSection />
         <SpecialOffersSection />
         <FreshnessStickySection />
         <PartnerStoresSection />
       </main>
-      <Footer />
+      <Footer onDarkBase />
     </div>
   );
 }

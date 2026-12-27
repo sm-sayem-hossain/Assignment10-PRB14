@@ -58,14 +58,14 @@ export function WhyChooseSection() {
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#132A17] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-[#C9DC73] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
               Why Choose GreenBasket?
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white">
               Designed Around Freshness & Trust
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/70 max-w-sm leading-relaxed">
             Quality organic produce, fair local store pricing, fast home delivery, and secure checkout built into one seamless marketplace.
           </p>
         </div>
@@ -103,9 +103,9 @@ export function WhyChooseSection() {
             </div>
 
             {/* Pill CTA revealed below image */}
-            <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 whitespace-nowrap flex items-center gap-2.5 h-[44px] pl-[18px] pr-[6px] rounded-full bg-[#132A17] text-xs font-bold tracking-wider uppercase transition-all duration-[400ms]">
+            <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 whitespace-nowrap flex items-center gap-2.5 h-[44px] pl-[18px] pr-[6px] rounded-full bg-white text-[#0D110D] text-xs font-bold tracking-wider uppercase transition-all duration-[400ms]">
               <span>{card.ctaLabel}</span>
-              <span className="w-8 h-8 rounded-full bg-white text-[#111111] grid place-items-center">
+              <span className="w-8 h-8 rounded-full bg-[#1C2F1C] text-white grid place-items-center">
                 <ArrowRight size={15} strokeWidth={2.2} />
               </span>
             </span>

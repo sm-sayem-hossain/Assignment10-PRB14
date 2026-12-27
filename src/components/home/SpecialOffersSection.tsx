@@ -23,14 +23,14 @@ export function SpecialOffersSection() {
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#132A17] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-[#C9DC73] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
               Seasonal Reductions
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white">
               Special Offers
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/70 max-w-sm leading-relaxed">
             Direct harvest surpluses and weekly partner reductions across fresh produce, pantry staples, and wild catch.
           </p>
         </div>
@@ -46,7 +46,7 @@ export function SpecialOffersSection() {
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="group rounded-[1.5rem] bg-[#FFFFFF] hover:bg-[#F2F3EF] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
+                className="group rounded-[1.5rem] bg-white hover:bg-[#F9FAF4] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
               >
                 <div className="flex gap-4 items-center">
                   <Link
