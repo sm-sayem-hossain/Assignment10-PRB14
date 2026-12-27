@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/shared/MotionPrimitives";
 
@@ -13,7 +12,7 @@ const WHY_CARDS = [
     title: "FRESH PRODUCE",
     description:
       "Hand-selected organic greens and orchard fruit harvested within 24 hours of dispatch.",
-    ctaLabel: "SHOP FRESH PRODUCE",
+    ctaLabel: "SHOP PRODUCE",
     href: "/shop?category=Fresh+Produce",
     image:
       "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=900&auto=format&fit=crop&q=80",
@@ -23,10 +22,10 @@ const WHY_CARDS = [
     title: "COLD DISPATCH",
     description:
       "Insulated 45-minute express couriers and flexible morning or evening windows.",
-    ctaLabel: "EXPLORE GROCERIES",
+    ctaLabel: "EXPLORE MARKET",
     href: "/shop",
     image:
-      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1470058869958-2a77ade41c02?w=900&auto=format&fit=crop&q=80",
   },
   {
     id: "fair-pricing",
@@ -51,10 +50,6 @@ const WHY_CARDS = [
 ];
 
 export function WhyChooseSection() {
-  // Default 2nd card (index 1) to active hovered treatment matching the showcase composition,
-  // and smoothly transition whichever card the user hovers over.
-  const [activeCard, setActiveCard] = useState<number>(1);
-
   return (
     <section
       id="why-greenbasket"
@@ -71,97 +66,51 @@ export function WhyChooseSection() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#5A655C] max-w-sm leading-relaxed">
-            Hover over each pillar to explore how quality produce, affordable store pricing, fast delivery, and secure checkout work together.
+            Quality organic produce, fair local store pricing, fast home delivery, and secure checkout built into one seamless marketplace.
           </p>
         </div>
       </Reveal>
 
-      {/* 4-Card Row matching Reference Image 2 (Height-compress + hairline + bottom pill button) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        {WHY_CARDS.map((card, index) => {
-          const isHovered = activeCard === index;
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {WHY_CARDS.map((card) => (
+          <Link
+            key={card.id}
+            href={card.href}
+            className="group relative block h-[300px] text-white no-underline outline-none"
+          >
+            {/* Image Area: compresses upward from bottom on hover */}
+            <div className="absolute top-0 left-0 right-0 bottom-0 group-hover:bottom-[56px] group-focus-visible:bottom-[56px] rounded-[28px] overflow-hidden bg-[#18251B] transition-[bottom] duration-[400ms] ease-out group-focus-visible:outline-[3px] group-focus-visible:outline-[#8fbf7f] group-focus-visible:outline-offset-2">
+              <Image
+                src={card.image}
+                alt={card.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+              {/* Dark overlay matching .media::after */}
+              <div className="absolute inset-0 bg-black opacity-20 group-hover:opacity-55 group-focus-visible:opacity-55 transition-opacity duration-[400ms]" />
 
-          return (
-            <div
-              key={card.id}
-              onMouseEnter={() => setActiveCard(index)}
-              onFocus={() => setActiveCard(index)}
-              className="h-[310px] sm:h-[330px] flex flex-col justify-between items-center"
-            >
-              {/* Photo Card */}
-              <motion.div
-                animate={{
-                  height: isHovered ? 268 : 330,
-                }}
-                transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full rounded-[1.5rem] overflow-hidden bg-[#18251B] shadow-[0_18px_40px_-20px_rgba(20,26,21,0.35)]"
-              >
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  className={`object-cover transition-transform duration-500 ${
-                    isHovered ? "scale-105 brightness-75" : "scale-100 brightness-90"
-                  }`}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-                <div
-                  className={`absolute inset-0 transition-opacity duration-300 ${
-                    isHovered
-                      ? "bg-[#111B13]/58"
-                      : "bg-gradient-to-t from-[#111B13]/65 via-[#111B13]/25 to-[#111B13]/20"
-                  }`}
-                />
-
-                {/* Card Copy Centered-Left */}
-                <div className="relative z-10 h-full flex flex-col justify-center px-6 text-[#FAFAF8]">
-                  <h3 className="text-lg font-extrabold tracking-[0.04em] uppercase">
-                    {card.title}
-                  </h3>
-
-                  {/* Thin crisp hairline drawn on hovered state */}
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      scaleX: isHovered ? 1 : 0,
-                      opacity: isHovered ? 0.65 : 0,
-                      marginTop: isHovered ? 8 : 0,
-                      marginBottom: isHovered ? 8 : 4,
-                    }}
-                    transition={{ duration: 0.25 }}
-                    className="h-px w-full bg-[#FAFAF8] origin-left"
-                  />
-
-                  <p className="text-xs text-[#E4EBE5] leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Pill Button Revealed Beneath Hovered Card */}
-              <motion.div
-                initial={false}
-                animate={{
-                  opacity: isHovered ? 1 : 0,
-                  y: isHovered ? 0 : 8,
-                  pointerEvents: isHovered ? "auto" : "none",
-                }}
-                transition={{ duration: 0.26, ease: "easeOut" }}
-                className="pt-3"
-              >
-                <Link
-                  href={card.href}
-                  className="inline-flex items-center gap-3 bg-[#1F2C22] hover:bg-[#141A15] text-[#FAFAF8] pl-5 pr-1.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-md transition-colors"
-                >
-                  <span>{card.ctaLabel}</span>
-                  <span className="w-6 h-6 rounded-full bg-[#FAFAF8] text-[#141A15] flex items-center justify-center">
-                    <ArrowRight size={13} />
-                  </span>
-                </Link>
-              </motion.div>
+              {/* Text block positioned at top: 52% */}
+              <div className="absolute left-5 right-4 top-[50%] z-10">
+                <h3 className="relative text-[1.18rem] font-bold tracking-[0.02em] pb-[6px] mb-[6px]">
+                  {card.title}
+                  <span className="absolute left-0 bottom-0 h-[1.5px] w-full bg-white origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-[400ms]" />
+                </h3>
+                <p className="text-[0.82rem] leading-[1.4] text-white/95 line-clamp-3">
+                  {card.description}
+                </p>
+              </div>
             </div>
-          );
-        })}
+
+            {/* Pill CTA revealed below image */}
+            <span className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-[10px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 whitespace-nowrap flex items-center gap-2.5 h-[44px] pl-[18px] pr-[6px] rounded-full bg-[#1f1f1f] text-xs font-bold tracking-wider uppercase transition-all duration-[400ms]">
+              <span>{card.ctaLabel}</span>
+              <span className="w-8 h-8 rounded-full bg-white text-[#111111] grid place-items-center">
+                <ArrowRight size={15} strokeWidth={2.2} />
+              </span>
+            </span>
+          </Link>
+        ))}
       </div>
     </section>
   );
