@@ -4,8 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Heart, Search, ShoppingBag } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const FIXED_HERO_BACKDROP =
   "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1800&auto=format&fit=crop&q=80";
@@ -58,39 +57,7 @@ const HERO_SLIDES = [
   },
 ];
 
-function BotanicalLeafAccent() {
-  return (
-    <svg
-      viewBox="0 0 120 120"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-auto"
-      aria-hidden="true"
-    >
-      <path
-        d="M22 98C26 56 54 24 98 18C94 60 64 92 22 98Z"
-        fill="#39593B"
-      />
-      <path
-        d="M22 98C44 74 66 50 94 22"
-        stroke="#8BB08A"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        opacity="0.7"
-      />
-      <path
-        d="M44 74C58 70 70 62 78 52M54 62C52 50 56 39 64 31M62 56C72 54 81 48 87 40"
-        stroke="#8BB08A"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        opacity="0.45"
-      />
-    </svg>
-  );
-}
-
 export function HeroSection() {
-  const { user, getDashboardPath } = useAuth();
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -127,31 +94,6 @@ export function HeroSection() {
 
         <div className="gb-hero-wrap">
           <div className="gb-hero-panel">
-            {/* Inline Glass Navigation Row */}
-            <nav className="gb-hero-nav">
-              <Link href="/#about-greenbasket">ABOUT US</Link>
-              <Link href="/shop">CATALOG</Link>
-              <Link href="/#freshness-craft">QUALITY</Link>
-              <Link href="/#offers" className="font-semibold">
-                OFFERS
-              </Link>
-              <Link href="/#partner-stores">STORES</Link>
-              <Link href={user ? getDashboardPath() : "/login"}>
-                {user ? "DASHBOARD" : "ACCOUNT"}
-              </Link>
-              <div className="flex items-center gap-[10px]">
-                <Link href="/shop" aria-label="Search groceries">
-                  <Search size={13} strokeWidth={1.6} />
-                </Link>
-                <Link href="/wishlist" aria-label="Wishlist">
-                  <Heart size={13} strokeWidth={1.6} />
-                </Link>
-                <Link href="/cart" aria-label="Shopping basket">
-                  <ShoppingBag size={13} strokeWidth={1.6} />
-                </Link>
-              </div>
-            </nav>
-
             {/* Square Overlapping Product/Produce Photo */}
             <div
               className="gb-hero-abs gb-hero-photo bg-[#18251B]"
@@ -176,14 +118,6 @@ export function HeroSection() {
                   />
                 </motion.div>
               </AnimatePresence>
-            </div>
-
-            {/* Overlapping Botanical Leaf Vector Accent */}
-            <div
-              className="gb-hero-abs gb-hero-leaf"
-              style={{ "--x": 248, "--y": 36 } as React.CSSProperties}
-            >
-              <BotanicalLeafAccent />
             </div>
 
             {/* Bold Stacked Headline */}
@@ -258,8 +192,9 @@ export function HeroSection() {
       {/* 2. EDITORIAL MARKET TICKET & ABOUT SECTION */}
       <div
         id="about-greenbasket"
-        className="w-full max-w-[1320px] mx-auto px-5 md:px-12 py-12 sm:py-16 scroll-mt-24"
+        className="relative z-20 -mt-8 rounded-t-[2.2rem] bg-[#FFFFFF] w-full pt-12 sm:pt-16 pb-10 scroll-mt-24"
       >
+        <div className="w-full max-w-[1320px] mx-auto px-5 md:px-12">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
           <div>
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#141A15] mb-1">
@@ -338,6 +273,7 @@ export function HeroSection() {
               </span>
             </Link>
           </div>
+        </div>
         </div>
       </div>
     </section>
