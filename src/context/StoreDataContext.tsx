@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
   INITIAL_COUPONS,
   INITIAL_ORDERS,
@@ -8,6 +8,8 @@ import {
   INITIAL_REVIEWS,
   INITIAL_TRANSACTIONS,
 } from "@/data/groceries";
+import { useAuth } from "@/context/AuthContext";
+import { apiFetch } from "@/lib/api";
 import type {
   Coupon,
   DeliveryAddress,
@@ -69,13 +71,9 @@ interface StoreDataContextValue {
 
 const StoreDataContext = createContext<StoreDataContextValue | null>(null);
 
-const KEY_PRODUCTS = "gb_products_v2";
-const KEY_ORDERS = "gb_orders_v1";
-const KEY_TRANSACTIONS = "gb_transactions_v1";
-const KEY_COUPONS = "gb_coupons_v1";
-const KEY_REVIEWS = "gb_reviews_v1";
-
 export function StoreDataProvider({ children }: { children: React.ReactNode }) {
+  const { user, isAuthReady } = useAuth();
+
   const [products, setProducts] = useState<GroceryProduct[]>(INITIAL_PRODUCTS);
   const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
   const [transactions, setTransactions] =
@@ -83,59 +81,145 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
   const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
   const [reviews, setReviews] = useState<ProductReview[]>(INITIAL_REVIEWS);
 
-  useEffect(() => {
-    queueMicrotask(() => {
-      try {
-        const p = localStorage.getItem(KEY_PRODUCTS);
-        const o = localStorage.getItem(KEY_ORDERS);
-        const t = localStorage.getItem(KEY_TRANSACTIONS);
-        const c = localStorage.getItem(KEY_COUPONS);
-        const r = localStorage.getItem(KEY_REVIEWS);
+  const loadPublicData = useCallback(async () => {
+    try {
+      const [prodRes, cpnRes, revRes] = await Promise.all([
+        apiFetch<{ success?: boolean; products?: GroceryProduct[] }>(
+          "/api/products?limit=100",
+          { skipAuth: true }
+        ),
+        apiFetch<{ success?: boolean; coupons?: Coupon[] }>("/api/coupons", {
+          skipAuth: true,
+        }),
+        apiFetch<{ success?: boolean; reviews?: ProductReview[] }>("/api/reviews", {
+          skipAuth: true,
+        }),
+      ]);
 
-        if (p) setProducts(JSON.parse(p));
-        if (o) setOrders(JSON.parse(o));
-        if (t) setTransactions(JSON.parse(t));
-        if (c) setCoupons(JSON.parse(c));
-        if (r) setReviews(JSON.parse(r));
-      } catch {}
-    });
+      if (prodRes.ok && Array.isArray(prodRes.data.products) && prodRes.data.products.length > 0) {
+        setProducts(prodRes.data.products);
+      }
+      if (cpnRes.ok && Array.isArray(cpnRes.data.coupons)) {
+        setCoupons(cpnRes.data.coupons);
+      }
+      if (revRes.ok && Array.isArray(revRes.data.reviews)) {
+        setReviews(revRes.data.reviews);
+      }
+    } catch {}
   }, []);
 
-  const persist = <T,>(key: string, data: T, setter: (v: T) => void) => {
-    setter(data);
+  const loadRoleData = useCallback(async (role: string) => {
     try {
-      localStorage.setItem(key, JSON.stringify(data));
+      if (role === "admin") {
+        const [txRes, analyticsRes] = await Promise.all([
+          apiFetch<{ success?: boolean; transactions?: Transaction[] }>(
+            "/api/admin/transactions"
+          ),
+          apiFetch<{ success?: boolean; recentOrders?: Order[] }>(
+            "/api/analytics/admin"
+          ),
+        ]);
+        if (txRes.ok && Array.isArray(txRes.data.transactions)) {
+          setTransactions(txRes.data.transactions);
+        }
+        if (analyticsRes.ok && Array.isArray(analyticsRes.data.recentOrders)) {
+          setOrders(analyticsRes.data.recentOrders);
+        }
+      } else if (role === "manager") {
+        const ordRes = await apiFetch<{ success?: boolean; orders?: Order[] }>(
+          "/api/manager/orders"
+        );
+        if (ordRes.ok && Array.isArray(ordRes.data.orders)) {
+          setOrders(ordRes.data.orders);
+        }
+      } else {
+        const ordRes = await apiFetch<{ success?: boolean; orders?: Order[] }>(
+          "/api/orders/my"
+        );
+        if (ordRes.ok && Array.isArray(ordRes.data.orders)) {
+          setOrders(ordRes.data.orders);
+        }
+      }
     } catch {}
-  };
+  }, []);
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      void loadPublicData();
+    });
+  }, [loadPublicData]);
+
+  useEffect(() => {
+    if (!isAuthReady || !user) return;
+    queueMicrotask(() => {
+      void loadRoleData(user.role);
+    });
+  }, [isAuthReady, user, loadRoleData]);
 
   const addProduct = (
     data: Omit<GroceryProduct, "id" | "rating" | "reviewsCount" | "createdAt">
   ): GroceryProduct => {
-    const created: GroceryProduct = {
+    const tempId = `gb-${Date.now()}`;
+    const optimistic: GroceryProduct = {
       ...data,
-      id: `gb-${Date.now()}`,
+      id: tempId,
       rating: 4.8,
       reviewsCount: 0,
       createdAt: new Date().toISOString(),
     };
-    persist(KEY_PRODUCTS, [created, ...products], setProducts);
-    return created;
+    setProducts((prev) => [optimistic, ...prev]);
+
+    void apiFetch<{ success?: boolean; product?: GroceryProduct }>("/api/products", {
+      method: "POST",
+      body: JSON.stringify({
+        name: data.name,
+        category: data.category,
+        description: data.description,
+        image: data.image,
+        unit: data.unit,
+        price: data.price,
+        discountPrice: data.discountPrice,
+        stock: data.stock,
+        origin: data.origin,
+        shelfLife: data.shelfLife,
+        organic: data.organic,
+        featured: data.featured ?? false,
+        nutritionHighlight: data.nutritionHighlight,
+      }),
+    }).then((res) => {
+      if (res.ok && res.data.product) {
+        setProducts((prev) =>
+          prev.map((p) => (p.id === tempId ? res.data.product! : p))
+        );
+      }
+    });
+
+    return optimistic;
   };
 
   const updateProduct = (id: string, updates: Partial<GroceryProduct>) => {
-    persist(
-      KEY_PRODUCTS,
-      products.map((p) => (p.id === id ? { ...p, ...updates } : p)),
-      setProducts
+    setProducts((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, ...updates } : p))
     );
+
+    void apiFetch<{ success?: boolean; product?: GroceryProduct }>(
+      `/api/products/${id}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(updates),
+      }
+    ).then((res) => {
+      if (res.ok && res.data.product) {
+        setProducts((prev) =>
+          prev.map((p) => (p.id === id ? res.data.product! : p))
+        );
+      }
+    });
   };
 
   const deleteProduct = (id: string) => {
-    persist(
-      KEY_PRODUCTS,
-      products.filter((p) => p.id !== id),
-      setProducts
-    );
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    void apiFetch(`/api/products/${id}`, { method: "DELETE" });
   };
 
   const createOrder = (input: CreateOrderInput): Order => {
@@ -152,7 +236,7 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
     const transactionId = `${prefix}-${Date.now().toString().slice(-8)}`;
     const now = new Date().toISOString();
 
-    const newOrder: Order = {
+    const optimisticOrder: Order = {
       id: `ord-${Date.now()}`,
       orderNumber,
       customerId: input.customerId,
@@ -181,91 +265,133 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
       orderNumber,
       customerName: input.customerName,
       customerEmail: input.customerEmail,
-      storeName: newOrder.storeName,
+      storeName: optimisticOrder.storeName,
       amount: input.totalAmount,
       method: input.paymentMethod,
       paymentStatus: input.paymentStatus,
       timestamp: now,
     };
 
-    persist(KEY_ORDERS, [newOrder, ...orders], setOrders);
-    persist(KEY_TRANSACTIONS, [newTransaction, ...transactions], setTransactions);
+    setOrders((prev) => [optimisticOrder, ...prev]);
+    setTransactions((prev) => [newTransaction, ...prev]);
+    setProducts((prev) =>
+      prev.map((product) => {
+        const ordered = input.items.find((i) => i.productId === product.id);
+        return ordered
+          ? { ...product, stock: Math.max(0, product.stock - ordered.quantity) }
+          : product;
+      })
+    );
 
-    // Decrement product stock cleanly
-    const updatedProducts = products.map((product) => {
-      const ordered = input.items.find((item) => item.productId === product.id);
-      if (!ordered) return product;
-      return { ...product, stock: Math.max(0, product.stock - ordered.quantity) };
+    void apiFetch<{ success?: boolean; order?: Order; transaction?: Transaction }>(
+      "/api/orders",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          items: input.items.map((i) => ({
+            productId: i.productId,
+            quantity: i.quantity,
+          })),
+          deliveryInfo: input.deliveryInfo,
+          paymentMethod: input.paymentMethod,
+          couponCode: input.couponCode,
+        }),
+      }
+    ).then((res) => {
+      if (res.ok && res.data.order) {
+        setOrders((prev) =>
+          prev.map((o) => (o.id === optimisticOrder.id ? res.data.order! : o))
+        );
+        if (res.data.transaction) {
+          setTransactions((prev) =>
+            prev.map((t) =>
+              t.id === newTransaction.id ? res.data.transaction! : t
+            )
+          );
+        }
+        void loadPublicData();
+      }
     });
-    persist(KEY_PRODUCTS, updatedProducts, setProducts);
 
-    if (input.couponCode) {
-      persist(
-        KEY_COUPONS,
-        coupons.map((c) =>
-          c.code.toUpperCase() === input.couponCode?.toUpperCase()
-            ? { ...c, usedCount: c.usedCount + 1 }
-            : c
-        ),
-        setCoupons
-      );
-    }
-
-    return newOrder;
+    return optimisticOrder;
   };
 
   const updateOrderStatus = (orderId: string, status: OrderStatus) => {
     const now = new Date().toISOString();
-    persist(
-      KEY_ORDERS,
-      orders.map((o) =>
+    setOrders((prev) =>
+      prev.map((o) =>
         o.id === orderId ? { ...o, orderStatus: status, updatedAt: now } : o
-      ),
-      setOrders
+      )
     );
+
+    if (user?.role === "customer" && status === "Cancel") {
+      void apiFetch(`/api/orders/${orderId}/cancel`, { method: "PATCH" });
+    } else if (user?.role === "manager" || user?.role === "admin") {
+      void apiFetch(`/api/manager/orders/${orderId}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({ status }),
+      });
+    }
   };
 
   const updateOrderPayment = (orderId: string, paymentStatus: PaymentStatus) => {
     const target = orders.find((o) => o.id === orderId);
     const now = new Date().toISOString();
 
-    persist(
-      KEY_ORDERS,
-      orders.map((o) =>
+    setOrders((prev) =>
+      prev.map((o) =>
         o.id === orderId ? { ...o, paymentStatus, updatedAt: now } : o
-      ),
-      setOrders
+      )
     );
 
     if (target) {
-      persist(
-        KEY_TRANSACTIONS,
-        transactions.map((t) =>
+      setTransactions((prev) =>
+        prev.map((t) =>
           t.orderNumber === target.orderNumber
             ? { ...t, paymentStatus, timestamp: now }
             : t
-        ),
-        setTransactions
+        )
       );
     }
   };
 
   const createCoupon = (coupon: Omit<Coupon, "id" | "usedCount">) => {
-    const created: Coupon = {
+    const tempId = `cpn-${Date.now()}`;
+    const optimistic: Coupon = {
       ...coupon,
-      id: `cpn-${Date.now()}`,
+      id: tempId,
       code: coupon.code.trim().toUpperCase(),
       usedCount: 0,
     };
-    persist(KEY_COUPONS, [created, ...coupons], setCoupons);
+    setCoupons((prev) => [optimistic, ...prev]);
+
+    void apiFetch<{ success?: boolean; coupon?: Coupon }>("/api/coupons", {
+      method: "POST",
+      body: JSON.stringify(coupon),
+    }).then((res) => {
+      if (res.ok && res.data.coupon) {
+        setCoupons((prev) =>
+          prev.map((c) => (c.id === tempId ? res.data.coupon! : c))
+        );
+      }
+    });
   };
 
   const toggleCoupon = (couponId: string) => {
-    persist(
-      KEY_COUPONS,
-      coupons.map((c) => (c.id === couponId ? { ...c, isActive: !c.isActive } : c)),
-      setCoupons
+    setCoupons((prev) =>
+      prev.map((c) => (c.id === couponId ? { ...c, isActive: !c.isActive } : c))
     );
+
+    void apiFetch<{ success?: boolean; coupon?: Coupon }>(
+      `/api/coupons/${couponId}/toggle`,
+      { method: "PATCH" }
+    ).then((res) => {
+      if (res.ok && res.data.coupon) {
+        setCoupons((prev) =>
+          prev.map((c) => (c.id === couponId ? res.data.coupon! : c))
+        );
+      }
+    });
   };
 
   const validateCoupon = (code: string, subtotal: number) => {
@@ -313,22 +439,45 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
     rating: number;
     comment: string;
   }) => {
-    const newReview: ProductReview = {
-      id: `rev-${Date.now()}`,
+    const tempId = `rev-${Date.now()}`;
+    const optimistic: ProductReview = {
+      id: tempId,
       ...input,
       createdAt: new Date().toISOString(),
       verifiedPurchase: true,
     };
-    const nextReviews = [newReview, ...reviews];
-    persist(KEY_REVIEWS, nextReviews, setReviews);
+    const nextReviews = [optimistic, ...reviews];
+    setReviews(nextReviews);
 
     const productReviews = nextReviews.filter((r) => r.productId === input.productId);
     const avgRating =
       productReviews.reduce((sum, r) => sum + r.rating, 0) / productReviews.length;
 
-    updateProduct(input.productId, {
-      rating: Number(avgRating.toFixed(1)),
-      reviewsCount: productReviews.length,
+    setProducts((prev) =>
+      prev.map((p) =>
+        p.id === input.productId
+          ? {
+              ...p,
+              rating: Number(avgRating.toFixed(1)),
+              reviewsCount: productReviews.length,
+            }
+          : p
+      )
+    );
+
+    void apiFetch<{ success?: boolean; review?: ProductReview }>("/api/reviews", {
+      method: "POST",
+      body: JSON.stringify({
+        productId: input.productId,
+        rating: input.rating,
+        comment: input.comment,
+      }),
+    }).then((res) => {
+      if (res.ok && res.data.review) {
+        setReviews((prev) =>
+          prev.map((r) => (r.id === tempId ? res.data.review! : r))
+        );
+      }
     });
   };
 
