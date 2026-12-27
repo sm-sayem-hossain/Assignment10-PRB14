@@ -7,6 +7,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Heart, Search, ShoppingBag } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
+const FIXED_HERO_BACKDROP =
+  "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1800&auto=format&fit=crop&q=80";
+
 const HERO_SLIDES = [
   {
     id: 1,
@@ -109,27 +112,18 @@ export function HeroSection() {
 
   return (
     <section className="w-full">
-      {/* 1. EXACT PROPORTIONAL FROSTED BOTANICAL HERO */}
+      {/* 1. EXACT PROPORTIONAL FROSTED BOTANICAL HERO (FIXED BACKDROP) */}
       <div className="gb-hero bg-[#16240F]">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slide.backdropImage}
-            initial={{ opacity: 0.45, scale: 1.02 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0.4 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={slide.backdropImage}
-              alt="Fresh botanical background"
-              fill
-              priority
-              className="object-cover"
-              sizes="100vw"
-            />
-          </motion.div>
-        </AnimatePresence>
+        <div className="absolute inset-0">
+          <Image
+            src={FIXED_HERO_BACKDROP}
+            alt="Fresh botanical background"
+            fill
+            priority
+            className="object-cover"
+            sizes="100vw"
+          />
+        </div>
 
         <div className="gb-hero-wrap">
           <div className="gb-hero-panel">
