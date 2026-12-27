@@ -21,14 +21,18 @@ import { useStoreData } from "@/context/StoreDataContext";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { formatCurrency } from "@/lib/utils";
 
+import {
+  INSIDE_DHAKA_CHARGE,
+  OUTSIDE_DHAKA_CHARGE,
+  getDeliveryChargeByDistrict,
+  getDeliveryZoneLabel,
+} from "@/data/bangladeshLocations";
+
 const DELIVERY_SLOTS = [
   "Express (45 min)",
   "Morning (8 AM - 11 AM)",
   "Evening (5 PM - 8 PM)",
 ];
-
-const FREE_DELIVERY_THRESHOLD = 1500;
-const STANDARD_DELIVERY_FEE = 60;
 
 export function CartView({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
@@ -53,13 +57,22 @@ export function CartView({ compact = false }: { compact?: boolean }) {
     return validateCoupon(appliedCouponCode, cartSubtotal);
   }, [appliedCouponCode, cartSubtotal, validateCoupon]);
 
+  const defaultAddr = useMemo(() => {
+    const list = user?.savedAddresses ?? [];
+    return list.find((a) => a.isDefault) ?? list[0] ?? null;
+  }, [user?.savedAddresses]);
+
   const discount = couponEval.valid ? couponEval.discount : 0;
   const deliveryCharge =
-    cartSubtotal === 0 || cartSubtotal >= FREE_DELIVERY_THRESHOLD
+    cartSubtotal === 0
       ? 0
-      : STANDARD_DELIVERY_FEE;
+      : defaultAddr
+      ? getDeliveryChargeByDistrict(defaultAddr.district)
+      : INSIDE_DHAKA_CHARGE;
+  const deliveryLabel = defaultAddr
+    ? getDeliveryZoneLabel(defaultAddr.district)
+    : "Inside Dhaka";
   const totalPayable = Math.max(0, cartSubtotal - discount + deliveryCharge);
-  const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - cartSubtotal);
 
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,34 +109,20 @@ export function CartView({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="space-y-8">
-      {/* Free Delivery Progress */}
+      {/* Delivery Rate Banner */}
       <div className="rounded-3xl bg-[#132A17] text-[#FFFFFF] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[#132A17] flex items-center justify-center shrink-0">
-            <Truck size={18} className="text-[#A5BDA2]" />
+          <div className="w-10 h-10 rounded-2xl bg-[#1C3B21] flex items-center justify-center shrink-0">
+            <Truck size={18} className="text-[#C9DC73]" />
           </div>
           <div>
             <p className="text-xs sm:text-sm font-bold">
-              {remainingForFree === 0
-                ? "Complimentary cold-chain delivery unlocked on this basket"
-                : `Add ${formatCurrency(remainingForFree)} more for complimentary delivery`}
+              Inside Dhaka {formatCurrency(INSIDE_DHAKA_CHARGE)} · Outside Dhaka {formatCurrency(OUTSIDE_DHAKA_CHARGE)}
             </p>
             <p className="text-[11px] text-[#B9C7BA]">
               {cartCount} {cartCount === 1 ? "item" : "items"} ready for {deliverySlot}
+              {defaultAddr ? ` · Default: ${defaultAddr.thana}, ${defaultAddr.district}` : ""}
             </p>
-          </div>
-        </div>
-        <div className="w-full sm:w-44 shrink-0">
-          <div className="w-full h-1.5 rounded-full bg-[#FFFFFF]/15 overflow-hidden">
-            <div
-              className="h-full bg-[#A5BDA2] rounded-full transition-all duration-500"
-              style={{
-                width: `${Math.min(
-                  100,
-                  Math.round((cartSubtotal / FREE_DELIVERY_THRESHOLD) * 100)
-                )}%`,
-              }}
-            />
           </div>
         </div>
       </div>
@@ -294,9 +293,9 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                 </div>
               )}
               <div className="flex justify-between text-[#646B64]">
-                <span>Cold-Chain Delivery</span>
+                <span>Delivery ({deliveryLabel})</span>
                 <span className="font-mono-tabular font-semibold text-[#0D110D]">
-                  {deliveryCharge === 0 ? "Free" : formatCurrency(deliveryCharge)}
+                  {formatCurrency(deliveryCharge)}
                 </span>
               </div>
               <div className="flex justify-between items-baseline pt-3 text-base font-semibold text-[#0D110D]">

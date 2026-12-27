@@ -101,7 +101,17 @@ export default function ManagerOrdersPage() {
                     </p>
                     {order.deliveryInfo?.deliveryAddress && (
                       <p className="text-[11px] text-[#646B64]">
-                        {order.deliveryInfo.deliveryAddress} · {order.deliveryInfo.deliverySlot}
+                        {order.deliveryInfo.deliveryAddress}
+                        {order.deliveryInfo.deliveryZone
+                          ? ` · ${
+                              order.deliveryInfo.deliveryZone === "inside_dhaka"
+                                ? "Inside Dhaka"
+                                : "Outside Dhaka"
+                            }`
+                          : ""}
+                        {order.deliveryInfo.deliverySlot
+                          ? ` · ${order.deliveryInfo.deliverySlot}`
+                          : ""}
                       </p>
                     )}
                   </div>
