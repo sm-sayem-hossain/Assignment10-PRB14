@@ -4,12 +4,16 @@ import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { toast } from "sonner";
-import { ArrowRight, Eye, EyeOff, Lock, Mail, X } from "lucide-react";
+import { Eye, EyeOff, X } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { GoogleMark } from "@/components/shared/Illustrations";
-import { sendPasswordResetEmail } from "firebase/auth";
+import {
+  GoogleMark,
+  GreenBasketLogoMark,
+} from "@/components/shared/Illustrations";
+import { LoginIllustration } from "@/components/shared/LoginIllustration";
 import { useAuth } from "@/context/AuthContext";
 import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
 
@@ -88,170 +92,174 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="w-full max-w-[1100px] mx-auto px-5 md:px-10 py-10 sm:py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Left Editorial Column */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="lg:col-span-5 space-y-6"
-        >
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#132A17] block mb-2.5">
-              Member Access
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#0D110D] leading-[1.06]">
-              Welcome back to the market
-            </h1>
-            <p className="text-sm text-[#646B64] leading-relaxed mt-3">
-              Sign in to inspect product provenance, manage your neighborhood store, or track live cold-chain deliveries.
-            </p>
+    <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+      {/* Main Split Showcase Frame (#1C2F1C deep forest base + #F9FAF4 ivory form card) */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="relative rounded-[2.2rem] sm:rounded-[2.8rem] bg-[#1C2F1C] p-3 sm:p-5 overflow-hidden shadow-[0_32px_80px_-28px_rgba(20,36,20,0.45)]"
+      >
+        {/* Inner Studio Canvas */}
+        <div className="relative rounded-[1.8rem] sm:rounded-[2.2rem] bg-[#E8EDE2] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+          {/* Left Custom Illustration Stage */}
+          <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-end overflow-hidden bg-[#1C2F1C]">
+            <LoginIllustration className="w-full h-full object-cover" />
+            <div className="absolute top-7 left-7 right-7 pointer-events-none">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#1C2F1C]/70">
+                GreenBasket Market
+              </p>
+              <p className="text-lg font-semibold tracking-tight text-[#1C2F1C] mt-1 leading-snug max-w-[260px]">
+                Fresh harvest delivered straight to your doorstep.
+              </p>
+            </div>
           </div>
 
-          {redirectTarget && (
-            <div className="rounded-2xl bg-[#F2F3EF] p-4 text-xs text-[#132A17] font-medium">
-              Sign in to continue directly to your requested product or checkout page.
-            </div>
-          )}
+          {/* Right Floating Whitish Form Card */}
+          <div className="lg:col-span-6 bg-[#E8EDE2] lg:bg-[#1C2F1C]/0 relative flex items-center justify-center p-4 sm:p-6 lg:p-8">
+            {/* Subtle background continuation on desktop */}
+            <div
+              aria-hidden
+              className="hidden lg:block absolute inset-0 bg-gradient-to-b from-[#DCE5D5] via-[#E8EDE2] to-[#1C2F1C]"
+            />
 
-          {/* Subtle Demo Account Access */}
-          <div className="rounded-3xl bg-[#FFFFFF] p-5 space-y-3">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#646B64] block">
-              Quick Role Fill (Preview)
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {[
-                { label: "Customer", email: "customer@greenbasket.com" },
-                { label: "Store Manager", email: "manager@greenbasket.com" },
-                { label: "Admin", email: "admin@greenbasket.com" },
-              ].map((demo) => (
-                <button
-                  key={demo.label}
-                  type="button"
-                  onClick={() => handleQuickFill(demo.email)}
-                  className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#0D110D] hover:text-[#FFFFFF] text-xs font-semibold text-[#0D110D] transition-colors cursor-pointer"
-                >
-                  {demo.label}
-                </button>
-              ))}
-            </div>
-            <p className="text-[11px] text-[#646B64]">
-              Clicking a role fills email & password automatically so you can test each dashboard.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Right Form Surface (100% Borderless) */}
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08 }}
-          className="lg:col-span-7 rounded-[2.2rem] bg-[#FFFFFF] p-6 sm:p-10 shadow-[0_24px_60px_-24px_rgba(20,25,21,0.14)]"
-        >
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label
-                htmlFor="login-email"
-                className="text-xs font-bold uppercase tracking-[0.16em] text-[#646B64] block mb-2"
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="relative z-10 w-full max-w-[430px] rounded-[2rem] bg-[#FFFFFF] p-7 sm:p-9 shadow-[0_24px_60px_-24px_rgba(28,47,28,0.22)]"
+            >
+              {/* Brand Mark */}
+              <Link
+                href="/"
+                className="flex items-center justify-center gap-2 mb-5 group"
               >
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail
-                  size={16}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]"
-                />
-                <input
-                  id="login-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full rounded-2xl bg-[#FFFFFF] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
+                <GreenBasketLogoMark className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
+                <span className="text-base font-bold tracking-tight text-[#1C2F1C]">
+                  GreenBasket
+                </span>
+              </Link>
 
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label
-                  htmlFor="login-password"
-                  className="text-xs font-bold uppercase tracking-[0.16em] text-[#646B64]"
+              {/* Centered Heading */}
+              <div className="text-center mb-6">
+                <h1 className="text-3xl sm:text-[34px] font-bold tracking-tight text-[#0D110D] leading-[1.08]">
+                  Welcome
+                  <br />
+                  back
+                </h1>
+                {redirectTarget && (
+                  <p className="mt-2.5 text-[11px] font-medium text-[#1C2F1C] bg-[#F9FAF4] rounded-xl px-3 py-2">
+                    Sign in to continue to your requested page.
+                  </p>
+                )}
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-3.5">
+                <div>
+                  <input
+                    id="login-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Email address"
+                    className="w-full rounded-full bg-[#F9FAF4] px-5 py-3.5 text-sm text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none focus:ring-2 focus:ring-[#1C2F1C]/20 transition-all"
+                  />
+                </div>
+
+                <div className="relative">
+                  <input
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Password"
+                    className="w-full rounded-full bg-[#F9FAF4] pl-5 pr-12 py-3.5 text-sm text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none focus:ring-2 focus:ring-[#1C2F1C]/20 transition-all"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label="Toggle password visibility"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#646B64] hover:text-[#1C2F1C] cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+
+                <div className="flex justify-end pr-1">
+                  <button
+                    type="button"
+                    onClick={() => setForgotOpen(true)}
+                    className="text-[11px] font-medium text-[#646B64] hover:text-[#1C2F1C] cursor-pointer"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full rounded-full bg-[#1C2F1C] hover:bg-[#142414] disabled:opacity-55 text-[#F9FAF4] py-3.5 text-sm font-semibold transition-colors cursor-pointer"
                 >
-                  Password
-                </label>
+                  {submitting ? "Signing in..." : "Sign in"}
+                </button>
+              </form>
+
+              {/* Social Sign-In */}
+              <div className="mt-5 text-center space-y-3">
+                <p className="text-[11px] font-medium text-[#646B64]">
+                  or sign in with
+                </p>
+
                 <button
                   type="button"
-                  onClick={() => setForgotOpen(true)}
-                  className="text-xs font-semibold text-[#132A17] hover:underline cursor-pointer"
+                  onClick={handleGoogleLogin}
+                  disabled={submitting}
+                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#F9FAF4] hover:bg-[#EFF2E9] text-[#0D110D] py-3 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-55"
                 >
-                  Forgot Password?
+                  <GoogleMark className="w-4 h-4" />
+                  <span>Continue with Google</span>
                 </button>
               </div>
-              <div className="relative">
-                <Lock
-                  size={16}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]"
-                />
-                <input
-                  id="login-password"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full rounded-2xl bg-[#FFFFFF] focus:bg-[#FFFFFF] pl-11 pr-11 py-3.5 text-sm text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label="Toggle password visibility"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#646B64] hover:text-[#0D110D] cursor-pointer"
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
+
+              {/* Subtle Quick Role Fill */}
+              <div className="mt-5 pt-4 border-t border-[#F0F2EC] text-center space-y-2">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A817A] block">
+                  Demo role fill
+                </span>
+                <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                  {[
+                    { label: "Customer", email: "customer@greenbasket.com" },
+                    { label: "Manager", email: "manager@greenbasket.com" },
+                    { label: "Admin", email: "admin@greenbasket.com" },
+                  ].map((demo) => (
+                    <button
+                      key={demo.label}
+                      type="button"
+                      onClick={() => handleQuickFill(demo.email)}
+                      className="px-3 py-1 rounded-full bg-[#F9FAF4] hover:bg-[#1C2F1C] hover:text-[#F9FAF4] text-[11px] font-semibold text-[#3F463F] transition-colors cursor-pointer"
+                    >
+                      {demo.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#0D110D] hover:bg-[#132A17] disabled:opacity-50 text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-            >
-              <span>{submitting ? "Signing In..." : "Sign In to GreenBasket"}</span>
-              <ArrowRight size={15} />
-            </button>
-          </form>
-
-          <div className="my-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#646B64]">
-            <span className="flex-1 h-px bg-[#E6E8E3]" />
-            <span>Or continue with</span>
-            <span className="flex-1 h-px bg-[#E6E8E3]" />
+              {/* Bottom Switch Link */}
+              <p className="text-center text-xs text-[#646B64] mt-5">
+                New to GreenBasket?{" "}
+                <Link
+                  href="/register"
+                  className="font-semibold text-[#1C2F1C] hover:underline underline-offset-4"
+                >
+                  Create account
+                </Link>
+              </p>
+            </motion.div>
           </div>
-
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-3 bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#0D110D] py-3.5 rounded-full text-xs font-bold transition-colors shadow-[0_8px_20px_-14px_rgba(20,25,21,0.2)] cursor-pointer"
-          >
-            <GoogleMark className="w-4 h-4" />
-            <span>Continue with Google</span>
-          </button>
-
-          <p className="text-center text-xs text-[#646B64] mt-6">
-            New to GreenBasket?{" "}
-            <Link
-              href="/register"
-              className="font-bold text-[#0D110D] hover:text-[#132A17] underline underline-offset-4"
-            >
-              Create an account
-            </Link>
-          </p>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
 
       {/* Forgot Password Modal */}
       <AnimatePresence>
@@ -262,7 +270,7 @@ function LoginFormContent() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setForgotOpen(false)}
-              className="fixed inset-0 bg-[#0D110D]/45 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#142414]/55 backdrop-blur-sm"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -277,14 +285,14 @@ function LoginFormContent() {
                 <button
                   type="button"
                   onClick={() => setForgotOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#FFFFFF] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#F9FAF4] hover:bg-[#EFF2E9] flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X size={15} />
                 </button>
               </div>
               <p className="text-xs text-[#646B64] leading-relaxed mb-5">
-                Enter your registered email address and we will send a secure password recovery link.
+                Enter your registered email address and we will send a secure password recovery link via Firebase Auth.
               </p>
               <form onSubmit={handleForgotSubmit} className="space-y-4">
                 <input
@@ -293,11 +301,11 @@ function LoginFormContent() {
                   value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                  className="w-full rounded-full bg-[#F9FAF4] px-5 py-3 text-sm text-[#0D110D] focus:outline-none focus:ring-2 focus:ring-[#1C2F1C]/20"
                 />
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full bg-[#132A17] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider hover:bg-[#0D110D] transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-full bg-[#1C2F1C] text-[#F9FAF4] text-xs font-semibold uppercase tracking-wider hover:bg-[#142414] transition-colors cursor-pointer"
                 >
                   Send Recovery Link
                 </button>
@@ -312,10 +320,16 @@ function LoginFormContent() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F5] text-[#0D110D]">
+    <div className="min-h-screen flex flex-col bg-[#F9FAF4] text-[#0D110D]">
       <Navbar />
       <main className="flex-1 flex items-center">
-        <Suspense fallback={<div className="w-full py-20 text-center text-xs text-[#646B64]">Loading sign-in...</div>}>
+        <Suspense
+          fallback={
+            <div className="w-full py-20 text-center text-xs text-[#646B64]">
+              Loading sign-in...
+            </div>
+          }
+        >
           <LoginFormContent />
         </Suspense>
       </main>
