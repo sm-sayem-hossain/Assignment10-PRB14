@@ -84,19 +84,21 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
   const [reviews, setReviews] = useState<ProductReview[]>(INITIAL_REVIEWS);
 
   useEffect(() => {
-    try {
-      const p = localStorage.getItem(KEY_PRODUCTS);
-      const o = localStorage.getItem(KEY_ORDERS);
-      const t = localStorage.getItem(KEY_TRANSACTIONS);
-      const c = localStorage.getItem(KEY_COUPONS);
-      const r = localStorage.getItem(KEY_REVIEWS);
+    queueMicrotask(() => {
+      try {
+        const p = localStorage.getItem(KEY_PRODUCTS);
+        const o = localStorage.getItem(KEY_ORDERS);
+        const t = localStorage.getItem(KEY_TRANSACTIONS);
+        const c = localStorage.getItem(KEY_COUPONS);
+        const r = localStorage.getItem(KEY_REVIEWS);
 
-      if (p) setProducts(JSON.parse(p));
-      if (o) setOrders(JSON.parse(o));
-      if (t) setTransactions(JSON.parse(t));
-      if (c) setCoupons(JSON.parse(c));
-      if (r) setReviews(JSON.parse(r));
-    } catch {}
+        if (p) setProducts(JSON.parse(p));
+        if (o) setOrders(JSON.parse(o));
+        if (t) setTransactions(JSON.parse(t));
+        if (c) setCoupons(JSON.parse(c));
+        if (r) setReviews(JSON.parse(r));
+      } catch {}
+    });
   }, []);
 
   const persist = <T,>(key: string, data: T, setter: (v: T) => void) => {

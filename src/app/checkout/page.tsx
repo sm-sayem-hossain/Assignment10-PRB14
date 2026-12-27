@@ -34,9 +34,9 @@ export default function CheckoutPage() {
   } = useCart();
   const { createOrder, validateCoupon } = useStoreData();
 
-  const [customerName, setCustomerName] = useState("");
-  const [contactNumber, setContactNumber] = useState("");
-  const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [customerName, setCustomerName] = useState(() => user?.name || "");
+  const [contactNumber, setContactNumber] = useState(() => user?.phone || "");
+  const [deliveryAddress, setDeliveryAddress] = useState(() => user?.address || "");
   const [note, setNote] = useState("");
   const [addressConfirmed, setAddressConfirmed] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("SSLCommerz");
@@ -47,14 +47,6 @@ export default function CheckoutPage() {
       router.replace("/login?redirect=/checkout");
     }
   }, [isAuthReady, user, router]);
-
-  useEffect(() => {
-    if (user) {
-      setCustomerName((prev) => prev || user.name);
-      setContactNumber((prev) => prev || user.phone || "");
-      setDeliveryAddress((prev) => prev || user.address || "");
-    }
-  }, [user]);
 
   const couponEval = useMemo(() => {
     if (!appliedCouponCode) return { valid: false, discount: 0 };

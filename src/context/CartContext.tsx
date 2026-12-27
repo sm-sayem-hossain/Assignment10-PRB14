@@ -29,12 +29,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [appliedCouponCode, setAppliedCouponCode] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY_CART);
-      const savedSlot = localStorage.getItem(KEY_SLOT);
-      if (saved) setCartItems(JSON.parse(saved));
-      if (savedSlot) setDeliverySlotState(savedSlot);
-    } catch {}
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(KEY_CART);
+        const savedSlot = localStorage.getItem(KEY_SLOT);
+        if (saved) setCartItems(JSON.parse(saved));
+        if (savedSlot) setDeliverySlotState(savedSlot);
+      } catch {}
+    });
   }, []);
 
   const persistCart = (next: CartItem[]) => {

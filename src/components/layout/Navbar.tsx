@@ -63,12 +63,6 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
   const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMegaOpen(false);
-    setProfileOpen(false);
-    setMobileSheetOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -354,6 +348,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
 
                       <Link
                         href={dashboardHref}
+                        onClick={() => setProfileOpen(false)}
                         className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#141915] hover:bg-[#F2F1EC] transition-colors"
                       >
                         <LayoutDashboard size={14} className="text-[#244232]" />
@@ -362,6 +357,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
 
                       <Link
                         href={`${dashboardHref}/profile`}
+                        onClick={() => setProfileOpen(false)}
                         className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#141915] hover:bg-[#F2F1EC] transition-colors"
                       >
                         <UserIcon size={14} className="text-[#5E665F]" />

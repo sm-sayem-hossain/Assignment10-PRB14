@@ -62,24 +62,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthReady, setIsAuthReady] = useState(false);
 
   useEffect(() => {
-    try {
-      const savedUsers = localStorage.getItem(STORAGE_USERS_LIST_KEY);
-      const savedStores = localStorage.getItem(STORAGE_STORES_KEY);
-      const savedCreds = localStorage.getItem(STORAGE_PASSWORDS_KEY);
-      const savedActive = localStorage.getItem(STORAGE_USER_KEY);
+    queueMicrotask(() => {
+      try {
+        const savedUsers = localStorage.getItem(STORAGE_USERS_LIST_KEY);
+        const savedStores = localStorage.getItem(STORAGE_STORES_KEY);
+        const savedCreds = localStorage.getItem(STORAGE_PASSWORDS_KEY);
+        const savedActive = localStorage.getItem(STORAGE_USER_KEY);
 
-      if (savedUsers) setUsers(JSON.parse(savedUsers));
-      if (savedStores) setStores(JSON.parse(savedStores));
-      if (savedCreds) setCredentials(JSON.parse(savedCreds));
-      if (savedActive) {
-        const parsed = JSON.parse(savedActive) as User;
-        setUser(parsed);
+        if (savedUsers) setUsers(JSON.parse(savedUsers));
+        if (savedStores) setStores(JSON.parse(savedStores));
+        if (savedCreds) setCredentials(JSON.parse(savedCreds));
+        if (savedActive) {
+          const parsed = JSON.parse(savedActive) as User;
+          setUser(parsed);
+        }
+      } catch {
+        // Fall back to initial data if storage is unavailable
+      } finally {
+        setIsAuthReady(true);
       }
-    } catch {
-      // Fall back to initial data if storage is unavailable
-    } finally {
-      setIsAuthReady(true);
-    }
+    });
   }, []);
 
   const persistUsers = (nextUsers: User[]) => {

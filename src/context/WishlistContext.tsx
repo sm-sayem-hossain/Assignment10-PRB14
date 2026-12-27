@@ -19,10 +19,12 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const [wishlistItems, setWishlistItems] = useState<GroceryProduct[]>([]);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY_WISHLIST);
-      if (saved) setWishlistItems(JSON.parse(saved));
-    } catch {}
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(KEY_WISHLIST);
+        if (saved) setWishlistItems(JSON.parse(saved));
+      } catch {}
+    });
   }, []);
 
   const persist = (next: GroceryProduct[]) => {

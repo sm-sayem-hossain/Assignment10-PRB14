@@ -44,12 +44,27 @@ const SORT_OPTIONS = [
 
 export function ShopCatalog() {
   const searchParams = useSearchParams();
+  return (
+    <ShopCatalogInner
+      key={searchParams.toString()}
+      initialCategory={searchParams.get("category") || "All"}
+      initialStore={searchParams.get("store") || "All"}
+      initialSort={searchParams.get("sort") || "featured"}
+    />
+  );
+}
+
+function ShopCatalogInner({
+  initialCategory,
+  initialStore,
+  initialSort,
+}: {
+  initialCategory: string;
+  initialStore: string;
+  initialSort: string;
+}) {
   const { products } = useStoreData();
   const { stores } = useAuth();
-
-  const initialCategory = searchParams.get("category") || "All";
-  const initialStore = searchParams.get("store") || "All";
-  const initialSort = searchParams.get("sort") || "featured";
 
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [selectedStore, setSelectedStore] = useState<string>(initialStore);
@@ -67,14 +82,6 @@ export function ShopCatalog() {
   const sortRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const itemsPerPage = 9;
-
-  useEffect(() => {
-    const cat = searchParams.get("category");
-    const st = searchParams.get("store");
-    if (cat) setSelectedCategory(cat);
-    if (st) setSelectedStore(st);
-    setCurrentPage(1);
-  }, [searchParams]);
 
   useEffect(() => {
     const handleOpen = () => setMobileDrawerOpen(true);
