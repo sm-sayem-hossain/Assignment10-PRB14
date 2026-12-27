@@ -8,6 +8,7 @@ import { ImagePlus, Plus } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
+import { uploadImageToImgBB } from "@/lib/imgbb";
 import type { GroceryCategory } from "@/types";
 
 const CATEGORIES: GroceryCategory[] = [
@@ -37,17 +38,21 @@ export default function ManagerAddProductPage() {
     "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&auto=format&fit=crop&q=80"
   );
   const [organic, setOrganic] = useState(true);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setImage(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    setUploadingImage(true);
+    const res = await uploadImageToImgBB(file);
+    setUploadingImage(false);
+    if (res.ok && res.url) {
+      setImage(res.url);
+      toast.success("Image uploaded to ImgBB");
+    } else {
+      toast.error(res.error || "Image upload failed");
+    }
+    e.target.value = "";
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -219,14 +224,15 @@ export default function ManagerAddProductPage() {
 
             <div>
               <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
-                Or Upload Local Image
+                Or Upload to ImgBB
               </label>
               <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#F2F3EF] px-4 py-3 text-xs font-semibold text-[#0D110D] cursor-pointer transition-colors">
                 <ImagePlus size={15} className="text-[#132A17]" />
-                <span>Choose Image File</span>
+                <span>{uploadingImage ? "Uploading..." : "Choose Image File"}</span>
                 <input
                   type="file"
                   accept="image/*"
+                  disabled={uploadingImage}
                   onChange={handleFileUpload}
                   className="hidden"
                 />

@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { Check, MapPin, Phone, Store, User as UserIcon } from "lucide-react";
+import { Check, ImagePlus, MapPin, Phone, Store, User as UserIcon } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { uploadImageToImgBB } from "@/lib/imgbb";
 import type { User } from "@/types";
 
 function ProfileEditorForm({
@@ -21,6 +22,22 @@ function ProfileEditorForm({
   const [address, setAddress] = useState(user.address || "");
   const [photoUrl, setPhotoUrl] = useState(user.photoUrl);
   const [storeName, setStoreName] = useState(user.storeName || "");
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    const res = await uploadImageToImgBB(file);
+    setUploadingPhoto(false);
+    if (res.ok && res.url) {
+      setPhotoUrl(res.url);
+      toast.success("Profile photo uploaded to ImgBB");
+    } else {
+      toast.error(res.error || "Photo upload failed");
+    }
+    e.target.value = "";
+  };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,16 +142,34 @@ function ProfileEditorForm({
           </div>
         )}
 
-        <div>
-          <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
-            Photo URL
-          </label>
-          <input
-            type="url"
-            value={photoUrl}
-            onChange={(e) => setPhotoUrl(e.target.value)}
-            className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              Photo URL
+            </label>
+            <input
+              type="url"
+              value={photoUrl}
+              onChange={(e) => setPhotoUrl(e.target.value)}
+              className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              Or Upload Photo
+            </label>
+            <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#F2F3EF] px-4 py-3 text-xs font-semibold text-[#0D110D] cursor-pointer transition-colors">
+              <ImagePlus size={15} className="text-[#132A17]" />
+              <span>{uploadingPhoto ? "Uploading..." : "Upload to ImgBB"}</span>
+              <input
+                type="file"
+                accept="image/*"
+                disabled={uploadingPhoto}
+                onChange={handlePhotoUpload}
+                className="hidden"
+              />
+            </label>
+          </div>
         </div>
 
         <div>
