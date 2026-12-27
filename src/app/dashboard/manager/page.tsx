@@ -55,8 +55,8 @@ export default function ManagerOverviewPage() {
       { label: "Low Stock Products", value: lowStock, icon: AlertTriangle },
       { label: "Out of Stock", value: outOfStock, icon: PackageX },
       { label: "Total Orders", value: storeOrders.length, icon: ShoppingBag },
-      { label: "Pending Orders", value: pendingOrders, icon: Clock },
-      { label: "Completed Orders", value: completedOrders, icon: CheckCircle2 },
+      { label: "Active Orders", value: pendingOrders, icon: Clock },
+      { label: "Completed (Delivered)", value: completedOrders, icon: CheckCircle2 },
       { label: "Total Sales", value: formatCurrency(totalSales), icon: Banknote },
     ];
   }, [storeProducts, storeOrders]);

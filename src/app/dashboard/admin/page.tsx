@@ -83,7 +83,7 @@ export default function AdminOverviewPage() {
       { label: "Total Stores", value: totalStores, icon: Store },
       { label: "Total Products", value: totalProducts, icon: Package },
       { label: "Total Orders", value: totalOrders, icon: ShoppingBag },
-      { label: "Pending Orders", value: pendingOrders, icon: Clock },
+      { label: "Active Orders", value: pendingOrders, icon: Clock },
       { label: "Delivered Orders", value: deliveredOrders, icon: CheckCircle2 },
       {
         label: "Total Revenue",
