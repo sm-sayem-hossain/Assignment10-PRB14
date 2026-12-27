@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ClipboardList,
+  Cpu,
   CreditCard,
   LayoutDashboard,
   LogOut,
@@ -38,6 +39,7 @@ const NAV_BY_ROLE: Record<UserRole, DashNavItem[]> = {
     { label: "Store Managers", href: "/dashboard/admin/managers", icon: Users },
     { label: "Transactions", href: "/dashboard/admin/transactions", icon: CreditCard },
     { label: "Coupons", href: "/dashboard/admin/coupons", icon: Tag },
+    { label: "AI Providers", href: "/dashboard/admin/ai-settings", icon: Cpu },
     { label: "Admin Profile", href: "/dashboard/admin/profile", icon: UserIcon },
   ],
   manager: [

@@ -23,6 +23,10 @@ interface ChatMessage {
   suggestions?: GroceryProduct[];
 }
 
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || "https://assignment10-prb14-server.vercel.app"
+).replace(/\/+$/, "");
+
 let assistantMsgCounter = 1;
 const nextMsgId = (prefix: string) => `${prefix}-${assistantMsgCounter++}`;
 
@@ -40,6 +44,7 @@ export function AIAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [activeModelLabel, setActiveModelLabel] = useState("Live AI Assistant");
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
@@ -135,37 +140,65 @@ export function AIAssistant() {
     if (!rawPrompt) setInput("");
     setLoading(true);
 
-    setTimeout(() => {
-      try {
-        const reply = buildSmartReply(query);
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: nextMsgId("a"),
-            role: "assistant",
-            text: reply.text,
-            suggestions: reply.suggestions,
-          },
-        ]);
-      } catch {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: nextMsgId("e"),
-            role: "assistant",
-            text: "Assistant service reached a temporary rate limit. Please try again in a moment.",
-          },
-        ]);
-      } finally {
-        setLoading(false);
-        setTimeout(() => {
-          scrollRef.current?.scrollTo({
-            top: scrollRef.current.scrollHeight,
-            behavior: "smooth",
-          });
-        }, 60);
+    try {
+      const historyPayload = messages.slice(-6).map((m) => ({
+        role: m.role,
+        text: m.text,
+      }));
+      const res = await fetch(`${API_BASE}/api/ai/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: query,
+          history: historyPayload,
+        }),
+      });
+
+      if (!res.ok) throw new Error("Backend AI error");
+
+      const data = (await res.json()) as {
+        reply?: string;
+        suggestions?: GroceryProduct[];
+        meta?: { model?: string; label?: string; switchedFrom?: string };
+      };
+
+      if (data.meta?.model) {
+        setActiveModelLabel(
+          data.meta.switchedFrom
+            ? `${data.meta.model} (failover)`
+            : data.meta.model
+        );
       }
-    }, 550);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: nextMsgId("a"),
+          role: "assistant",
+          text: data.reply || "Here are recommended items from our live catalog.",
+          suggestions: Array.isArray(data.suggestions) ? data.suggestions : [],
+        },
+      ]);
+    } catch {
+      const reply = buildSmartReply(query);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: nextMsgId("a"),
+          role: "assistant",
+          text: reply.text,
+          suggestions: reply.suggestions,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+      setTimeout(() => {
+        scrollRef.current?.scrollTo({
+          top: scrollRef.current.scrollHeight,
+          behavior: "smooth",
+        });
+      }, 60);
+    }
   };
 
   return (
@@ -204,7 +237,7 @@ export function AIAssistant() {
                     GreenBasket Assistant
                   </p>
                   <p className="text-[10px] text-[#9FB0A1]">
-                    Powered by Gemini Catalogue Intelligence
+                    {activeModelLabel}
                   </p>
                 </div>
               </div>
