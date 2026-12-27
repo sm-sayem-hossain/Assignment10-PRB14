@@ -65,7 +65,8 @@ interface StoreDataContextValue {
     userAvatar: string;
     rating: number;
     comment: string;
-  }) => void;
+  }) => Promise<{ ok: boolean; review?: ProductReview; error?: string }>;
+  refreshProductReviews: (productId: string) => Promise<void>;
   hasPurchasedProduct: (userId: string, productId: string) => boolean;
 }
 
@@ -431,54 +432,71 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
     };
   };
 
-  const addReview = (input: {
+  const refreshProductReviews = useCallback(async (productId: string) => {
+    try {
+      const [revRes, prodRes] = await Promise.all([
+        apiFetch<{ success?: boolean; reviews?: ProductReview[] }>(
+          `/api/reviews/${encodeURIComponent(productId)}`,
+          { skipAuth: true }
+        ),
+        apiFetch<{ success?: boolean; product?: GroceryProduct }>(
+          `/api/products/${encodeURIComponent(productId)}`,
+          { skipAuth: true }
+        ),
+      ]);
+      if (revRes.ok && Array.isArray(revRes.data.reviews)) {
+        setReviews((prev) => [
+          ...revRes.data.reviews!,
+          ...prev.filter((r) => r.productId !== productId),
+        ]);
+      }
+      if (prodRes.ok && prodRes.data.product) {
+        setProducts((prev) =>
+          prev.map((p) => (p.id === productId ? prodRes.data.product! : p))
+        );
+      }
+    } catch {}
+  }, []);
+
+  const addReview = async (input: {
     productId: string;
     userId: string;
     userName: string;
     userAvatar: string;
     rating: number;
     comment: string;
-  }) => {
-    const tempId = `rev-${Date.now()}`;
-    const optimistic: ProductReview = {
-      id: tempId,
-      ...input,
-      createdAt: new Date().toISOString(),
-      verifiedPurchase: true,
-    };
-    const nextReviews = [optimistic, ...reviews];
-    setReviews(nextReviews);
+  }): Promise<{ ok: boolean; review?: ProductReview; error?: string }> => {
+    try {
+      const res = await apiFetch<{
+        success?: boolean;
+        review?: ProductReview;
+        message?: string;
+      }>("/api/reviews", {
+        method: "POST",
+        body: JSON.stringify({
+          productId: input.productId,
+          rating: input.rating,
+          comment: input.comment.trim(),
+        }),
+      });
 
-    const productReviews = nextReviews.filter((r) => r.productId === input.productId);
-    const avgRating =
-      productReviews.reduce((sum, r) => sum + r.rating, 0) / productReviews.length;
-
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === input.productId
-          ? {
-              ...p,
-              rating: Number(avgRating.toFixed(1)),
-              reviewsCount: productReviews.length,
-            }
-          : p
-      )
-    );
-
-    void apiFetch<{ success?: boolean; review?: ProductReview }>("/api/reviews", {
-      method: "POST",
-      body: JSON.stringify({
-        productId: input.productId,
-        rating: input.rating,
-        comment: input.comment,
-      }),
-    }).then((res) => {
-      if (res.ok && res.data.review) {
-        setReviews((prev) =>
-          prev.map((r) => (r.id === tempId ? res.data.review! : r))
-        );
+      if (!res.ok || !res.data.review) {
+        return {
+          ok: false,
+          error: res.data.message || "Could not submit review.",
+        };
       }
-    });
+
+      const saved = res.data.review;
+      setReviews((prev) => [saved, ...prev.filter((r) => r.id !== saved.id)]);
+      void refreshProductReviews(input.productId);
+      return { ok: true, review: saved };
+    } catch {
+      return {
+        ok: false,
+        error: "Unable to reach the review server. Please try again.",
+      };
+    }
   };
 
   const hasPurchasedProduct = (userId: string, productId: string) => {
@@ -508,6 +526,7 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
         toggleCoupon,
         validateCoupon,
         addReview,
+        refreshProductReviews,
         hasPurchasedProduct,
       }}
     >

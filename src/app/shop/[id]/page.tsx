@@ -43,7 +43,8 @@ export default function ProductDetailsPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { user, stores, isAuthReady } = useAuth();
-  const { products, reviews, addReview, hasPurchasedProduct } = useStoreData();
+  const { products, reviews, addReview, refreshProductReviews, hasPurchasedProduct } =
+    useStoreData();
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
@@ -56,6 +57,13 @@ export default function ProductDetailsPage() {
   // Review state
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  useEffect(() => {
+    if (params.id) {
+      void refreshProductReviews(params.id);
+    }
+  }, [params.id, refreshProductReviews]);
 
   useEffect(() => {
     if (isAuthReady && !user) {
@@ -122,21 +130,32 @@ export default function ProductDetailsPage() {
   const discountPct = getDiscountPercent(product.price, product.discountPrice);
   const favored = isInWishlist(product.id);
   const canReview = hasPurchasedProduct(user.id, product.id);
+  const alreadyReviewed = productReviews.some((r) => r.userId === user.id);
   const outOfStock = product.stock <= 0;
 
-  const handleSubmitReview = (e: React.FormEvent) => {
+  const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reviewComment.trim()) return;
-    addReview({
+    const trimmed = reviewComment.trim();
+    if (trimmed.length < 3) {
+      toast.error("Please write at least 3 characters for your review.");
+      return;
+    }
+    setSubmittingReview(true);
+    const res = await addReview({
       productId: product.id,
       userId: user.id,
       userName: user.name,
       userAvatar: user.photoUrl,
       rating: reviewRating,
-      comment: reviewComment.trim(),
+      comment: trimmed,
     });
+    setSubmittingReview(false);
+    if (!res.ok) {
+      toast.error(res.error || "Could not publish review.");
+      return;
+    }
     setReviewComment("");
-    toast.success("Review published for verified purchase");
+    toast.success("Verified review saved to database");
   };
 
   return (
@@ -453,14 +472,24 @@ export default function ProductDetailsPage() {
 
               <div className="flex items-baseline gap-3">
                 <span className="font-mono-tabular text-4xl font-bold text-[#0D110D]">
-                  {product.rating}
+                  {productReviews.length > 0
+                    ? (
+                        productReviews.reduce((sum, r) => sum + r.rating, 0) /
+                        productReviews.length
+                      ).toFixed(1)
+                    : product.rating.toFixed(1)}
                 </span>
                 <span className="text-xs text-[#646B64]">
-                  out of 5.0 ({productReviews.length} verified notes)
+                  out of 5.0 ({productReviews.length} verified{" "}
+                  {productReviews.length === 1 ? "review" : "reviews"})
                 </span>
               </div>
 
-              {canReview ? (
+              {alreadyReviewed ? (
+                <p className="text-xs text-[#132A17] leading-relaxed bg-[#F8F9F5] rounded-2xl p-4 font-medium">
+                  You have already submitted a verified review for {product.name}. Thank you for your feedback.
+                </p>
+              ) : canReview ? (
                 <form onSubmit={handleSubmitReview} className="space-y-4 pt-2">
                   <div>
                     <span className="text-xs font-semibold text-[#0D110D] block mb-2">
@@ -489,21 +518,23 @@ export default function ProductDetailsPage() {
                   </div>
                   <textarea
                     required
+                    minLength={3}
                     rows={3}
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
                     placeholder="Share freshness, taste, or packaging notes..."
-                    className="w-full rounded-2xl bg-[#FFFFFF] p-3.5 text-xs text-[#0D110D] placeholder:text-[#646B64] focus:outline-none"
+                    className="w-full rounded-2xl bg-[#F8F9F5] p-3.5 text-xs text-[#0D110D] placeholder:text-[#646B64] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-full bg-[#132A17] text-[#FFFFFF] text-xs font-bold hover:bg-[#0D110D] transition-colors cursor-pointer"
+                    disabled={submittingReview}
+                    className="px-5 py-2.5 rounded-full bg-[#132A17] text-[#FFFFFF] text-xs font-bold hover:bg-[#0D110D] disabled:opacity-50 transition-colors cursor-pointer"
                   >
-                    Publish Review
+                    {submittingReview ? "Publishing..." : "Publish Review"}
                   </button>
                 </form>
               ) : (
-                <p className="text-xs text-[#646B64] leading-relaxed bg-[#FFFFFF] rounded-2xl p-4">
+                <p className="text-xs text-[#646B64] leading-relaxed bg-[#F8F9F5] rounded-2xl p-4">
                   Only customers who have purchased this item can submit a verified review. Complete an order containing {product.name} to share feedback.
                 </p>
               )}
@@ -525,6 +556,7 @@ export default function ProductDetailsPage() {
                         src={rev.userAvatar}
                         alt={rev.userName}
                         fill
+                        unoptimized
                         className="object-cover"
                       />
                     </div>
