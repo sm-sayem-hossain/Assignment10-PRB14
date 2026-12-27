@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Search, ShoppingBag } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 const HERO_SLIDES = [
   {
@@ -13,10 +14,10 @@ const HERO_SLIDES = [
     titleBottom: "Fresh",
     subtitle: "Groceries for you",
     description:
-      "Add freshness and natural flavor to every meal. Our seasonal produce is harvested before sunrise, chilled within the hour, and delivered straight from trusted neighborhood grocers.",
-    caption: "45-min cold dispatch",
-    primaryCta: { label: "Explore Catalogue", href: "/shop" },
-    secondaryCta: { label: "Fresh Produce", href: "/shop?category=Fresh+Produce" },
+      "Add a touch of natural freshness and flavor to your kitchen! Our farm-direct produce is picked before sunrise, chilled within the hour, and delivered straight from trusted neighborhood grocers.",
+    caption: "Connect with harvest",
+    outlineCta: { label: "Explore Catalogue", href: "/shop" },
+    filledCta: { label: "Fresh Offers", href: "/#offers" },
     cardImage:
       "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&auto=format&fit=crop&q=85",
     backdropImage:
@@ -30,8 +31,8 @@ const HERO_SLIDES = [
     description:
       "Discover cold-pressed olive oils, raw Sundarbans wildflower honey, stone-milled grains, and aged Chinigura rice curated directly from independent neighborhood producers.",
     caption: "Artisan Pantry Studio",
-    primaryCta: { label: "Shop Pantry", href: "/shop?category=Pantry+Essentials" },
-    secondaryCta: { label: "Special Offers", href: "/#offers" },
+    outlineCta: { label: "Shop Pantry", href: "/shop?category=Pantry+Essentials" },
+    filledCta: { label: "View Stores", href: "/#partner-stores" },
     cardImage:
       "https://images.unsplash.com/photo-1506617564039-2f3b650b7010?w=900&auto=format&fit=crop&q=85",
     backdropImage:
@@ -41,12 +42,12 @@ const HERO_SLIDES = [
     id: 3,
     titleTop: "Morning",
     titleBottom: "Dairy",
-    subtitle: "Chilled to perfection",
+    subtitle: "Chilled every dawn",
     description:
-      "Grass-fed A2 glass-bottled milk, free-range heritage eggs, and 36-hour stone-baked sourdough routed through constant 4°C micro-hubs every morning.",
+      "Glass-bottled grass-fed A2 milk, free-range heritage eggs, and slow-fermented stone hearth sourdough routed through constant 4°C neighborhood hubs every morning.",
     caption: "Coastal Fresh & Dairy",
-    primaryCta: { label: "Shop Dairy", href: "/shop?category=Dairy+%26+Eggs" },
-    secondaryCta: { label: "Partner Stores", href: "/#partner-stores" },
+    outlineCta: { label: "Shop Dairy", href: "/shop?category=Dairy+%26+Eggs" },
+    filledCta: { label: "Open Basket", href: "/cart" },
     cardImage:
       "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=900&auto=format&fit=crop&q=85",
     backdropImage:
@@ -54,7 +55,39 @@ const HERO_SLIDES = [
   },
 ];
 
+function BotanicalLeafAccent() {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full h-auto"
+      aria-hidden="true"
+    >
+      <path
+        d="M22 98C26 56 54 24 98 18C94 60 64 92 22 98Z"
+        fill="#39593B"
+      />
+      <path
+        d="M22 98C44 74 66 50 94 22"
+        stroke="#8BB08A"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      <path
+        d="M44 74C58 70 70 62 78 52M54 62C52 50 56 39 64 31M62 56C72 54 81 48 87 40"
+        stroke="#8BB08A"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+    </svg>
+  );
+}
+
 export function HeroSection() {
+  const { user, getDashboardPath } = useAuth();
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -76,163 +109,163 @@ export function HeroSection() {
 
   return (
     <section className="w-full">
-      {/* 1. LUSH BOTANICAL HERO WITH FLOATING FROSTED MOSS GLASS CARD (3-SLIDE CAROUSEL) */}
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 pt-2 pb-12">
-        <div className="relative rounded-[2rem] sm:rounded-[2.6rem] overflow-hidden bg-[#131E15] min-h-[540px] sm:min-h-[600px] flex items-center justify-center p-5 sm:p-10 md:p-14 shadow-[0_32px_80px_-24px_rgba(19,30,21,0.45)]">
-          {/* Dynamic Lush Backdrop */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.backdropImage}
-              initial={{ opacity: 0.45, scale: 1.03 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0.4 }}
-              transition={{ duration: 0.85, ease: "easeOut" }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={slide.backdropImage}
-                alt="Fresh green organic botanical background"
-                fill
-                priority
-                className="object-cover"
-                sizes="100vw"
-              />
-              <div className="absolute inset-0 bg-[#0F1911]/45" />
-            </motion.div>
-          </AnimatePresence>
+      {/* 1. EXACT PROPORTIONAL FROSTED BOTANICAL HERO */}
+      <div className="gb-hero bg-[#16240F]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={slide.backdropImage}
+            initial={{ opacity: 0.45, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0.4 }}
+            transition={{ duration: 0.85, ease: "easeOut" }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={slide.backdropImage}
+              alt="Fresh botanical background"
+              fill
+              priority
+              className="object-cover"
+              sizes="100vw"
+            />
+          </motion.div>
+        </AnimatePresence>
 
-          {/* Centered Frosted Moss Glass Showcase Panel */}
-          <div className="relative z-10 w-full max-w-5xl rounded-[1.75rem] sm:rounded-[2.2rem] bg-[#19281B]/68 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-[0_28px_70px_-18px_rgba(0,0,0,0.65)] text-[#FAFAF8]">
-            {/* Top Row: Slide Counter + Stacked Display Headline */}
-            <div className="flex items-start justify-between gap-6 mb-6 sm:mb-8">
-              <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C7D4C9]">
-                <span>0{activeIndex + 1}</span>
-                <span className="opacity-45">/</span>
-                <span>0{HERO_SLIDES.length}</span>
+        <div className="gb-hero-wrap">
+          <div className="gb-hero-panel">
+            {/* Inline Glass Navigation Row */}
+            <nav className="gb-hero-nav">
+              <Link href="/#about-greenbasket">ABOUT US</Link>
+              <Link href="/shop">CATALOG</Link>
+              <Link href="/#freshness-craft">QUALITY</Link>
+              <Link href="/#offers" className="font-semibold">
+                OFFERS
+              </Link>
+              <Link href="/#partner-stores">STORES</Link>
+              <Link href={user ? getDashboardPath() : "/login"}>
+                {user ? "DASHBOARD" : "ACCOUNT"}
+              </Link>
+              <div className="flex items-center gap-[10px]">
+                <Link href="/shop" aria-label="Search groceries">
+                  <Search size={13} strokeWidth={1.6} />
+                </Link>
+                <Link href="/wishlist" aria-label="Wishlist">
+                  <Heart size={13} strokeWidth={1.6} />
+                </Link>
+                <Link href="/cart" aria-label="Shopping basket">
+                  <ShoppingBag size={13} strokeWidth={1.6} />
+                </Link>
               </div>
+            </nav>
 
+            {/* Square Overlapping Product/Produce Photo */}
+            <div
+              className="gb-hero-abs gb-hero-photo bg-[#18251B]"
+              style={{ "--x": 62, "--y": 86 } as React.CSSProperties}
+            >
               <AnimatePresence mode="wait">
-                <motion.h1
-                  key={slide.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.38 }}
-                  className="text-right text-3xl sm:text-5xl md:text-[3.4rem] font-bold tracking-tight leading-[0.98] text-[#FAFAF8]"
+                <motion.div
+                  key={slide.cardImage}
+                  initial={{ opacity: 0.35 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0.35 }}
+                  transition={{ duration: 0.45 }}
+                  className="relative w-full h-full"
                 >
-                  <span className="block">{slide.titleTop}</span>
-                  <span className="block">{slide.titleBottom}</span>
-                </motion.h1>
+                  <Image
+                    src={slide.cardImage}
+                    alt={slide.subtitle}
+                    fill
+                    priority
+                    className="object-cover"
+                    sizes="360px"
+                  />
+                </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Middle Row: Square Inner Showcase Photo + Editorial Copy */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 items-center">
-              <div className="md:col-span-5 flex justify-center md:justify-start">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={slide.cardImage}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.4 }}
-                    className="relative w-full max-w-[260px] aspect-square rounded-2xl overflow-hidden shadow-[0_20px_45px_-12px_rgba(0,0,0,0.55)]"
-                  >
-                    <Image
-                      src={slide.cardImage}
-                      alt={slide.subtitle}
-                      fill
-                      priority
-                      className="object-cover"
-                      sizes="260px"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className="md:col-span-7 space-y-3">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={slide.subtitle}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.38 }}
-                    className="space-y-3"
-                  >
-                    <h2 className="text-xl sm:text-2xl font-medium text-[#FAFAF8] tracking-tight">
-                      {slide.subtitle}
-                    </h2>
-                    <div className="h-px w-full bg-[#FAFAF8]/20" />
-                    <p className="text-xs sm:text-sm text-[#D6DFD7] leading-relaxed max-w-md pt-1">
-                      {slide.description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+            {/* Overlapping Botanical Leaf Vector Accent */}
+            <div
+              className="gb-hero-abs gb-hero-leaf"
+              style={{ "--x": 248, "--y": 36 } as React.CSSProperties}
+            >
+              <BotanicalLeafAccent />
             </div>
 
-            {/* Bottom Action Bar Inside Frosted Glass */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-8 sm:mt-10 pt-2">
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                <span className="text-xs text-[#C7D4C9] font-medium mr-2">
-                  {slide.caption}
-                </span>
-                <Link
-                  href={slide.primaryCta.href}
-                  className="px-5 py-2 rounded-full bg-[#FAFAF8]/10 hover:bg-[#FAFAF8]/20 text-[#FAFAF8] text-xs font-semibold tracking-wide transition-colors"
-                >
-                  {slide.primaryCta.label}
-                </Link>
-                <Link
-                  href={slide.secondaryCta.href}
-                  className="px-5 py-2 rounded-full bg-[#FAFAF8] hover:bg-[#E3EAE2] text-[#141A15] text-xs font-bold tracking-wide transition-colors"
-                >
-                  {slide.secondaryCta.label}
-                </Link>
-              </div>
+            {/* Bold Stacked Headline */}
+            <AnimatePresence mode="wait">
+              <motion.h1
+                key={slide.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.35 }}
+                className="gb-hero-abs gb-hero-h1"
+                style={{ "--x": 592, "--y": 102 } as React.CSSProperties}
+              >
+                {slide.titleTop}
+                <br />
+                {slide.titleBottom}
+              </motion.h1>
+            </AnimatePresence>
 
-              {/* Minimal Slide Arrows & Dots */}
-              <div className="flex items-center gap-2.5 self-end sm:self-auto">
-                <div className="flex items-center gap-1.5 mr-1">
-                  {HERO_SLIDES.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      aria-label={`Select slide ${idx + 1}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        idx === activeIndex
-                          ? "w-6 bg-[#FAFAF8]"
-                          : "w-1.5 bg-[#FAFAF8]/35 hover:bg-[#FAFAF8]/65"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous slide"
-                  className="w-8 h-8 rounded-full bg-[#FAFAF8]/12 hover:bg-[#FAFAF8] text-[#FAFAF8] hover:text-[#141A15] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowLeft size={14} />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next slide"
-                  className="w-8 h-8 rounded-full bg-[#FAFAF8]/12 hover:bg-[#FAFAF8] text-[#FAFAF8] hover:text-[#141A15] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowRight size={14} />
-                </button>
-              </div>
+            {/* Subtitle + Hairline + Copy */}
+            <div
+              className="gb-hero-abs"
+              style={{ "--x": 318, "--y": 204 } as React.CSSProperties}
+            >
+              <h2 className="gb-hero-h2">{slide.subtitle}</h2>
+              <p className="gb-hero-copy">{slide.description}</p>
+            </div>
+
+            {/* Bottom CTA Row */}
+            <div
+              className="gb-hero-abs gb-hero-cta"
+              style={{ "--x": 28, "--y": 368 } as React.CSSProperties}
+            >
+              <span>{slide.caption}</span>
+              <Link className="gb-hero-btn" href={slide.outlineCta.href}>
+                {slide.outlineCta.label}
+              </Link>
+              <Link
+                className="gb-hero-btn gb-hero-btn-fill"
+                href={slide.filledCta.href}
+              >
+                {slide.filledCta.label}
+              </Link>
+            </div>
+
+            {/* Subtle 3-Slide Navigation Controls */}
+            <div className="gb-hero-controls">
+              <span className="font-mono-tabular text-[11px] opacity-75 mr-1">
+                0{activeIndex + 1} / 0{HERO_SLIDES.length}
+              </span>
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous slide"
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#eef3e8] hover:text-[#1f3323] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowLeft size={13} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next slide"
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#eef3e8] hover:text-[#1f3323] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowRight size={13} />
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 2. EDITORIAL MARKET SHOWCASE + ASYMMETRICAL HARVEST PHOTOGRAPHY + ABOUT ROW */}
-      <div className="w-full max-w-[1320px] mx-auto px-5 md:px-12 py-10 sm:py-16">
+      {/* 2. EDITORIAL MARKET TICKET & ABOUT SECTION */}
+      <div
+        id="about-greenbasket"
+        className="w-full max-w-[1320px] mx-auto px-5 md:px-12 py-12 sm:py-16 scroll-mt-24"
+      >
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
           <div>
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#141A15] mb-1">
@@ -247,15 +280,8 @@ export function HeroSection() {
           </span>
         </div>
 
-        {/* Asymmetrical Editorial Photo Pair */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14 sm:mb-18">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="md:col-span-5"
-          >
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14 sm:mb-16">
+          <div className="md:col-span-5">
             <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
               <Image
                 src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&auto=format&fit=crop&q=85"
@@ -265,15 +291,9 @@ export function HeroSection() {
                 sizes="(max-width: 768px) 100vw, 42vw"
               />
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="md:col-span-7 relative md:pl-10"
-          >
+          <div className="md:col-span-7 relative md:pl-10">
             <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
               <Image
                 src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1100&auto=format&fit=crop&q=85"
@@ -284,7 +304,6 @@ export function HeroSection() {
               />
             </div>
 
-            {/* Clean Typographic Corner Callout */}
             <div className="hidden sm:block absolute -left-2 bottom-4 bg-[#FFFFFF] px-4 py-2.5 rounded-2xl">
               <p className="text-base sm:text-xl font-semibold uppercase tracking-[0.06em] leading-[1.08] text-[#141A15] text-right">
                 Taste
@@ -293,10 +312,9 @@ export function HeroSection() {
                 <span className="block font-extrabold text-[#1F3323]">Harvest</span>
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* About / Editorial Intro Block */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#E3EAE2] text-[#1F3323] text-[11px] font-bold uppercase tracking-[0.16em]">
