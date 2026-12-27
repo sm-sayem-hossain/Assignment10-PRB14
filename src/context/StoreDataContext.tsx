@@ -1,13 +1,6 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import {
-  INITIAL_COUPONS,
-  INITIAL_ORDERS,
-  INITIAL_PRODUCTS,
-  INITIAL_REVIEWS,
-  INITIAL_TRANSACTIONS,
-} from "@/data/groceries";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import type {
@@ -75,12 +68,11 @@ const StoreDataContext = createContext<StoreDataContextValue | null>(null);
 export function StoreDataProvider({ children }: { children: React.ReactNode }) {
   const { user, isAuthReady } = useAuth();
 
-  const [products, setProducts] = useState<GroceryProduct[]>(INITIAL_PRODUCTS);
-  const [orders, setOrders] = useState<Order[]>(INITIAL_ORDERS);
-  const [transactions, setTransactions] =
-    useState<Transaction[]>(INITIAL_TRANSACTIONS);
-  const [coupons, setCoupons] = useState<Coupon[]>(INITIAL_COUPONS);
-  const [reviews, setReviews] = useState<ProductReview[]>(INITIAL_REVIEWS);
+  const [products, setProducts] = useState<GroceryProduct[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [reviews, setReviews] = useState<ProductReview[]>([]);
 
   const loadPublicData = useCallback(async () => {
     try {

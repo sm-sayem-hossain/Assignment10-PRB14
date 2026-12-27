@@ -2,7 +2,6 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { signInWithPopup } from "firebase/auth";
-import { GROCERY_STORES, INITIAL_USERS } from "@/data/groceries";
 import { apiFetch, getStoredToken, setStoredToken } from "@/lib/api";
 import { getFirebaseAuth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import type { GroceryStore, User, UserRole } from "@/types";
@@ -43,8 +42,8 @@ const STORAGE_USER_KEY = "gb_active_user_v1";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [users, setUsers] = useState<User[]>(INITIAL_USERS);
-  const [stores, setStores] = useState<GroceryStore[]>(GROCERY_STORES);
+  const [users, setUsers] = useState<User[]>([]);
+  const [stores, setStores] = useState<GroceryStore[]>([]);
   const [isAuthReady, setIsAuthReady] = useState(false);
 
   const persistUserCache = (nextUser: User | null) => {
