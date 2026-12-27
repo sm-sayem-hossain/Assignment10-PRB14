@@ -13,7 +13,7 @@ import { PartnerStoresSection } from "@/components/home/PartnerStoresSection";
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#141A15]">
-      <Navbar />
+      <Navbar showAfterScroll />
       <main className="flex-1">
         <HeroSection />
         <WhyChooseSection />

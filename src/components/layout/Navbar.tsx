@@ -49,7 +49,13 @@ const SHOP_MEGA_DATA = {
   ],
 };
 
-export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
+export function Navbar({
+  onFilterClick,
+  showAfterScroll = false,
+}: {
+  onFilterClick?: () => void;
+  showAfterScroll?: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isAuthReady, logout, getDashboardPath } = useAuth();
@@ -63,11 +69,12 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
   const profileRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    const onScroll = () =>
+      setIsScrolled(window.scrollY > (showAfterScroll ? 420 : 20));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [showAfterScroll]);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -112,12 +119,20 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
       </AnimatePresence>
 
       <div
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-          megaOpen
-            ? "bg-[#FFFFFF]"
-            : isScrolled
-            ? "bg-[#FFFFFF]/92 backdrop-blur-md"
-            : "bg-[#FFFFFF]/90 backdrop-blur-xs"
+        className={`w-full transition-all duration-300 ${
+          showAfterScroll
+            ? `fixed top-0 left-0 right-0 z-50 ${
+                isScrolled
+                  ? "translate-y-0 opacity-100 pointer-events-auto bg-[#FFFFFF]/95 backdrop-blur-md shadow-[0_8px_28px_-16px_rgba(20,26,21,0.18)]"
+                  : "-translate-y-full opacity-0 pointer-events-none"
+              }`
+            : `sticky top-0 z-50 ${
+                megaOpen
+                  ? "bg-[#FFFFFF]"
+                  : isScrolled
+                  ? "bg-[#FFFFFF]/92 backdrop-blur-md"
+                  : "bg-[#FFFFFF]/90 backdrop-blur-xs"
+              }`
         }`}
         onMouseLeave={() => setMegaOpen(false)}
       >

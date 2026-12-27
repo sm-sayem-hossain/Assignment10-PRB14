@@ -4,7 +4,10 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Search, ShoppingBag } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
 
 const FIXED_HERO_BACKDROP =
   "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1800&auto=format&fit=crop&q=80";
@@ -58,6 +61,9 @@ const HERO_SLIDES = [
 ];
 
 export function HeroSection() {
+  const { user, isAuthReady, getDashboardPath } = useAuth();
+  const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -94,6 +100,45 @@ export function HeroSection() {
 
         <div className="gb-hero-wrap">
           <div className="gb-hero-panel">
+            {/* Single Primary Hero Navigation (Top bar only appears after scrolling past hero) */}
+            <nav className="gb-hero-nav">
+              <Link href="/" className="font-semibold">
+                HOME
+              </Link>
+              <Link href="/shop">SHOP</Link>
+              <Link href="/#offers">OFFERS</Link>
+              <Link href="/#partner-stores">STORES</Link>
+              {isAuthReady && user ? (
+                <Link href={getDashboardPath()}>DASHBOARD</Link>
+              ) : (
+                <>
+                  <Link href="/login">LOGIN</Link>
+                  <Link href="/register">REGISTER</Link>
+                </>
+              )}
+              <div className="flex items-center gap-[10px]">
+                <Link href="/shop" aria-label="Search groceries">
+                  <Search size={13} strokeWidth={1.6} />
+                </Link>
+                <Link href="/wishlist" aria-label="Wishlist" className="relative">
+                  <Heart size={13} strokeWidth={1.6} />
+                  {wishlistCount > 0 && (
+                    <span className="absolute -top-1.5 -right-2 text-[8px] font-bold">
+                      {wishlistCount}
+                    </span>
+                  )}
+                </Link>
+                <Link href="/cart" aria-label="Shopping basket" className="relative">
+                  <ShoppingBag size={13} strokeWidth={1.6} />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1.5 -right-2 text-[8px] font-bold">
+                      {cartCount}
+                    </span>
+                  )}
+                </Link>
+              </div>
+            </nav>
+
             {/* Square Overlapping Product/Produce Photo */}
             <div
               className="gb-hero-abs gb-hero-photo bg-[#18251B]"
@@ -192,57 +237,57 @@ export function HeroSection() {
       {/* 2. EDITORIAL MARKET TICKET & ABOUT SECTION */}
       <div
         id="about-greenbasket"
-        className="relative z-20 -mt-8 rounded-t-[2.2rem] bg-[#FFFFFF] w-full pt-12 sm:pt-16 pb-10 scroll-mt-24"
+        className="relative z-20 -mt-10 rounded-t-[2.4rem] bg-[#FFFFFF] w-full pt-12 sm:pt-16 pb-10 scroll-mt-24"
       >
         <div className="w-full max-w-[1320px] mx-auto px-5 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-          <div>
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#141A15] mb-1">
-              You Got a Ticket to the
-            </p>
-            <h2 className="text-3xl sm:text-5xl md:text-[3.5rem] font-bold uppercase tracking-[0.04em] text-[#141A15] leading-[1.02]">
-              GreenBasket Market
-            </h2>
-          </div>
-          <span className="text-xs font-medium text-[#5A655C] pt-1">
-            Enjoy Freshness
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14 sm:mb-16">
-          <div className="md:col-span-5">
-            <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
-              <Image
-                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&auto=format&fit=crop&q=85"
-                alt="Fresh green organic leaves and vegetables"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 42vw"
-              />
-            </div>
-          </div>
-
-          <div className="md:col-span-7 relative md:pl-10">
-            <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
-              <Image
-                src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1100&auto=format&fit=crop&q=85"
-                alt="Handpicked fresh grocery harvest"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 58vw"
-              />
-            </div>
-
-            <div className="hidden sm:block absolute -left-2 bottom-4 bg-[#FFFFFF] px-4 py-2.5 rounded-2xl">
-              <p className="text-base sm:text-xl font-semibold uppercase tracking-[0.06em] leading-[1.08] text-[#141A15] text-right">
-                Taste
-                <span className="block">The</span>
-                <span className="block">World of</span>
-                <span className="block font-extrabold text-[#1F3323]">Harvest</span>
+          <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-4 -mb-6 sm:-mb-9">
+            <div>
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#141A15] mb-1">
+                You Got a Ticket to the
               </p>
+              <h2 className="inline-block bg-[#FFFFFF] pr-5 pb-2 rounded-br-2xl text-3xl sm:text-5xl md:text-[3.5rem] font-bold uppercase tracking-[0.04em] text-[#141A15] leading-[1.02]">
+                GreenBasket Market
+              </h2>
+            </div>
+            <span className="text-xs font-medium text-[#5A655C] pt-1">
+              Enjoy Freshness
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14 sm:mb-16">
+            <div className="md:col-span-5">
+              <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
+                <Image
+                  src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&auto=format&fit=crop&q=85"
+                  alt="Fresh green organic leaves and vegetables"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 42vw"
+                />
+              </div>
+            </div>
+
+            <div className="md:col-span-7 relative md:pl-12">
+              <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
+                <Image
+                  src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1100&auto=format&fit=crop&q=85"
+                  alt="Handpicked fresh grocery harvest"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 58vw"
+                />
+              </div>
+
+              <div className="hidden sm:block absolute left-2 bottom-4 bg-[#FFFFFF] px-4 py-2.5 rounded-tr-2xl">
+                <p className="text-base sm:text-xl font-semibold uppercase tracking-[0.06em] leading-[1.08] text-[#141A15] text-right">
+                  Taste
+                  <span className="block">The</span>
+                  <span className="block">World of</span>
+                  <span className="block font-extrabold text-[#1F3323]">Harvest</span>
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-5">

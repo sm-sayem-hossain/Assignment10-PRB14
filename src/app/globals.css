@@ -111,10 +111,10 @@ input[type="range"].gb-range::-webkit-slider-thumb:hover {
 
 /* Exact proportional frosted glass hero panel (container-query scaled) */
 .gb-hero {
-  min-height: calc(100svh - 72px);
+  min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 24px 24px 56px;
+  padding: 24px 24px 64px;
   container-type: inline-size;
   position: relative;
   overflow: hidden;
