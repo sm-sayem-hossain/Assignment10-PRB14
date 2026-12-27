@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import { BotanicalWaves } from "@/components/shared/BotanicalWaves";
 import { GreenBasketLogoMark } from "@/components/shared/Illustrations";
+import { useAuth } from "@/context/AuthContext";
 
 export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
+  const { stores } = useAuth();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -266,26 +268,19 @@ export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
                 Partner Grocers
               </h4>
               <ul className="space-y-2.5 text-xs text-white/65">
-                <li>
-                  <Link href="/shop?store=store-1" className="hover:text-white transition-colors">
-                    GreenValley Harvest
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/shop?store=store-2" className="hover:text-white transition-colors">
-                    Artisan Pantry Studio
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/shop?store=store-3" className="hover:text-white transition-colors">
-                    Coastal Fresh & Dairy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/shop?store=store-4" className="hover:text-white transition-colors">
-                    Dhaka Hearth Bakery
-                  </Link>
-                </li>
+                {stores
+                  .filter((s) => s.isActive)
+                  .slice(0, 4)
+                  .map((store) => (
+                    <li key={store.id}>
+                      <Link
+                        href={`/shop?store=${encodeURIComponent(store.id)}`}
+                        className="hover:text-white transition-colors"
+                      >
+                        {store.name}
+                      </Link>
+                    </li>
+                  ))}
                 <li>
                   <Link href="/register" className="hover:text-white transition-colors">
                     Become a Store Manager

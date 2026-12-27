@@ -39,7 +39,7 @@ const CHAPTERS = [
       "Instead of anonymous mega-warehouses, GreenBasket connects you directly with verified independent grocers, heritage dairies, and artisan pantry curators you know by name.",
     metrics: [
       { label: "Store Verification", value: "100% Audited" },
-      { label: "Average Rating", value: "4.9 / 5.0" },
+      { label: "Delivery Coverage", value: "64 Districts" },
     ],
     image:
       "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=1200&auto=format&fit=crop&q=85",

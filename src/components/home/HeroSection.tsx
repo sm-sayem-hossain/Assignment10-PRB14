@@ -12,6 +12,7 @@ import {
   Search,
   ShoppingBag,
 } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { useCart } from "@/context/CartContext";
 import { formatCurrency } from "@/lib/utils";
@@ -24,14 +25,7 @@ const HERO_SLIDES = [
     titleLine2: "healthier kitchen.",
     subtitle:
       "The simplest way to stock your kitchen with dawn-harvested produce, pasture dairy, and artisan pantry staples.",
-    tag: "greenvalley-harvest",
-    rating: "4.9",
-    soldLabel: "180+ sold",
-    backdrop:
-      "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1400&auto=format&fit=crop&q=80",
-    spotlightImage:
-      "https://images.unsplash.com/photo-1601039641847-7857b994d704?w=700&auto=format&fit=crop&q=85",
-    spotlightName: "Hass Avocados",
+    tag: "fresh-produce",
     ctaHref: "/shop?category=Fresh+Produce",
   },
   {
@@ -41,13 +35,6 @@ const HERO_SLIDES = [
     subtitle:
       "Cold-pressed olive oils, raw Sundarbans honey, and aged aromatic rice sourced directly from independent pantries.",
     tag: "artisan-pantry",
-    rating: "4.8",
-    soldLabel: "120+ sold",
-    backdrop:
-      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1400&auto=format&fit=crop&q=80",
-    spotlightImage:
-      "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=700&auto=format&fit=crop&q=85",
-    spotlightName: "Wildflower Honey",
     ctaHref: "/shop?category=Pantry+Essentials",
   },
   {
@@ -55,15 +42,8 @@ const HERO_SLIDES = [
     titleLine1: "Morning dairy",
     titleLine2: "chilled every dawn.",
     subtitle:
-      "Grass-fed A2 glass-bottled milk, free-range heritage eggs, and crusty sourdough routed at constant 4°C.",
-    tag: "coastal-fresh-dairy",
-    rating: "4.9",
-    soldLabel: "210+ sold",
-    backdrop:
-      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1400&auto=format&fit=crop&q=80",
-    spotlightImage:
-      "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700&auto=format&fit=crop&q=85",
-    spotlightName: "Grass-Fed Whole Milk",
+      "Chilled dairy, free-range eggs, and hearth-baked essentials routed straight from local partner stores.",
+    tag: "dairy-and-eggs",
     ctaHref: "/shop?category=Dairy+%26+Eggs",
   },
 ];
@@ -78,6 +58,7 @@ const QUICK_CATEGORIES: Array<{ label: string; value: "All" | GroceryCategory }>
 
 export function HeroSection() {
   const router = useRouter();
+  const { stores } = useAuth();
   const { products } = useStoreData();
   const { addToCart } = useCart();
 
@@ -93,6 +74,20 @@ export function HeroSection() {
   }, []);
 
   const slide = HERO_SLIDES[activeSlide];
+  const activeStoreCount = stores.filter((s) => s.isActive).length;
+
+  const spotlightProducts = useMemo(() => {
+    const inStock = products.filter((p) => p.stock > 0);
+    const pool = inStock.length > 0 ? inStock : products;
+    return [...pool]
+      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || b.rating - a.rating)
+      .slice(0, 3);
+  }, [products]);
+
+  const liveSpotlight =
+    spotlightProducts.length > 0
+      ? spotlightProducts[activeSlide % spotlightProducts.length]
+      : null;
 
   const showcasedProducts = useMemo(() => {
     const q = searchText.trim().toLowerCase();
@@ -161,22 +156,22 @@ export function HeroSection() {
                 </a>
               </div>
 
-              {/* Clean Stats Row */}
+              {/* Clean Live Stats Row */}
               <div className="flex items-center gap-10 pt-6 sm:pt-8">
                 <div>
-                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D]">
-                    {products.length}+
+                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D] font-mono-tabular">
+                    {products.length}
                   </p>
                   <p className="text-xs text-[#646B64] mt-0.5">
-                    Fresh items daily
+                    Fresh items listed
                   </p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D]">
-                    45m
+                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D] font-mono-tabular">
+                    {activeStoreCount}
                   </p>
                   <p className="text-xs text-[#646B64] mt-0.5">
-                    Cold-chain dispatch
+                    Active partner stores
                   </p>
                 </div>
               </div>
@@ -208,50 +203,56 @@ export function HeroSection() {
 
                   {/* Bottom-Left Frosted Tag */}
                   <div className="absolute bottom-5 left-5 sm:left-7 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-medium">
-                    <span>{slide.tag}</span>
+                    <span>{liveSpotlight?.storeName || slide.tag}</span>
                     <span className="w-2 h-2 rounded-full bg-white" />
                   </div>
                 </div>
 
-                {/* Overlapping White-Framed Spotlight Product Card */}
-                <div className="absolute top-0 right-5 sm:right-12 w-[180px] sm:w-[215px]">
-                  <div className="rounded-[2rem] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(13,17,13,0.32)]">
-                    <div className="relative h-[175px] sm:h-[205px] rounded-[1.5rem] overflow-hidden bg-[#0A0F0B]">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={slide.spotlightImage}
-                          initial={{ opacity: 0.35, scale: 1.05 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0.35 }}
-                          transition={{ duration: 0.4 }}
-                          className="relative w-full h-full"
-                        >
-                          <Image
-                            src={slide.spotlightImage}
-                            alt={slide.spotlightName}
-                            fill
-                            priority
-                            className="object-cover"
-                            sizes="215px"
-                          />
-                        </motion.div>
-                      </AnimatePresence>
+                {/* Overlapping White-Framed Spotlight Product Card (100% live from MongoDB) */}
+                {liveSpotlight && (
+                  <Link
+                    href={`/shop/${liveSpotlight.id}`}
+                    className="absolute top-0 right-5 sm:right-12 w-[180px] sm:w-[215px] group"
+                  >
+                    <div className="rounded-[2rem] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(13,17,13,0.32)] transition-transform duration-300 group-hover:-translate-y-1">
+                      <div className="relative h-[175px] sm:h-[205px] rounded-[1.5rem] overflow-hidden bg-[#0A0F0B]">
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={liveSpotlight.id}
+                            initial={{ opacity: 0.35, scale: 1.05 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0.35 }}
+                            transition={{ duration: 0.4 }}
+                            className="relative w-full h-full"
+                          >
+                            <Image
+                              src={liveSpotlight.image}
+                              alt={liveSpotlight.name}
+                              fill
+                              priority
+                              unoptimized
+                              className="object-cover"
+                              sizes="215px"
+                            />
+                          </motion.div>
+                        </AnimatePresence>
+                      </div>
+                      <div className="py-3 text-center">
+                        <p className="font-mono-tabular text-xs font-semibold text-[#0D110D]">
+                          {formatCurrency(liveSpotlight.discountPrice ?? liveSpotlight.price)} · {liveSpotlight.unit}
+                        </p>
+                        <p className="text-[10px] text-[#646B64] truncate px-2 mt-0.5">
+                          {liveSpotlight.name}
+                        </p>
+                      </div>
                     </div>
-                    <div className="py-3 text-center">
-                      <p className="text-xs font-semibold text-[#0D110D]">
-                        {slide.soldLabel}
-                      </p>
-                      <p className="text-[10px] text-[#646B64] truncate px-2">
-                        {slide.spotlightName}
-                      </p>
-                    </div>
-                  </div>
 
-                  {/* Single Signature Lime-Chartreuse Rating Circle */}
-                  <div className="absolute -left-5 bottom-11 w-11 h-11 rounded-full bg-[#C9DC73] text-[#0D110D] flex items-center justify-center text-xs font-semibold shadow-md">
-                    {slide.rating}
-                  </div>
-                </div>
+                    {/* Signature Lime-Chartreuse Live Product Rating */}
+                    <div className="absolute -left-5 bottom-11 w-11 h-11 rounded-full bg-[#C9DC73] text-[#0D110D] flex items-center justify-center text-xs font-semibold shadow-md font-mono-tabular">
+                      {liveSpotlight.rating.toFixed(1)}
+                    </div>
+                  </Link>
+                )}
               </div>
 
               {/* Minimal 3-Slide Controls */}
