@@ -67,22 +67,33 @@ export default function ManagerOverviewPage() {
     const empty = storeProducts.filter((p) => p.stock <= 0).length;
     return [
       { label: "Healthy Stock", value: healthy, color: "#132A17" },
-      { label: "Low Stock (1–6)", value: low, color: "#132A17" },
-      { label: "Out of Stock", value: empty, color: "#B6C5B4" },
+      { label: "Low Stock (1–6)", value: low, color: "#739162" },
+      { label: "Out of Stock", value: empty, color: "#D2D8CE" },
     ];
   }, [storeProducts]);
 
-  const salesTrend = [
-    { label: "Mon", value: 3200 },
-    { label: "Tue", value: 4100 },
-    { label: "Wed", value: 2900 },
-    { label: "Thu", value: 5200 },
-    { label: "Fri", value: 6800 },
-    {
-      label: "Today",
-      value: storeOrders.reduce((s, o) => s + o.totalAmount, 2100),
-    },
-  ];
+  const salesTrend = useMemo(() => {
+    const dayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const now = new Date();
+    const buckets: Array<{ key: string; label: string; value: number }> = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      buckets.push({
+        key,
+        label: i === 0 ? "Today" : dayLabels[d.getDay()],
+        value: 0,
+      });
+    }
+    for (const order of storeOrders) {
+      if (order.orderStatus === "Cancel") continue;
+      const dt = new Date(order.createdAt);
+      const key = `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+      const match = buckets.find((b) => b.key === key);
+      if (match) match.value += order.totalAmount;
+    }
+    return buckets.map(({ label, value }) => ({ label, value }));
+  }, [storeOrders]);
 
   return (
     <DashboardShell

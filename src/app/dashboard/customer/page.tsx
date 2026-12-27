@@ -36,17 +36,24 @@ export default function CustomerOverviewPage() {
     ];
   }, [myOrders]);
 
-  const spendingData = [
-    { label: "Wk 1", value: 890 },
-    { label: "Wk 2", value: 1240 },
-    { label: "Wk 3", value: 1050 },
-    { label: "Wk 4", value: 1580 },
-    { label: "Wk 5", value: 1120 },
-    {
-      label: "Current",
-      value: myOrders.reduce((sum, o) => sum + o.totalAmount, 0),
-    },
-  ];
+  const spendingData = useMemo(() => {
+    const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const now = new Date();
+    const buckets: Array<{ key: string; label: string; value: number }> = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const key = `${d.getFullYear()}-${d.getMonth()}`;
+      buckets.push({ key, label: monthLabels[d.getMonth()], value: 0 });
+    }
+    for (const order of myOrders) {
+      if (order.orderStatus === "Cancel") continue;
+      const dt = new Date(order.createdAt);
+      const key = `${dt.getFullYear()}-${dt.getMonth()}`;
+      const match = buckets.find((b) => b.key === key);
+      if (match) match.value += order.totalAmount;
+    }
+    return buckets.map(({ label, value }) => ({ label, value }));
+  }, [myOrders]);
 
   return (
     <DashboardShell

@@ -44,7 +44,8 @@ export function SmoothBarChart({
 
       <div className="grid grid-cols-6 gap-3 sm:gap-4 items-end h-44 pt-4">
         {data.map((point, idx) => {
-          const pct = Math.max(10, Math.round((point.value / max) * 100));
+          const isZero = point.value <= 0;
+          const pct = isZero ? 4 : Math.max(10, Math.round((point.value / max) * 100));
           const active = hovered === idx;
 
           return (
@@ -64,7 +65,11 @@ export function SmoothBarChart({
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className={`w-full max-w-[38px] rounded-2xl transition-colors duration-200 ${
-                    active ? "bg-[#0D110D]" : "bg-[#132A17]"
+                    isZero
+                      ? "bg-[#E6E8E3]"
+                      : active
+                      ? "bg-[#0D110D]"
+                      : "bg-[#132A17]"
                   }`}
                 />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   CheckCircle2,
   Clock,
@@ -18,36 +18,71 @@ import {
 } from "@/components/dashboard/DashboardCharts";
 import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
+import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/utils";
+
+interface AdminAnalyticsStats {
+  totalCustomers: number;
+  totalStoreManagers: number;
+  totalStores: number;
+  totalProducts: number;
+  totalOrders: number;
+  pendingOrders: number;
+  deliveredOrders: number;
+  totalRevenue: number;
+}
+
+const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function AdminOverviewPage() {
   const { users, stores } = useAuth();
   const { products, orders, transactions } = useStoreData();
+  const [liveStats, setLiveStats] = useState<AdminAnalyticsStats | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    apiFetch<{ success?: boolean; stats?: AdminAnalyticsStats }>(
+      "/api/analytics/admin"
+    )
+      .then((res) => {
+        if (active && res.ok && res.data.stats) {
+          setLiveStats(res.data.stats);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const stats = useMemo(() => {
-    const customers = users.filter((u) => u.role === "customer").length;
-    const managers = users.filter((u) => u.role === "manager").length;
-    const pendingOrders = orders.filter(
-      (o) =>
-        o.orderStatus === "Pending" ||
-        o.orderStatus === "Confirm" ||
-        o.orderStatus === "Processing" ||
-        o.orderStatus === "Ready for Delivery" ||
-        o.orderStatus === "Out for Delivery"
-    ).length;
-    const deliveredOrders = orders.filter(
-      (o) => o.orderStatus === "Delivered"
-    ).length;
-    const totalRevenue = transactions
-      .filter((t) => t.paymentStatus === "Paid")
-      .reduce((sum, t) => sum + t.amount, 0);
+    const customers =
+      liveStats?.totalCustomers ?? users.filter((u) => u.role === "customer").length;
+    const managers =
+      liveStats?.totalStoreManagers ?? users.filter((u) => u.role === "manager").length;
+    const totalStores = liveStats?.totalStores ?? stores.length;
+    const totalProducts = liveStats?.totalProducts ?? products.length;
+    const totalOrders = liveStats?.totalOrders ?? orders.length;
+    const pendingOrders =
+      liveStats?.pendingOrders ??
+      orders.filter(
+        (o) => o.orderStatus !== "Delivered" && o.orderStatus !== "Cancel"
+      ).length;
+    const deliveredOrders =
+      liveStats?.deliveredOrders ??
+      orders.filter((o) => o.orderStatus === "Delivered").length;
+    const totalRevenue =
+      liveStats?.totalRevenue ??
+      transactions
+        .filter((t) => t.paymentStatus === "Paid")
+        .reduce((sum, t) => sum + t.amount, 0);
 
     return [
       { label: "Total Customers", value: customers, icon: Users },
       { label: "Store Managers", value: managers, icon: UserCheck },
-      { label: "Total Stores", value: stores.length, icon: Store },
-      { label: "Total Products", value: products.length, icon: Package },
-      { label: "Total Orders", value: orders.length, icon: ShoppingBag },
+      { label: "Total Stores", value: totalStores, icon: Store },
+      { label: "Total Products", value: totalProducts, icon: Package },
+      { label: "Total Orders", value: totalOrders, icon: ShoppingBag },
       { label: "Pending Orders", value: pendingOrders, icon: Clock },
       { label: "Delivered Orders", value: deliveredOrders, icon: CheckCircle2 },
       {
@@ -56,21 +91,25 @@ export default function AdminOverviewPage() {
         icon: CreditCard,
       },
     ];
-  }, [users, stores, products, orders, transactions]);
+  }, [liveStats, users, stores, products, orders, transactions]);
 
-  const revenueChartData = [
-    { label: "Jul", value: 18400 },
-    { label: "Aug", value: 22100 },
-    { label: "Sep", value: 25900 },
-    { label: "Oct", value: 24300 },
-    { label: "Nov", value: 31200 },
-    {
-      label: "Dec",
-      value: transactions
-        .filter((t) => t.paymentStatus === "Paid")
-        .reduce((s, t) => s + t.amount, 28500),
-    },
-  ];
+  const revenueChartData = useMemo(() => {
+    const now = new Date();
+    const buckets: Array<{ key: string; label: string; value: number }> = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const key = `${d.getFullYear()}-${d.getMonth()}`;
+      buckets.push({ key, label: MONTH_LABELS[d.getMonth()], value: 0 });
+    }
+    for (const tx of transactions) {
+      if (tx.paymentStatus !== "Paid") continue;
+      const dt = new Date(tx.timestamp);
+      const key = `${dt.getFullYear()}-${dt.getMonth()}`;
+      const match = buckets.find((b) => b.key === key);
+      if (match) match.value += tx.amount;
+    }
+    return buckets.map(({ label, value }) => ({ label, value }));
+  }, [transactions]);
 
   const orderSegments = useMemo(() => {
     const delivered = orders.filter((o) => o.orderStatus === "Delivered").length;
@@ -80,8 +119,8 @@ export default function AdminOverviewPage() {
     const cancelled = orders.filter((o) => o.orderStatus === "Cancel").length;
     return [
       { label: "Delivered", value: delivered, color: "#132A17" },
-      { label: "In Progress", value: active, color: "#132A17" },
-      { label: "Cancelled", value: cancelled, color: "#B6C5B4" },
+      { label: "In Progress", value: active, color: "#739162" },
+      { label: "Cancelled", value: cancelled, color: "#D2D8CE" },
     ];
   }, [orders]);
 
