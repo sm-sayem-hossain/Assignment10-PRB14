@@ -9,7 +9,9 @@ import { ArrowRight, Eye, EyeOff, Lock, Mail, X } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { GoogleMark } from "@/components/shared/Illustrations";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { useAuth } from "@/context/AuthContext";
+import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -58,12 +60,27 @@ function LoginFormContent() {
     setPassword("Password1");
   };
 
-  const handleForgotSubmit = (e: React.FormEvent) => {
+  const handleForgotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!resetEmail.trim()) return;
-    toast.success(`Password recovery instructions sent to ${resetEmail.trim()}`);
-    setResetEmail("");
-    setForgotOpen(false);
+    const trimmed = resetEmail.trim();
+    if (!trimmed) return;
+    if (!isFirebaseConfigured()) {
+      toast.error("Password reset service is not configured.");
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(getFirebaseAuth(), trimmed);
+      toast.success(`Password reset link sent to ${trimmed}`);
+      setResetEmail("");
+      setForgotOpen(false);
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if (code === "auth/invalid-email") {
+        toast.error("Please enter a valid email address.");
+      } else {
+        toast.error("Could not send password reset email. Please try again.");
+      }
+    }
   };
 
   return (
