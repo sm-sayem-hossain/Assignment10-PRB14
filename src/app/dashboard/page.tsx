@@ -19,7 +19,7 @@ export default function DashboardIndexPage() {
   }, [isAuthReady, user, router, getDashboardPath]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] p-8 max-w-[1400px] mx-auto">
+    <div className="min-h-screen bg-[#FFFFFF] p-8 max-w-[1400px] mx-auto">
       <DashboardSkeleton />
     </div>
   );

@@ -37,18 +37,18 @@ export function EmptyState({
   };
 
   return (
-    <div className="w-full py-16 px-6 rounded-[2rem] bg-[#F2F1EC]/75 text-center flex flex-col items-center justify-center">
+    <div className="w-full py-16 px-6 rounded-[2rem] bg-[#EEF2EC]/75 text-center flex flex-col items-center justify-center">
       {renderIllustration()}
-      <h3 className="text-xl font-bold tracking-tight text-[#141915] mb-2">
+      <h3 className="text-xl font-bold tracking-tight text-[#19221B] mb-2">
         {title}
       </h3>
-      <p className="text-sm text-[#5E665F] max-w-md leading-relaxed mb-6">
+      <p className="text-sm text-[#59665B] max-w-md leading-relaxed mb-6">
         {description}
       </p>
       {actionLabel && actionHref && (
         <Link
           href={actionHref}
-          className="inline-flex items-center gap-2 bg-[#141915] text-[#FAFAF8] text-xs font-semibold tracking-wide px-6 py-3 rounded-full hover:bg-[#244232] transition-colors"
+          className="inline-flex items-center gap-2 bg-[#19221B] text-[#FFFFFF] text-xs font-semibold tracking-wide px-6 py-3 rounded-full hover:bg-[#1E2F20] transition-colors"
         >
           <span>{actionLabel}</span>
           <ArrowRight size={14} />
@@ -58,7 +58,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex items-center gap-2 bg-[#141915] text-[#FAFAF8] text-xs font-semibold tracking-wide px-6 py-3 rounded-full hover:bg-[#244232] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#19221B] text-[#FFFFFF] text-xs font-semibold tracking-wide px-6 py-3 rounded-full hover:bg-[#1E2F20] transition-colors cursor-pointer"
         >
           <span>{actionLabel}</span>
           <ArrowRight size={14} />

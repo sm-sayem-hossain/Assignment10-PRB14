@@ -192,7 +192,7 @@ function ShopCatalogInner({
       <div className="relative">
         <Search
           size={15}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-[#5E665F]"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-[#59665B]"
         />
         <input
           type="text"
@@ -202,13 +202,13 @@ function ShopCatalogInner({
             setCurrentPage(1);
           }}
           placeholder="Search produce, pantry, store..."
-          className="w-full bg-[#F2F1EC] focus:bg-[#FFFFFF] rounded-2xl pl-11 pr-9 py-3 text-xs font-medium text-[#141915] placeholder:text-[#7D857E] focus:outline-none focus:shadow-[0_8px_24px_-12px_rgba(20,25,21,0.16)] transition-all"
+          className="w-full bg-[#EEF2EC] focus:bg-[#FFFFFF] rounded-2xl pl-11 pr-9 py-3 text-xs font-medium text-[#19221B] placeholder:text-[#6D7A6F] focus:outline-none focus:shadow-[0_8px_24px_-12px_rgba(20,25,21,0.16)] transition-all"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5E665F] hover:text-[#141915] cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#59665B] hover:text-[#19221B] cursor-pointer"
             aria-label="Clear search"
           >
             <X size={14} />
@@ -217,8 +217,8 @@ function ShopCatalogInner({
       </div>
 
       {/* Category Filter */}
-      <div className="rounded-3xl bg-[#F2F1EC]/75 p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5E665F] block mb-3 px-2">
+      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-3 px-2">
           Aisles & Categories
         </span>
         <div className="space-y-1">
@@ -239,14 +239,14 @@ function ShopCatalogInner({
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
                   active
-                    ? "bg-[#244232] text-[#FAFAF8] font-bold"
-                    : "text-[#3C433D] hover:bg-[#FAFAF8]/70 font-medium"
+                    ? "bg-[#1E2F20] text-[#FFFFFF] font-bold"
+                    : "text-[#374439] hover:bg-[#FFFFFF]/70 font-medium"
                 }`}
               >
                 <span>{category}</span>
                 <span
                   className={`font-mono-tabular text-[11px] ${
-                    active ? "text-[#C8D8CE]" : "text-[#7D857E]"
+                    active ? "text-[#D2DED3]" : "text-[#6D7A6F]"
                   }`}
                 >
                   {count}
@@ -258,8 +258,8 @@ function ShopCatalogInner({
       </div>
 
       {/* Store Filter */}
-      <div className="rounded-3xl bg-[#F2F1EC]/75 p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5E665F] block mb-3 px-2">
+      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-3 px-2">
           Partner Grocers
         </span>
         <div className="space-y-1">
@@ -271,8 +271,8 @@ function ShopCatalogInner({
             }}
             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
               selectedStore === "All"
-                ? "bg-[#141915] text-[#FAFAF8] font-bold"
-                : "text-[#3C433D] hover:bg-[#FAFAF8]/70 font-medium"
+                ? "bg-[#19221B] text-[#FFFFFF] font-bold"
+                : "text-[#374439] hover:bg-[#FFFFFF]/70 font-medium"
             }`}
           >
             <span>All Partner Stores</span>
@@ -289,8 +289,8 @@ function ShopCatalogInner({
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
                   active
-                    ? "bg-[#141915] text-[#FAFAF8] font-bold"
-                    : "text-[#3C433D] hover:bg-[#FAFAF8]/70 font-medium"
+                    ? "bg-[#19221B] text-[#FFFFFF] font-bold"
+                    : "text-[#374439] hover:bg-[#FFFFFF]/70 font-medium"
                 }`}
               >
                 <span className="truncate">{store.name}</span>
@@ -301,8 +301,8 @@ function ShopCatalogInner({
       </div>
 
       {/* Dietary & Stock Quick Filter */}
-      <div className="rounded-3xl bg-[#F2F1EC]/75 p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5E665F] block mb-3 px-2">
+      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-3 px-2">
           Preference & Availability
         </span>
         <div className="grid grid-cols-2 gap-1.5">
@@ -323,8 +323,8 @@ function ShopCatalogInner({
                 }}
                 className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#244232] text-[#FAFAF8]"
-                    : "bg-[#FAFAF8]/75 text-[#3C433D] hover:bg-[#FAFAF8]"
+                    ? "bg-[#1E2F20] text-[#FFFFFF]"
+                    : "bg-[#FFFFFF]/75 text-[#374439] hover:bg-[#FFFFFF]"
                 }`}
               >
                 {opt.label}
@@ -335,12 +335,12 @@ function ShopCatalogInner({
       </div>
 
       {/* Price Ceiling Slider */}
-      <div className="rounded-3xl bg-[#F2F1EC]/75 p-4">
+      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
         <div className="flex items-center justify-between mb-3 px-1">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5E665F]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B]">
             Max Price
           </span>
-          <span className="font-mono-tabular text-xs font-bold text-[#141915]">
+          <span className="font-mono-tabular text-xs font-bold text-[#19221B]">
             {formatCurrency(maxPrice)}
           </span>
         </div>
@@ -357,7 +357,7 @@ function ShopCatalogInner({
           className="w-full gb-range"
           aria-label="Filter maximum price"
         />
-        <div className="flex justify-between text-[10px] text-[#7D857E] mt-1.5 font-mono-tabular">
+        <div className="flex justify-between text-[10px] text-[#6D7A6F] mt-1.5 font-mono-tabular">
           <span>৳150</span>
           <span>৳1,600</span>
         </div>
@@ -367,7 +367,7 @@ function ShopCatalogInner({
         <button
           type="button"
           onClick={resetFilters}
-          className="w-full py-2.5 px-4 rounded-full bg-[#141915] text-[#FAFAF8] text-xs font-semibold hover:bg-[#244232] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-full bg-[#19221B] text-[#FFFFFF] text-xs font-semibold hover:bg-[#1E2F20] transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <RotateCcw size={13} />
           <span>Reset Filters ({activeFiltersCount})</span>
@@ -384,14 +384,14 @@ function ShopCatalogInner({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>
-          <span className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#5E665F] block mb-2">
+          <span className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#59665B] block mb-2">
             Marketplace Catalogue
           </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#141915]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#19221B]">
             Shop Fresh Groceries
           </h1>
         </div>
-        <p className="text-xs sm:text-sm text-[#5E665F] max-w-sm leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#59665B] max-w-sm leading-relaxed">
           Browse {products.length} curated items across produce, grass-fed dairy, artisan pantry staples, and fresh bakery drops.
         </p>
       </div>
@@ -405,24 +405,24 @@ function ShopCatalogInner({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileDrawerOpen(false)}
-              className="fixed inset-0 bg-[#141915]/50 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#19221B]/50 backdrop-blur-xs"
             />
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-[320px] max-w-[88vw] h-full bg-[#FAFAF8] p-5 overflow-y-auto z-10 flex flex-col justify-between shadow-2xl"
+              className="relative w-[320px] max-w-[88vw] h-full bg-[#FFFFFF] p-5 overflow-y-auto z-10 flex flex-col justify-between shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#141915]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#19221B]">
                     Filters & Aisles
                   </span>
                   <button
                     type="button"
                     onClick={() => setMobileDrawerOpen(false)}
-                    className="w-8 h-8 rounded-full bg-[#F2F1EC] flex items-center justify-center"
+                    className="w-8 h-8 rounded-full bg-[#EEF2EC] flex items-center justify-center"
                     aria-label="Close filters"
                   >
                     <X size={15} />
@@ -433,7 +433,7 @@ function ShopCatalogInner({
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
-                className="w-full py-3 mt-6 rounded-full bg-[#244232] text-[#FAFAF8] text-xs font-bold uppercase tracking-wider"
+                className="w-full py-3 mt-6 rounded-full bg-[#1E2F20] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider"
               >
                 Show {filteredProducts.length} Items
               </button>
@@ -456,19 +456,19 @@ function ShopCatalogInner({
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
-                className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F2F1EC] text-xs font-bold text-[#141915]"
+                className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2EC] text-xs font-bold text-[#19221B]"
               >
                 <SlidersHorizontal size={14} />
                 <span>Filters{activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ""}</span>
               </button>
 
-              <p className="text-xs font-semibold text-[#5E665F]">
+              <p className="text-xs font-semibold text-[#59665B]">
                 Showing{" "}
-                <span className="text-[#141915] font-bold">
+                <span className="text-[#19221B] font-bold">
                   {filteredProducts.length === 0 ? 0 : (safePage - 1) * itemsPerPage + 1}–
                   {Math.min(safePage * itemsPerPage, filteredProducts.length)}
                 </span>{" "}
-                of <span className="text-[#141915] font-bold">{filteredProducts.length}</span>{" "}
+                of <span className="text-[#19221B] font-bold">{filteredProducts.length}</span>{" "}
                 items
               </p>
             </div>
@@ -479,9 +479,9 @@ function ShopCatalogInner({
                 <button
                   type="button"
                   onClick={() => setIsSortOpen((v) => !v)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] text-xs font-semibold text-[#141915] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] text-xs font-semibold text-[#19221B] transition-colors cursor-pointer"
                 >
-                  <ArrowUpDown size={13} className="text-[#244232]" />
+                  <ArrowUpDown size={13} className="text-[#1E2F20]" />
                   <span>{SORT_OPTIONS.find((s) => s.id === sortBy)?.label}</span>
                   <ChevronDown
                     size={13}
@@ -510,8 +510,8 @@ function ShopCatalogInner({
                             }}
                             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                               selected
-                                ? "bg-[#141915] text-[#FAFAF8] font-semibold"
-                                : "text-[#3C433D] hover:bg-[#F2F1EC]"
+                                ? "bg-[#19221B] text-[#FFFFFF] font-semibold"
+                                : "text-[#374439] hover:bg-[#EEF2EC]"
                             }`}
                           >
                             <span>{opt.label}</span>
@@ -525,15 +525,15 @@ function ShopCatalogInner({
               </div>
 
               {/* Grid Switcher */}
-              <div className="hidden md:flex items-center gap-1 bg-[#F2F1EC] rounded-full p-1">
+              <div className="hidden md:flex items-center gap-1 bg-[#EEF2EC] rounded-full p-1">
                 <button
                   type="button"
                   onClick={() => setGridCols(3)}
                   aria-label="3 column grid"
                   className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                     gridCols === 3
-                      ? "bg-[#141915] text-[#FAFAF8]"
-                      : "text-[#5E665F] hover:text-[#141915]"
+                      ? "bg-[#19221B] text-[#FFFFFF]"
+                      : "text-[#59665B] hover:text-[#19221B]"
                   }`}
                 >
                   <Grid3X3 size={14} />
@@ -544,8 +544,8 @@ function ShopCatalogInner({
                   aria-label="4 column grid"
                   className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                     gridCols === 4
-                      ? "bg-[#141915] text-[#FAFAF8]"
-                      : "text-[#5E665F] hover:text-[#141915]"
+                      ? "bg-[#19221B] text-[#FFFFFF]"
+                      : "text-[#59665B] hover:text-[#19221B]"
                   }`}
                 >
                   <LayoutGrid size={14} />
@@ -590,7 +590,7 @@ function ShopCatalogInner({
                     disabled={safePage === 1}
                     onClick={() => goToPage(safePage - 1)}
                     aria-label="Previous page"
-                    className="w-10 h-10 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] disabled:opacity-40 flex items-center justify-center text-[#141915] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-10 h-10 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] disabled:opacity-40 flex items-center justify-center text-[#19221B] transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronLeft size={16} />
                   </button>
@@ -605,8 +605,8 @@ function ShopCatalogInner({
                         onClick={() => goToPage(page)}
                         className={`w-10 h-10 rounded-full font-mono-tabular text-xs font-bold transition-colors cursor-pointer ${
                           active
-                            ? "bg-[#244232] text-[#FAFAF8]"
-                            : "bg-[#F2F1EC] text-[#3C433D] hover:bg-[#E7ECE8]"
+                            ? "bg-[#1E2F20] text-[#FFFFFF]"
+                            : "bg-[#EEF2EC] text-[#374439] hover:bg-[#E3E9E1]"
                         }`}
                       >
                         {page}
@@ -619,7 +619,7 @@ function ShopCatalogInner({
                     disabled={safePage === totalPages}
                     onClick={() => goToPage(safePage + 1)}
                     aria-label="Next page"
-                    className="w-10 h-10 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] disabled:opacity-40 flex items-center justify-center text-[#141915] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-10 h-10 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] disabled:opacity-40 flex items-center justify-center text-[#19221B] transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronRight size={16} />
                   </button>

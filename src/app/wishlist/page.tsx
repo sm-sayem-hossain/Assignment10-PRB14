@@ -16,23 +16,23 @@ export default function WishlistPage() {
   const { addToCart } = useCart();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#141915]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#19221B]">
       <Navbar />
 
       <main className="flex-1 w-full max-w-[1280px] mx-auto px-5 md:px-10 py-10 sm:py-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#5E665F] block mb-2">
+            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#59665B] block mb-2">
               Saved Curations
             </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141915]">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#19221B]">
               Your Wishlist
             </h1>
           </div>
           {wishlistItems.length > 0 && (
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#244232] hover:text-[#141915]"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E2F20] hover:text-[#19221B]"
             >
               <span>Continue Exploring</span>
               <ArrowRight size={14} />
@@ -55,12 +55,12 @@ export default function WishlistPage() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-[1.9rem] bg-[#F2F1EC] p-4 flex flex-col justify-between gap-4"
+                  className="rounded-[1.9rem] bg-[#EEF2EC] p-4 flex flex-col justify-between gap-4"
                 >
                   <div className="flex gap-4 items-center">
                     <Link
                       href={`/shop/${item.id}`}
-                      className="relative w-24 h-24 rounded-2xl overflow-hidden bg-[#E5E3DC] shrink-0"
+                      className="relative w-24 h-24 rounded-2xl overflow-hidden bg-[#E3E9E1] shrink-0"
                     >
                       <Image
                         src={item.image}
@@ -70,15 +70,15 @@ export default function WishlistPage() {
                       />
                     </Link>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-[#5E665F] truncate">
+                      <p className="text-[11px] text-[#59665B] truncate">
                         {item.storeName} · {item.unit}
                       </p>
                       <Link href={`/shop/${item.id}`}>
-                        <h3 className="text-base font-bold text-[#141915] hover:text-[#244232] line-clamp-1">
+                        <h3 className="text-base font-bold text-[#19221B] hover:text-[#1E2F20] line-clamp-1">
                           {item.name}
                         </h3>
                       </Link>
-                      <p className="font-mono-tabular text-lg font-extrabold text-[#141915] mt-1.5">
+                      <p className="font-mono-tabular text-lg font-semibold text-[#19221B] mt-1.5">
                         {formatCurrency(price)}
                       </p>
                     </div>
@@ -89,7 +89,7 @@ export default function WishlistPage() {
                       type="button"
                       disabled={item.stock <= 0}
                       onClick={() => addToCart(item, 1)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 bg-[#141915] hover:bg-[#244232] disabled:opacity-45 text-[#FAFAF8] py-2.5 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 bg-[#19221B] hover:bg-[#1E2F20] disabled:opacity-45 text-[#FFFFFF] py-2.5 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <ShoppingBag size={13} />
                       <span>{item.stock > 0 ? "Add to Basket" : "Out of Stock"}</span>
@@ -98,7 +98,7 @@ export default function WishlistPage() {
                       type="button"
                       onClick={() => removeFromWishlist(item.id)}
                       aria-label={`Remove ${item.name} from wishlist`}
-                      className="w-10 h-10 rounded-full bg-[#FAFAF8] hover:bg-[#F9EDED] text-[#5E665F] hover:text-[#8C3B3B] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-10 h-10 rounded-full bg-[#FFFFFF] hover:bg-[#F7EFEF] text-[#59665B] hover:text-[#8C4742] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <Trash2 size={14} />
                     </button>

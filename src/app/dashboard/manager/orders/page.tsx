@@ -50,25 +50,25 @@ export default function ManagerOrdersPage() {
           {storeOrders.map((order) => (
             <div
               key={order.id}
-              className="rounded-[1.9rem] bg-[#F2F1EC] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+              className="rounded-[1.9rem] bg-[#EEF2EC] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <span className="font-mono-tabular font-extrabold text-[#141915]">
+                  <span className="font-mono-tabular font-semibold text-[#19221B]">
                     {order.orderNumber}
                   </span>
-                  <span className="text-[#5E665F]">
+                  <span className="text-[#59665B]">
                     {new Date(order.createdAt).toLocaleDateString()}
                   </span>
-                  <span className="font-semibold text-[#244232]">
+                  <span className="font-semibold text-[#1E2F20]">
                     {order.paymentStatus} · {order.paymentMethod}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-[#141915]">
+                <h3 className="text-base font-bold text-[#19221B]">
                   {order.customerName}
                 </h3>
-                <p className="text-xs text-[#5E665F]">
+                <p className="text-xs text-[#59665B]">
                   {order.items
                     .map((i) => `${i.quantity}× ${i.name}`)
                     .join(", ")}
@@ -76,7 +76,7 @@ export default function ManagerOrdersPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
-                <span className="font-mono-tabular text-lg font-extrabold text-[#141915]">
+                <span className="font-mono-tabular text-lg font-semibold text-[#19221B]">
                   {formatCurrency(order.totalAmount)}
                 </span>
 
@@ -86,7 +86,7 @@ export default function ManagerOrdersPage() {
                     handleStatusChange(order.id, e.target.value as OrderStatus)
                   }
                   aria-label={`Order status for ${order.orderNumber}`}
-                  className="rounded-full bg-[#FAFAF8] px-4 py-2.5 text-xs font-bold text-[#141915] focus:outline-none cursor-pointer"
+                  className="rounded-full bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold text-[#19221B] focus:outline-none cursor-pointer"
                 >
                   {ORDER_STATUSES.map((status) => (
                     <option key={status} value={status}>

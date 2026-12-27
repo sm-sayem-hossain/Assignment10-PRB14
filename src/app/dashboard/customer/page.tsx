@@ -61,17 +61,17 @@ export default function CustomerOverviewPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#F2F1EC] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                className="rounded-[1.75rem] bg-[#EEF2EC] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5E665F]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#59665B]">
                     {stat.label}
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#FAFAF8] text-[#244232] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#1E2F20] flex items-center justify-center">
                     <Icon size={15} />
                   </div>
                 </div>
-                <span className="font-mono-tabular text-2xl sm:text-3xl font-extrabold text-[#141915]">
+                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-[#19221B]">
                   {stat.value}
                 </span>
               </div>
@@ -88,14 +88,14 @@ export default function CustomerOverviewPage() {
             />
           </div>
 
-          <div className="lg:col-span-6 rounded-[2rem] bg-[#F2F1EC] p-6 sm:p-7 space-y-4">
+          <div className="lg:col-span-6 rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-7 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#141915]">
+              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#19221B]">
                 Recent Orders
               </h3>
               <Link
                 href="/dashboard/customer/orders"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#244232] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#1E2F20] hover:underline"
               >
                 <span>View All</span>
                 <ArrowRight size={13} />
@@ -115,21 +115,21 @@ export default function CustomerOverviewPage() {
                 {myOrders.slice(0, 4).map((order) => (
                   <div
                     key={order.id}
-                    className="rounded-2xl bg-[#FAFAF8] p-4 flex items-center justify-between gap-3"
+                    className="rounded-2xl bg-[#FFFFFF] p-4 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="font-mono-tabular text-xs font-extrabold text-[#141915]">
+                      <p className="font-mono-tabular text-xs font-semibold text-[#19221B]">
                         {order.orderNumber}
                       </p>
-                      <p className="text-xs text-[#5E665F] truncate mt-0.5">
+                      <p className="text-xs text-[#59665B] truncate mt-0.5">
                         {order.storeName} · {order.items.length} items
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono-tabular text-sm font-extrabold text-[#141915]">
+                      <p className="font-mono-tabular text-sm font-semibold text-[#19221B]">
                         {formatCurrency(order.totalAmount)}
                       </p>
-                      <p className="text-[11px] font-semibold text-[#244232]">
+                      <p className="text-[11px] font-semibold text-[#1E2F20]">
                         {order.orderStatus}
                       </p>
                     </div>

@@ -86,7 +86,7 @@ export function HeroSection() {
   return (
     <section className="w-full">
       {/* 1. EXACT PROPORTIONAL FROSTED BOTANICAL HERO (FIXED BACKDROP) */}
-      <div className="gb-hero bg-[#16240F]">
+      <div className="gb-hero bg-[#142116]">
         <div className="absolute inset-0">
           <Image
             src={FIXED_HERO_BACKDROP}
@@ -141,7 +141,7 @@ export function HeroSection() {
 
             {/* Square Overlapping Product/Produce Photo */}
             <div
-              className="gb-hero-abs gb-hero-photo bg-[#18251B]"
+              className="gb-hero-abs gb-hero-photo bg-[#1E2F20]"
               style={{ "--x": 62, "--y": 86 } as React.CSSProperties}
             >
               <AnimatePresence mode="wait">
@@ -217,7 +217,7 @@ export function HeroSection() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous slide"
-                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#eef3e8] hover:text-[#1f3323] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#EEF2EC] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowLeft size={13} />
               </button>
@@ -225,7 +225,7 @@ export function HeroSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next slide"
-                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#eef3e8] hover:text-[#1f3323] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#EEF2EC] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowRight size={13} />
               </button>
@@ -242,21 +242,21 @@ export function HeroSection() {
         <div className="w-full max-w-[1320px] mx-auto px-5 md:px-12">
           <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-4 -mb-6 sm:-mb-9">
             <div>
-              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#141A15] mb-1">
+              <p className="text-xs sm:text-sm font-normal uppercase tracking-[0.14em] text-[#19221B] mb-1">
                 You Got a Ticket to the
               </p>
-              <h2 className="inline-block bg-[#FFFFFF] pr-5 pb-2 rounded-br-2xl text-3xl sm:text-5xl md:text-[3.5rem] font-bold uppercase tracking-[0.04em] text-[#141A15] leading-[1.02]">
+              <h2 className="inline-block bg-[#FFFFFF] pr-5 pb-2 rounded-br-2xl text-3xl sm:text-5xl md:text-[3.4rem] font-medium uppercase tracking-[0.04em] text-[#19221B] leading-[1.04]">
                 GreenBasket Market
               </h2>
             </div>
-            <span className="text-xs font-medium text-[#5A655C] pt-1">
+            <span className="text-xs font-medium text-[#59665B] pt-1">
               Enjoy Freshness
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14 sm:mb-16">
             <div className="md:col-span-5">
-              <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
+              <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#EEF2EC]">
                 <Image
                   src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&auto=format&fit=crop&q=85"
                   alt="Fresh green organic leaves and vegetables"
@@ -268,7 +268,7 @@ export function HeroSection() {
             </div>
 
             <div className="md:col-span-7 relative md:pl-12">
-              <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#F2F5F1]">
+              <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#EEF2EC]">
                 <Image
                   src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1100&auto=format&fit=crop&q=85"
                   alt="Handpicked fresh grocery harvest"
@@ -279,11 +279,11 @@ export function HeroSection() {
               </div>
 
               <div className="hidden sm:block absolute left-2 bottom-4 bg-[#FFFFFF] px-4 py-2.5 rounded-tr-2xl">
-                <p className="text-base sm:text-xl font-semibold uppercase tracking-[0.06em] leading-[1.08] text-[#141A15] text-right">
+                <p className="text-base sm:text-xl font-normal uppercase tracking-[0.06em] leading-[1.1] text-[#19221B] text-right">
                   Taste
                   <span className="block">The</span>
                   <span className="block">World of</span>
-                  <span className="block font-extrabold text-[#1F3323]">Harvest</span>
+                  <span className="block font-semibold text-[#1E2F20]">Harvest</span>
                 </p>
               </div>
             </div>
@@ -291,29 +291,29 @@ export function HeroSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#E3EAE2] text-[#1F3323] text-[11px] font-bold uppercase tracking-[0.16em]">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EEF2EC] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em]">
               About GreenBasket
             </span>
-            <p className="text-xl sm:text-2xl font-medium text-[#141A15] leading-[1.38] tracking-tight max-w-xl">
+            <p className="text-xl sm:text-2xl font-normal text-[#19221B] leading-[1.42] tracking-tight max-w-xl">
               We connect modern households directly with trusted local grocers, morning farms, and chilled artisan pantries.
             </p>
           </div>
 
           <div className="lg:col-span-6 lg:pl-12 space-y-6 pt-1">
             <div className="flex justify-end">
-              <span className="text-xs font-medium text-[#5A655C]">
+              <span className="text-xs font-medium text-[#59665B]">
                 Direct Harvest Collective
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#5A655C] leading-relaxed max-w-md">
+            <p className="text-xs sm:text-sm text-[#59665B] leading-relaxed max-w-md">
               Every order is hand-packed by partner store managers and routed through insulated 45-minute delivery windows so leafy greens, dairy, and bakery drops arrive exactly as picked.
             </p>
             <Link
               href="/shop"
-              className="group inline-flex items-center gap-4 bg-[#1F3323] hover:bg-[#141A15] text-[#FAFAF8] pl-5 pr-1.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors"
+              className="group inline-flex items-center gap-4 bg-[#1E2F20] hover:bg-[#142116] text-white pl-5 pr-1.5 py-1.5 rounded-full text-xs font-medium uppercase tracking-wider transition-colors"
             >
               <span>Explore Shop</span>
-              <span className="w-7 h-7 rounded-full bg-[#FAFAF8] text-[#141A15] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+              <span className="w-7 h-7 rounded-full bg-white text-[#19221B] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
                 <ArrowRight size={14} />
               </span>
             </Link>

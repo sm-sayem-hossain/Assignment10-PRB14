@@ -103,7 +103,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#141915]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#19221B]">
       <Navbar />
 
       <main className="flex-1 w-full max-w-[1140px] mx-auto px-5 md:px-10 py-10 sm:py-14">
@@ -116,20 +116,20 @@ export default function RegisterPage() {
             className="lg:col-span-5 space-y-6 lg:sticky lg:top-28"
           >
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#244232] block mb-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#1E2F20] block mb-2.5">
                 Join GreenBasket
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#141915] leading-[1.06]">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#19221B] leading-[1.06]">
                 Create your market profile
               </h1>
-              <p className="text-sm text-[#5E665F] leading-relaxed mt-3">
+              <p className="text-sm text-[#59665B] leading-relaxed mt-3">
                 Shop neighborhood groceries as a household customer or onboard your independent market as a Store Manager.
               </p>
             </div>
 
             {/* Live Avatar Preview */}
-            <div className="rounded-3xl bg-[#F2F1EC] p-5 flex items-center gap-4">
-              <div className="relative w-14 h-14 rounded-full overflow-hidden bg-[#E5E3DC] shrink-0 flex items-center justify-center">
+            <div className="rounded-3xl bg-[#EEF2EC] p-5 flex items-center gap-4">
+              <div className="relative w-14 h-14 rounded-full overflow-hidden bg-[#E3E9E1] shrink-0 flex items-center justify-center">
                 {photoUrl.trim() ? (
                   <Image
                     src={photoUrl.trim()}
@@ -139,14 +139,14 @@ export default function RegisterPage() {
                     unoptimized
                   />
                 ) : (
-                  <UserIcon size={22} className="text-[#5E665F]" />
+                  <UserIcon size={22} className="text-[#59665B]" />
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-bold text-[#141915] truncate">
+                <p className="text-sm font-bold text-[#19221B] truncate">
                   {name.trim() || "Your Display Name"}
                 </p>
-                <p className="text-xs text-[#5E665F] truncate">
+                <p className="text-xs text-[#59665B] truncate">
                   {role === "manager"
                     ? `Store Manager · ${storeName.trim() || "Your Market"}`
                     : "Customer Account"}
@@ -160,15 +160,15 @@ export default function RegisterPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-7 rounded-[2.2rem] bg-[#F2F1EC] p-6 sm:p-10 shadow-[0_24px_60px_-24px_rgba(20,25,21,0.14)]"
+            className="lg:col-span-7 rounded-[2.2rem] bg-[#EEF2EC] p-6 sm:p-10 shadow-[0_24px_60px_-24px_rgba(20,25,21,0.14)]"
           >
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Role Selection */}
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#5E665F] block mb-2.5">
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#59665B] block mb-2.5">
                   Account Role
                 </span>
-                <div className="grid grid-cols-2 gap-2.5 bg-[#FAFAF8] p-1.5 rounded-2xl">
+                <div className="grid grid-cols-2 gap-2.5 bg-[#FFFFFF] p-1.5 rounded-2xl">
                   {[
                     { id: "customer", label: "Normal User" },
                     { id: "manager", label: "Store Manager" },
@@ -183,14 +183,14 @@ export default function RegisterPage() {
                         }
                         className={`relative py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                           active
-                            ? "text-[#FAFAF8]"
-                            : "text-[#5E665F] hover:text-[#141915]"
+                            ? "text-[#FFFFFF]"
+                            : "text-[#59665B] hover:text-[#19221B]"
                         }`}
                       >
                         {active && (
                           <motion.span
                             layoutId="register-role-pill"
-                            className="absolute inset-0 rounded-xl bg-[#244232]"
+                            className="absolute inset-0 rounded-xl bg-[#1E2F20]"
                             transition={{
                               type: "spring",
                               stiffness: 380,
@@ -216,14 +216,14 @@ export default function RegisterPage() {
                   >
                     <label
                       htmlFor="reg-store"
-                      className="text-xs font-bold uppercase tracking-[0.16em] text-[#5E665F] block mb-2"
+                      className="text-xs font-bold uppercase tracking-[0.16em] text-[#59665B] block mb-2"
                     >
                       Grocery Store Name
                     </label>
                     <div className="relative">
                       <Store
                         size={16}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D857E]"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6D7A6F]"
                       />
                       <input
                         id="reg-store"
@@ -231,7 +231,7 @@ export default function RegisterPage() {
                         value={storeName}
                         onChange={(e) => setStoreName(e.target.value)}
                         placeholder="e.g. Dhaka Fresh Collective"
-                        className="w-full rounded-2xl bg-[#FAFAF8] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#141915] placeholder:text-[#98A099] focus:outline-none"
+                        className="w-full rounded-2xl bg-[#FFFFFF] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#19221B] placeholder:text-[#78857A] focus:outline-none"
                       />
                     </div>
                   </motion.div>
@@ -242,14 +242,14 @@ export default function RegisterPage() {
                 <div>
                   <label
                     htmlFor="reg-name"
-                    className="text-xs font-bold uppercase tracking-[0.16em] text-[#5E665F] block mb-2"
+                    className="text-xs font-bold uppercase tracking-[0.16em] text-[#59665B] block mb-2"
                   >
                     Full Name
                   </label>
                   <div className="relative">
                     <UserIcon
                       size={16}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D857E]"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6D7A6F]"
                     />
                     <input
                       id="reg-name"
@@ -258,7 +258,7 @@ export default function RegisterPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Amina Tasnim"
-                      className="w-full rounded-2xl bg-[#FAFAF8] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#141915] placeholder:text-[#98A099] focus:outline-none"
+                      className="w-full rounded-2xl bg-[#FFFFFF] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#19221B] placeholder:text-[#78857A] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -266,14 +266,14 @@ export default function RegisterPage() {
                 <div>
                   <label
                     htmlFor="reg-email"
-                    className="text-xs font-bold uppercase tracking-[0.16em] text-[#5E665F] block mb-2"
+                    className="text-xs font-bold uppercase tracking-[0.16em] text-[#59665B] block mb-2"
                   >
                     Email Address
                   </label>
                   <div className="relative">
                     <Mail
                       size={16}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D857E]"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6D7A6F]"
                     />
                     <input
                       id="reg-email"
@@ -282,7 +282,7 @@ export default function RegisterPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-2xl bg-[#FAFAF8] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#141915] placeholder:text-[#98A099] focus:outline-none"
+                      className="w-full rounded-2xl bg-[#FFFFFF] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#19221B] placeholder:text-[#78857A] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -291,14 +291,14 @@ export default function RegisterPage() {
               <div>
                 <label
                   htmlFor="reg-photo"
-                  className="text-xs font-bold uppercase tracking-[0.16em] text-[#5E665F] block mb-2"
+                  className="text-xs font-bold uppercase tracking-[0.16em] text-[#59665B] block mb-2"
                 >
                   Photo URL
                 </label>
                 <div className="relative">
                   <ImageIcon
                     size={16}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D857E]"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6D7A6F]"
                   />
                   <input
                     id="reg-photo"
@@ -307,7 +307,7 @@ export default function RegisterPage() {
                     value={photoUrl}
                     onChange={(e) => setPhotoUrl(e.target.value)}
                     placeholder="https://images.unsplash.com/..."
-                    className="w-full rounded-2xl bg-[#FAFAF8] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#141915] placeholder:text-[#98A099] focus:outline-none"
+                    className="w-full rounded-2xl bg-[#FFFFFF] focus:bg-[#FFFFFF] pl-11 pr-4 py-3.5 text-sm text-[#19221B] placeholder:text-[#78857A] focus:outline-none"
                   />
                 </div>
               </div>
@@ -315,14 +315,14 @@ export default function RegisterPage() {
               <div>
                 <label
                   htmlFor="reg-password"
-                  className="text-xs font-bold uppercase tracking-[0.16em] text-[#5E665F] block mb-2"
+                  className="text-xs font-bold uppercase tracking-[0.16em] text-[#59665B] block mb-2"
                 >
                   Password
                 </label>
                 <div className="relative">
                   <Lock
                     size={16}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7D857E]"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6D7A6F]"
                   />
                   <input
                     id="reg-password"
@@ -331,13 +331,13 @@ export default function RegisterPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 6 chars, upper & lowercase"
-                    className="w-full rounded-2xl bg-[#FAFAF8] focus:bg-[#FFFFFF] pl-11 pr-11 py-3.5 text-sm text-[#141915] placeholder:text-[#98A099] focus:outline-none"
+                    className="w-full rounded-2xl bg-[#FFFFFF] focus:bg-[#FFFFFF] pl-11 pr-11 py-3.5 text-sm text-[#19221B] placeholder:text-[#78857A] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label="Toggle password visibility"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7D857E] hover:text-[#141915] cursor-pointer"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6D7A6F] hover:text-[#19221B] cursor-pointer"
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -353,7 +353,7 @@ export default function RegisterPage() {
                     <span
                       key={item.label}
                       className={`flex items-center gap-1.5 font-medium transition-colors ${
-                        item.ok ? "text-[#244232]" : "text-[#7D857E]"
+                        item.ok ? "text-[#1E2F20]" : "text-[#6D7A6F]"
                       }`}
                     >
                       <Check
@@ -367,7 +367,7 @@ export default function RegisterPage() {
               </div>
 
               {formError && (
-                <p className="rounded-2xl bg-[#F9EDED] text-[#8C3B3B] px-4 py-3 text-xs font-semibold">
+                <p className="rounded-2xl bg-[#F7EFEF] text-[#8C4742] px-4 py-3 text-xs font-semibold">
                   {formError}
                 </p>
               )}
@@ -375,34 +375,34 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#141915] hover:bg-[#244232] disabled:opacity-50 text-[#FAFAF8] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#19221B] hover:bg-[#1E2F20] disabled:opacity-50 text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <span>{submitting ? "Creating Account..." : "Register Account"}</span>
                 <ArrowRight size={15} />
               </button>
             </form>
 
-            <div className="my-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7D857E]">
-              <span className="flex-1 h-px bg-[#DFDDD5]" />
+            <div className="my-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D7A6F]">
+              <span className="flex-1 h-px bg-[#DCE3DA]" />
               <span>Or continue with</span>
-              <span className="flex-1 h-px bg-[#DFDDD5]" />
+              <span className="flex-1 h-px bg-[#DCE3DA]" />
             </div>
 
             <button
               type="button"
               onClick={handleGoogleRegister}
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-3 bg-[#FAFAF8] hover:bg-[#FFFFFF] text-[#141915] py-3.5 rounded-full text-xs font-bold transition-colors shadow-[0_8px_20px_-14px_rgba(20,25,21,0.2)] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-3 bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#19221B] py-3.5 rounded-full text-xs font-bold transition-colors shadow-[0_8px_20px_-14px_rgba(20,25,21,0.2)] cursor-pointer"
             >
               <GoogleMark className="w-4 h-4" />
               <span>Register with Google</span>
             </button>
 
-            <p className="text-center text-xs text-[#5E665F] mt-6">
+            <p className="text-center text-xs text-[#59665B] mt-6">
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-bold text-[#141915] hover:text-[#244232] underline underline-offset-4"
+                className="font-bold text-[#19221B] hover:text-[#1E2F20] underline underline-offset-4"
               >
                 Sign in here
               </Link>

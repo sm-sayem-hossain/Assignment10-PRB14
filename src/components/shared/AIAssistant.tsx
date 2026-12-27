@@ -175,9 +175,9 @@ export function AIAssistant() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Open AI Grocery Assistant"
-        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 inline-flex items-center gap-2.5 bg-[#151B16] hover:bg-[#244232] text-[#FAFAF8] px-4 py-3.5 rounded-full shadow-[0_18px_40px_-10px_rgba(20,25,21,0.45)] transition-colors cursor-pointer"
+        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 inline-flex items-center gap-2.5 bg-[#1E2F20] hover:bg-[#1E2F20] text-[#FFFFFF] px-4 py-3.5 rounded-full shadow-[0_18px_40px_-10px_rgba(20,25,21,0.45)] transition-colors cursor-pointer"
       >
-        <Sparkles size={16} className="text-[#9BC2AA]" />
+        <Sparkles size={16} className="text-[#A5BDA2]" />
         <span className="text-xs font-bold tracking-wide hidden sm:inline">
           Grocery Assistant
         </span>
@@ -191,19 +191,19 @@ export function AIAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-24 md:bottom-24 right-4 md:right-7 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[75vh] rounded-[2rem] bg-[#FAFAF8] shadow-[0_32px_80px_-20px_rgba(20,25,21,0.35)] flex flex-col overflow-hidden"
+            className="fixed bottom-24 md:bottom-24 right-4 md:right-7 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[75vh] rounded-[2rem] bg-[#FFFFFF] shadow-[0_32px_80px_-20px_rgba(20,25,21,0.35)] flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-[#151B16] text-[#FAFAF8] px-5 py-4 flex items-center justify-between">
+            <div className="bg-[#1E2F20] text-[#FFFFFF] px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#244232] flex items-center justify-center">
-                  <Sparkles size={15} className="text-[#9BC2AA]" />
+                <div className="w-8 h-8 rounded-full bg-[#1E2F20] flex items-center justify-center">
+                  <Sparkles size={15} className="text-[#A5BDA2]" />
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold tracking-tight">
+                  <p className="text-xs font-semibold tracking-tight">
                     GreenBasket Assistant
                   </p>
-                  <p className="text-[10px] text-[#9AA59C]">
+                  <p className="text-[10px] text-[#9FB0A1]">
                     Powered by Gemini Catalogue Intelligence
                   </p>
                 </div>
@@ -212,7 +212,7 @@ export function AIAssistant() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="w-8 h-8 rounded-full bg-[#232D25] flex items-center justify-center text-[#C8D8CE] hover:text-[#FAFAF8] cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#D2DED3] hover:text-[#FFFFFF] cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -233,8 +233,8 @@ export function AIAssistant() {
                   <div
                     className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
                       msg.role === "user"
-                        ? "bg-[#244232] text-[#FAFAF8]"
-                        : "bg-[#F2F1EC] text-[#141915]"
+                        ? "bg-[#1E2F20] text-[#FFFFFF]"
+                        : "bg-[#EEF2EC] text-[#19221B]"
                     }`}
                   >
                     {msg.text}
@@ -245,10 +245,10 @@ export function AIAssistant() {
                       {msg.suggestions.map((item) => (
                         <div
                           key={item.id}
-                          className="rounded-2xl bg-[#F2F1EC] p-2.5 flex items-center justify-between gap-2.5"
+                          className="rounded-2xl bg-[#EEF2EC] p-2.5 flex items-center justify-between gap-2.5"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#E5E3DC] shrink-0">
+                            <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#E3E9E1] shrink-0">
                               <Image
                                 src={item.image}
                                 alt={item.name}
@@ -260,12 +260,12 @@ export function AIAssistant() {
                               <Link
                                 href={`/shop/${item.id}`}
                                 onClick={() => setOpen(false)}
-                                className="text-xs font-bold text-[#141915] hover:text-[#244232] line-clamp-1 flex items-center gap-1"
+                                className="text-xs font-bold text-[#19221B] hover:text-[#1E2F20] line-clamp-1 flex items-center gap-1"
                               >
                                 <span className="truncate">{item.name}</span>
                                 <ArrowUpRight size={11} className="shrink-0" />
                               </Link>
-                              <p className="text-[10px] text-[#5E665F]">
+                              <p className="text-[10px] text-[#59665B]">
                                 {item.unit} ·{" "}
                                 {formatCurrency(item.discountPrice ?? item.price)}
                               </p>
@@ -276,7 +276,7 @@ export function AIAssistant() {
                             type="button"
                             onClick={() => addToCart(item, 1)}
                             aria-label={`Add ${item.name} to basket`}
-                            className="w-8 h-8 rounded-xl bg-[#141915] hover:bg-[#244232] text-[#FAFAF8] flex items-center justify-center shrink-0 cursor-pointer"
+                            className="w-8 h-8 rounded-xl bg-[#19221B] hover:bg-[#1E2F20] text-[#FFFFFF] flex items-center justify-center shrink-0 cursor-pointer"
                           >
                             <ShoppingBag size={13} />
                           </button>
@@ -288,10 +288,10 @@ export function AIAssistant() {
               ))}
 
               {loading && (
-                <div className="bg-[#F2F1EC] rounded-2xl px-4 py-3 inline-flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#244232] animate-bounce" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#244232] animate-bounce [animation-delay:0.15s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#244232] animate-bounce [animation-delay:0.3s]" />
+                <div className="bg-[#EEF2EC] rounded-2xl px-4 py-3 inline-flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1E2F20] animate-bounce" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1E2F20] animate-bounce [animation-delay:0.15s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1E2F20] animate-bounce [animation-delay:0.3s]" />
                 </div>
               )}
             </div>
@@ -303,7 +303,7 @@ export function AIAssistant() {
                   key={prompt}
                   type="button"
                   onClick={() => handleSend(prompt)}
-                  className="shrink-0 px-3 py-1.5 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] text-[10px] font-semibold text-[#3C433D] transition-colors cursor-pointer"
+                  className="shrink-0 px-3 py-1.5 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] text-[10px] font-semibold text-[#374439] transition-colors cursor-pointer"
                 >
                   {prompt}
                 </button>
@@ -316,20 +316,20 @@ export function AIAssistant() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-3 bg-[#F2F1EC] flex items-center gap-2"
+              className="p-3 bg-[#EEF2EC] flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask for meal groceries or alternatives..."
-                className="flex-1 rounded-full bg-[#FAFAF8] px-4 py-2.5 text-xs text-[#141915] placeholder:text-[#8A918B] focus:outline-none"
+                className="flex-1 rounded-full bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#19221B] placeholder:text-[#78857A] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
-                className="w-9 h-9 rounded-full bg-[#244232] hover:bg-[#141915] disabled:opacity-45 text-[#FAFAF8] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#1E2F20] hover:bg-[#19221B] disabled:opacity-45 text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <Send size={14} />
               </button>

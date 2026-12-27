@@ -24,16 +24,16 @@ export function SmoothBarChart({
   const max = Math.max(1, ...data.map((d) => d.value));
 
   return (
-    <div className="rounded-[2rem] bg-[#F2F1EC] p-6 sm:p-7 flex flex-col justify-between h-full">
+    <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-7 flex flex-col justify-between h-full">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#141915]">
+          <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#19221B]">
             {title}
           </h3>
-          <p className="text-xs text-[#5E665F] mt-0.5">{subtitle}</p>
+          <p className="text-xs text-[#59665B] mt-0.5">{subtitle}</p>
         </div>
         {hovered !== null && data[hovered] && (
-          <span className="font-mono-tabular text-xs font-bold text-[#244232] bg-[#E6ECE7] px-3 py-1 rounded-full">
+          <span className="font-mono-tabular text-xs font-bold text-[#1E2F20] bg-[#E3E9E1] px-3 py-1 rounded-full">
             {data[hovered].label}:{" "}
             {isCurrency
               ? formatCurrency(data[hovered].value)
@@ -64,11 +64,11 @@ export function SmoothBarChart({
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   className={`w-full max-w-[38px] rounded-2xl transition-colors duration-200 ${
-                    active ? "bg-[#141915]" : "bg-[#244232]"
+                    active ? "bg-[#19221B]" : "bg-[#1E2F20]"
                   }`}
                 />
               </div>
-              <span className="text-[11px] font-semibold text-[#5E665F]">
+              <span className="text-[11px] font-semibold text-[#59665B]">
                 {point.label}
               </span>
             </div>
@@ -123,12 +123,12 @@ export function SmoothDonutChart({
   }, []);
 
   return (
-    <div className="rounded-[2rem] bg-[#F2F1EC] p-6 sm:p-7 flex flex-col justify-between h-full">
+    <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-7 flex flex-col justify-between h-full">
       <div className="mb-5">
-        <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#141915]">
+        <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#19221B]">
           {title}
         </h3>
-        <p className="text-xs text-[#5E665F] mt-0.5">{subtitle}</p>
+        <p className="text-xs text-[#59665B] mt-0.5">{subtitle}</p>
       </div>
 
       <div className="flex flex-col sm:flex-row items-center gap-6 my-auto">
@@ -139,7 +139,7 @@ export function SmoothDonutChart({
               cy="70"
               r={radius}
               fill="none"
-              stroke="#E2E0D8"
+              stroke="#DCE3DA"
               strokeWidth="14"
             />
             {arcs.map((seg) => (
@@ -158,10 +158,10 @@ export function SmoothDonutChart({
             ))}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="font-mono-tabular text-xl font-extrabold text-[#141915]">
+            <span className="font-mono-tabular text-xl font-semibold text-[#19221B]">
               {centerValue}
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5E665F]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#59665B]">
               {centerLabel}
             </span>
           </div>
@@ -178,9 +178,9 @@ export function SmoothDonutChart({
                   className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: seg.color }}
                 />
-                <span className="font-medium text-[#3C433D]">{seg.label}</span>
+                <span className="font-medium text-[#374439]">{seg.label}</span>
               </div>
-              <span className="font-mono-tabular font-bold text-[#141915]">
+              <span className="font-mono-tabular font-bold text-[#19221B]">
                 {seg.value}
               </span>
             </div>

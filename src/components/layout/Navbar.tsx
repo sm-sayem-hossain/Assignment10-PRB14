@@ -112,7 +112,7 @@ export function Navbar({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 w-screen h-screen bg-[#141915]/30 backdrop-blur-md z-40"
+            className="fixed inset-0 w-screen h-screen bg-[#19221B]/30 backdrop-blur-md z-40"
             onClick={() => setMegaOpen(false)}
           />
         )}
@@ -150,10 +150,10 @@ export function Navbar({
           >
             <GreenBasketLogoMark className="w-8 h-8 transition-transform duration-300 group-hover:scale-105" />
             <div className="flex flex-col leading-none">
-              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-[#141915]">
+              <span className="text-lg sm:text-xl font-semibold tracking-tight text-[#19221B]">
                 GreenBasket
               </span>
-              <span className="text-[9px] uppercase tracking-[0.22em] text-[#5E665F] font-semibold hidden sm:block mt-0.5">
+              <span className="text-[9px] uppercase tracking-[0.22em] text-[#59665B] font-semibold hidden sm:block mt-0.5">
                 Smart Grocery Market
               </span>
             </div>
@@ -170,8 +170,8 @@ export function Navbar({
               onMouseEnter={() => setMegaOpen(false)}
               className={`py-1.5 transition-colors ${
                 pathname === "/"
-                  ? "text-[#141915] font-extrabold"
-                  : "text-[#5E665F] hover:text-[#141915]"
+                  ? "text-[#19221B] font-semibold"
+                  : "text-[#59665B] hover:text-[#19221B]"
               }`}
             >
               Home
@@ -185,8 +185,8 @@ export function Navbar({
                 href="/shop"
                 className={`flex items-center gap-1 transition-colors ${
                   megaOpen || isShopPage
-                    ? "text-[#141915] font-extrabold"
-                    : "text-[#5E665F] hover:text-[#141915]"
+                    ? "text-[#19221B] font-semibold"
+                    : "text-[#59665B] hover:text-[#19221B]"
                 }`}
               >
                 <span>Shop</span>
@@ -205,8 +205,8 @@ export function Navbar({
                 onMouseEnter={() => setMegaOpen(false)}
                 className={`py-1.5 transition-colors ${
                   pathname.startsWith("/dashboard")
-                    ? "text-[#244232] font-extrabold"
-                    : "text-[#5E665F] hover:text-[#141915]"
+                    ? "text-[#1E2F20] font-semibold"
+                    : "text-[#59665B] hover:text-[#19221B]"
                 }`}
               >
                 Dashboard
@@ -218,8 +218,8 @@ export function Navbar({
                   onMouseEnter={() => setMegaOpen(false)}
                   className={`py-1.5 transition-colors ${
                     pathname === "/login"
-                      ? "text-[#141915] font-extrabold"
-                      : "text-[#5E665F] hover:text-[#141915]"
+                      ? "text-[#19221B] font-semibold"
+                      : "text-[#59665B] hover:text-[#19221B]"
                   }`}
                 >
                   Login
@@ -229,8 +229,8 @@ export function Navbar({
                   onMouseEnter={() => setMegaOpen(false)}
                   className={`py-1.5 transition-colors ${
                     pathname === "/register"
-                      ? "text-[#141915] font-extrabold"
-                      : "text-[#5E665F] hover:text-[#141915]"
+                      ? "text-[#19221B] font-semibold"
+                      : "text-[#59665B] hover:text-[#19221B]"
                   }`}
                 >
                   Register
@@ -251,7 +251,7 @@ export function Navbar({
                     window.dispatchEvent(new CustomEvent("open-shop-filter"));
                   }
                 }}
-                className="lg:hidden w-9 h-9 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] flex items-center justify-center text-[#141915] transition-colors cursor-pointer"
+                className="lg:hidden w-9 h-9 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] flex items-center justify-center text-[#19221B] transition-colors cursor-pointer"
                 aria-label="Open catalog filters"
               >
                 <SlidersHorizontal size={15} />
@@ -261,7 +261,7 @@ export function Navbar({
             {/* Quick Search Link */}
             <Link
               href="/shop"
-              className="hidden sm:flex w-9 h-9 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] items-center justify-center text-[#141915] transition-colors"
+              className="hidden sm:flex w-9 h-9 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] items-center justify-center text-[#19221B] transition-colors"
               aria-label="Search groceries"
               title="Search groceries"
             >
@@ -273,8 +273,8 @@ export function Navbar({
               href="/wishlist"
               className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
                 pathname === "/wishlist"
-                  ? "bg-[#244232] text-[#FAFAF8]"
-                  : "bg-[#F2F1EC] hover:bg-[#E7ECE8] text-[#141915]"
+                  ? "bg-[#1E2F20] text-[#FFFFFF]"
+                  : "bg-[#EEF2EC] hover:bg-[#E3E9E1] text-[#19221B]"
               }`}
               aria-label="Saved wishlist"
               title="Wishlist"
@@ -283,12 +283,12 @@ export function Navbar({
                 size={15}
                 className={
                   wishlistCount > 0 && pathname !== "/wishlist"
-                    ? "fill-[#244232] text-[#244232]"
+                    ? "fill-[#1E2F20] text-[#1E2F20]"
                     : ""
                 }
               />
               {wishlistCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#8B6644] text-[#FAFAF8] text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#4E6B50] text-[#FFFFFF] text-[9px] font-bold flex items-center justify-center">
                   {wishlistCount}
                 </span>
               )}
@@ -301,13 +301,13 @@ export function Navbar({
                 isScrolled ? "px-3 py-1.5 text-[11px]" : "px-4 py-2 text-xs"
               } ${
                 pathname === "/cart"
-                  ? "bg-[#1F3323] text-[#FAFAF8]"
-                  : "bg-[#18251B] text-[#FAFAF8] hover:bg-[#1F3323]"
+                  ? "bg-[#1E2F20] text-[#FFFFFF]"
+                  : "bg-[#1E2F20] text-[#FFFFFF] hover:bg-[#1E2F20]"
               }`}
             >
               <ShoppingBag size={14} />
               <span>Basket</span>
-              <span className="font-mono-tabular px-1.5 py-0.5 rounded-full bg-[#FAFAF8]/15 text-[10px]">
+              <span className="font-mono-tabular px-1.5 py-0.5 rounded-full bg-[#FFFFFF]/15 text-[10px]">
                 {cartCount}
               </span>
             </Link>
@@ -318,10 +318,10 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => setProfileOpen((p) => !p)}
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] transition-colors cursor-pointer"
                   aria-label="Open profile menu"
                 >
-                  <div className="relative w-7 h-7 rounded-full overflow-hidden bg-[#244232]/15">
+                  <div className="relative w-7 h-7 rounded-full overflow-hidden bg-[#1E2F20]/15">
                     <Image
                       src={user.photoUrl}
                       alt={user.name}
@@ -329,12 +329,12 @@ export function Navbar({
                       className="object-cover"
                     />
                   </div>
-                  <span className="hidden lg:inline text-xs font-semibold text-[#141915] max-w-[110px] truncate">
+                  <span className="hidden lg:inline text-xs font-semibold text-[#19221B] max-w-[110px] truncate">
                     {user.name.split(" ")[0]}
                   </span>
                   <ChevronDown
                     size={12}
-                    className={`text-[#5E665F] transition-transform duration-200 ${
+                    className={`text-[#59665B] transition-transform duration-200 ${
                       profileOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -349,14 +349,14 @@ export function Navbar({
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="absolute right-0 top-full mt-3 w-64 rounded-3xl bg-[#FFFFFF] shadow-[0_24px_60px_-15px_rgba(20,25,21,0.2)] p-2 z-50"
                     >
-                      <div className="px-3.5 py-3 rounded-2xl bg-[#F2F1EC]/75 mb-1.5">
-                        <p className="text-xs font-bold text-[#141915] truncate">
+                      <div className="px-3.5 py-3 rounded-2xl bg-[#EEF2EC]/75 mb-1.5">
+                        <p className="text-xs font-bold text-[#19221B] truncate">
                           {user.name}
                         </p>
-                        <p className="text-[11px] text-[#5E665F] truncate">
+                        <p className="text-[11px] text-[#59665B] truncate">
                           {user.email}
                         </p>
-                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#244232] font-bold mt-1.5">
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#1E2F20] font-bold mt-1.5">
                           {roleLabel}
                         </p>
                       </div>
@@ -364,25 +364,25 @@ export function Navbar({
                       <Link
                         href={dashboardHref}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#141915] hover:bg-[#F2F1EC] transition-colors"
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#EEF2EC] transition-colors"
                       >
-                        <LayoutDashboard size={14} className="text-[#244232]" />
+                        <LayoutDashboard size={14} className="text-[#1E2F20]" />
                         <span>Dashboard Overview</span>
                       </Link>
 
                       <Link
                         href={`${dashboardHref}/profile`}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#141915] hover:bg-[#F2F1EC] transition-colors"
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#EEF2EC] transition-colors"
                       >
-                        <UserIcon size={14} className="text-[#5E665F]" />
+                        <UserIcon size={14} className="text-[#59665B]" />
                         <span>Profile Settings</span>
                       </Link>
 
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#8C3B3B] hover:bg-[#F9EDED] transition-colors mt-1 cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#8C4742] hover:bg-[#F7EFEF] transition-colors mt-1 cursor-pointer"
                       >
                         <LogOut size={14} />
                         <span>Sign Out</span>
@@ -403,13 +403,13 @@ export function Navbar({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-full left-0 w-full bg-[#FAFAF8] shadow-[0_28px_60px_-20px_rgba(20,25,21,0.18)] z-50 overflow-hidden"
+              className="absolute top-full left-0 w-full bg-[#FFFFFF] shadow-[0_28px_60px_-20px_rgba(20,25,21,0.18)] z-50 overflow-hidden"
               onMouseLeave={() => setMegaOpen(false)}
             >
               <div className="w-full max-w-[1400px] mx-auto px-6 md:px-16 pt-8 pb-14">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
                   <div className="md:col-span-5 space-y-3">
-                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#5E665F] block mb-2">
+                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#59665B] block mb-2">
                       Grocery Aisles
                     </span>
                     <ul className="space-y-2">
@@ -418,7 +418,7 @@ export function Navbar({
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-xl lg:text-2xl font-extrabold text-[#141915] tracking-tight hover:text-[#244232] transition-colors block"
+                            className="text-xl lg:text-2xl font-semibold text-[#19221B] tracking-tight hover:text-[#1E2F20] transition-colors block"
                           >
                             {item.name}
                           </Link>
@@ -428,7 +428,7 @@ export function Navbar({
                   </div>
 
                   <div className="md:col-span-4 space-y-3 pt-1">
-                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#5E665F] block mb-3">
+                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#59665B] block mb-3">
                       Partner Grocers
                     </span>
                     <ul className="space-y-3">
@@ -437,9 +437,9 @@ export function Navbar({
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-sm font-semibold text-[#3C433D] hover:text-[#141915] transition-colors flex items-center gap-2"
+                            className="text-sm font-semibold text-[#374439] hover:text-[#19221B] transition-colors flex items-center gap-2"
                           >
-                            <Store size={14} className="text-[#244232]" />
+                            <Store size={14} className="text-[#1E2F20]" />
                             <span>{item.name}</span>
                           </Link>
                         </li>
@@ -448,7 +448,7 @@ export function Navbar({
                   </div>
 
                   <div className="md:col-span-3 space-y-3 pt-1">
-                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#5E665F] block mb-3">
+                    <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#59665B] block mb-3">
                       Curated Picks
                     </span>
                     <ul className="space-y-3">
@@ -457,7 +457,7 @@ export function Navbar({
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-sm font-semibold text-[#3C433D] hover:text-[#141915] transition-colors block"
+                            className="text-sm font-semibold text-[#374439] hover:text-[#19221B] transition-colors block"
                           >
                             {item.name}
                           </Link>
@@ -480,7 +480,7 @@ export function Navbar({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-[#141915]/50 backdrop-blur-sm z-[60] md:hidden"
+              className="fixed inset-0 bg-[#19221B]/50 backdrop-blur-sm z-[60] md:hidden"
               onClick={() => setMobileSheetOpen(false)}
             />
             <motion.div
@@ -488,17 +488,17 @@ export function Navbar({
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-[#FAFAF8] rounded-t-[2rem] shadow-2xl z-[70] md:hidden flex flex-col overflow-hidden pb-8"
+              className="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-[#FFFFFF] rounded-t-[2rem] shadow-2xl z-[70] md:hidden flex flex-col overflow-hidden pb-8"
             >
-              <div className="w-12 h-1.5 bg-[#DFDDD6] rounded-full mx-auto mt-3 mb-2" />
+              <div className="w-12 h-1.5 bg-[#DCE3DA] rounded-full mx-auto mt-3 mb-2" />
               <div className="flex items-center justify-between px-6 py-3">
-                <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#141915]">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#19221B]">
                   Browse Market Aisles
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#F2F1EC] flex items-center justify-center text-[#141915]"
+                  className="w-8 h-8 rounded-full bg-[#EEF2EC] flex items-center justify-center text-[#19221B]"
                   aria-label="Close drawer"
                 >
                   <X size={16} />
@@ -511,15 +511,15 @@ export function Navbar({
                       key={item.name}
                       href={item.href}
                       onClick={() => setMobileSheetOpen(false)}
-                      className="flex items-center justify-between py-2.5 text-lg font-extrabold text-[#141915]"
+                      className="flex items-center justify-between py-2.5 text-lg font-semibold text-[#19221B]"
                     >
                       <span>{item.name}</span>
-                      <ArrowUpRight size={16} className="text-[#5E665F]" />
+                      <ArrowUpRight size={16} className="text-[#59665B]" />
                     </Link>
                   ))}
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5E665F] block mb-2">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-2">
                     Partner Stores
                   </span>
                   <div className="space-y-2">
@@ -528,7 +528,7 @@ export function Navbar({
                         key={s.name}
                         href={s.href}
                         onClick={() => setMobileSheetOpen(false)}
-                        className="block py-1 text-sm font-semibold text-[#3C433D]"
+                        className="block py-1 text-sm font-semibold text-[#374439]"
                       >
                         {s.name}
                       </Link>
@@ -542,7 +542,7 @@ export function Navbar({
       </AnimatePresence>
 
       {/* Mobile Frosted Bottom Navigation */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#FAFAF8]/85 backdrop-blur-2xl shadow-[0_-10px_30px_rgba(20,25,21,0.08)] px-2 pt-2 pb-3">
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#FFFFFF]/85 backdrop-blur-2xl shadow-[0_-10px_30px_rgba(20,25,21,0.08)] px-2 pt-2 pb-3">
         <nav className="grid grid-cols-4 items-center max-w-md mx-auto">
           <Link
             href="/"
@@ -551,13 +551,13 @@ export function Navbar({
             <div
               className={`px-3.5 py-1 rounded-full transition-colors ${
                 pathname === "/"
-                  ? "bg-[#244232] text-[#FAFAF8]"
-                  : "text-[#5E665F]"
+                  ? "bg-[#1E2F20] text-[#FFFFFF]"
+                  : "text-[#59665B]"
               }`}
             >
               <Home size={17} />
             </div>
-            <span className={pathname === "/" ? "text-[#141915]" : "text-[#5E665F]"}>
+            <span className={pathname === "/" ? "text-[#19221B]" : "text-[#59665B]"}>
               Home
             </span>
           </Link>
@@ -570,8 +570,8 @@ export function Navbar({
             <div
               className={`relative px-3.5 py-1 rounded-full transition-colors ${
                 isShopPage
-                  ? "bg-[#244232] text-[#FAFAF8]"
-                  : "text-[#5E665F]"
+                  ? "bg-[#1E2F20] text-[#FFFFFF]"
+                  : "text-[#59665B]"
               }`}
             >
               <Store size={17} />
@@ -582,7 +582,7 @@ export function Navbar({
                 }`}
               />
             </div>
-            <span className={isShopPage ? "text-[#141915]" : "text-[#5E665F]"}>
+            <span className={isShopPage ? "text-[#19221B]" : "text-[#59665B]"}>
               Shop
             </span>
           </button>
@@ -594,8 +594,8 @@ export function Navbar({
             <div
               className={`px-3.5 py-1 rounded-full transition-colors ${
                 pathname.startsWith("/dashboard") || pathname === "/login"
-                  ? "bg-[#244232] text-[#FAFAF8]"
-                  : "text-[#5E665F]"
+                  ? "bg-[#1E2F20] text-[#FFFFFF]"
+                  : "text-[#59665B]"
               }`}
             >
               {user ? <LayoutDashboard size={17} /> : <UserIcon size={17} />}
@@ -603,8 +603,8 @@ export function Navbar({
             <span
               className={
                 pathname.startsWith("/dashboard") || pathname === "/login"
-                  ? "text-[#141915]"
-                  : "text-[#5E665F]"
+                  ? "text-[#19221B]"
+                  : "text-[#59665B]"
               }
             >
               {user ? "Dashboard" : "Account"}
@@ -618,18 +618,18 @@ export function Navbar({
             <div
               className={`relative px-3.5 py-1 rounded-full transition-colors ${
                 pathname === "/cart"
-                  ? "bg-[#244232] text-[#FAFAF8]"
-                  : "text-[#5E665F]"
+                  ? "bg-[#1E2F20] text-[#FFFFFF]"
+                  : "text-[#59665B]"
               }`}
             >
               <ShoppingBag size={17} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#8B6644] text-[#FAFAF8] text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#4E6B50] text-[#FFFFFF] text-[9px] font-bold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
             </div>
-            <span className={pathname === "/cart" ? "text-[#141915]" : "text-[#5E665F]"}>
+            <span className={pathname === "/cart" ? "text-[#19221B]" : "text-[#59665B]"}>
               Basket
             </span>
           </Link>

@@ -20,8 +20,8 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
               position="bottom-right"
               toastOptions={{
                 style: {
-                  background: "#151B16",
-                  color: "#FAFAF8",
+                  background: "#1E2F20",
+                  color: "#FFFFFF",
                   border: "none",
                   borderRadius: "16px",
                   boxShadow: "0 18px 40px -12px rgba(20, 25, 21, 0.35)",

@@ -84,7 +84,7 @@ export function DashboardShell({
 
   if (!isAuthReady || !user || user.role !== allowedRole) {
     return (
-      <div className="min-h-screen bg-[#FAFAF8] p-6 md:p-12 max-w-[1440px] mx-auto">
+      <div className="min-h-screen bg-[#FFFFFF] p-6 md:p-12 max-w-[1440px] mx-auto">
         <DashboardSkeleton />
       </div>
     );
@@ -104,10 +104,10 @@ export function DashboardShell({
         <Link href="/" className="flex items-center gap-2.5 px-2 mb-8">
           <GreenBasketLogoMark className="w-8 h-8" />
           <div>
-            <span className="text-base font-extrabold tracking-tight text-[#141915] block leading-none">
+            <span className="text-base font-semibold tracking-tight text-[#19221B] block leading-none">
               GreenBasket
             </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#5E665F] font-semibold mt-1 block">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#59665B] font-semibold mt-1 block">
               {allowedRole === "admin"
                 ? "Admin Control"
                 : allowedRole === "manager"
@@ -135,14 +135,14 @@ export function DashboardShell({
                 onClick={() => setMobileMenuOpen(false)}
                 className={`relative flex items-center gap-3 px-4 py-3 rounded-2xl text-xs font-semibold transition-colors ${
                   active
-                    ? "text-[#FAFAF8]"
-                    : "text-[#5E665F] hover:text-[#141915] hover:bg-[#FAFAF8]/70"
+                    ? "text-[#FFFFFF]"
+                    : "text-[#59665B] hover:text-[#19221B] hover:bg-[#FFFFFF]/70"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId={`dash-nav-${allowedRole}`}
-                    className="absolute inset-0 rounded-2xl bg-[#244232]"
+                    className="absolute inset-0 rounded-2xl bg-[#1E2F20]"
                     transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   />
                 )}
@@ -158,14 +158,14 @@ export function DashboardShell({
       <div className="space-y-3 pt-6">
         <Link
           href="/shop"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FAFAF8] hover:bg-[#E7ECE8] text-xs font-semibold text-[#141915] transition-colors"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#E3E9E1] text-xs font-semibold text-[#19221B] transition-colors"
         >
           <ArrowLeft size={14} />
           <span>Back to Storefront</span>
         </Link>
 
-        <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FAFAF8]">
-          <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[#E5E3DC] shrink-0">
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FFFFFF]">
+          <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[#E3E9E1] shrink-0">
             <Image
               src={user.photoUrl}
               alt={user.name}
@@ -174,10 +174,10 @@ export function DashboardShell({
             />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-[#141915] truncate">
+            <p className="text-xs font-bold text-[#19221B] truncate">
               {user.name}
             </p>
-            <p className="text-[11px] text-[#5E665F] truncate">
+            <p className="text-[11px] text-[#59665B] truncate">
               {user.storeName || user.email}
             </p>
           </div>
@@ -186,7 +186,7 @@ export function DashboardShell({
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#8C3B3B] hover:bg-[#F9EDED] transition-colors cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#8C4742] hover:bg-[#F7EFEF] transition-colors cursor-pointer"
         >
           <LogOut size={15} />
           <span>Sign Out</span>
@@ -196,9 +196,9 @@ export function DashboardShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#141915] flex">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#19221B] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-72 shrink-0 bg-[#F2F1EC] p-6 sticky top-0 h-screen overflow-y-auto">
+      <aside className="hidden lg:block w-72 shrink-0 bg-[#EEF2EC] p-6 sticky top-0 h-screen overflow-y-auto">
         {renderSidebarBody()}
       </aside>
 
@@ -211,20 +211,20 @@ export function DashboardShell({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-[#141915]/45 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#19221B]/45 backdrop-blur-xs"
             />
             <motion.aside
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-72 max-w-[85vw] bg-[#F2F1EC] p-6 h-full overflow-y-auto shadow-2xl"
+              className="relative z-10 w-72 max-w-[85vw] bg-[#EEF2EC] p-6 h-full overflow-y-auto shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close dashboard navigation"
-                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#FAFAF8] flex items-center justify-center"
+                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#FFFFFF] flex items-center justify-center"
               >
                 <X size={15} />
               </button>
@@ -242,15 +242,15 @@ export function DashboardShell({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden w-10 h-10 rounded-full bg-[#F2F1EC] flex items-center justify-center shrink-0"
+              className="lg:hidden w-10 h-10 rounded-full bg-[#EEF2EC] flex items-center justify-center shrink-0"
             >
               <Menu size={18} />
             </button>
             <div className="min-w-0">
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141915] truncate">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#19221B] truncate">
                 {title}
               </h1>
-              <p className="text-xs sm:text-sm text-[#5E665F] truncate mt-0.5">
+              <p className="text-xs sm:text-sm text-[#59665B] truncate mt-0.5">
                 {subtitle}
               </p>
             </div>
@@ -258,7 +258,7 @@ export function DashboardShell({
 
           <Link
             href="/"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F2F1EC] hover:bg-[#E7ECE8] text-xs font-semibold text-[#141915] transition-colors shrink-0"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] text-xs font-semibold text-[#19221B] transition-colors shrink-0"
           >
             <span>Public Home</span>
           </Link>

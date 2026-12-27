@@ -79,9 +79,9 @@ export default function AdminOverviewPage() {
     ).length;
     const cancelled = orders.filter((o) => o.orderStatus === "Cancel").length;
     return [
-      { label: "Delivered", value: delivered, color: "#244232" },
-      { label: "In Progress", value: active, color: "#8B6644" },
-      { label: "Cancelled", value: cancelled, color: "#B8A99A" },
+      { label: "Delivered", value: delivered, color: "#1E2F20" },
+      { label: "In Progress", value: active, color: "#4E6B50" },
+      { label: "Cancelled", value: cancelled, color: "#B6C5B4" },
     ];
   }, [orders]);
 
@@ -99,17 +99,17 @@ export default function AdminOverviewPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#F2F1EC] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                className="rounded-[1.75rem] bg-[#EEF2EC] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5E665F]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#59665B]">
                     {stat.label}
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#FAFAF8] text-[#244232] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#1E2F20] flex items-center justify-center">
                     <Icon size={15} />
                   </div>
                 </div>
-                <span className="font-mono-tabular text-2xl sm:text-3xl font-extrabold text-[#141915]">
+                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-[#19221B]">
                   {stat.value}
                 </span>
               </div>
@@ -138,14 +138,14 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Recent Orders Table */}
-        <div className="rounded-[2rem] bg-[#F2F1EC] p-6 sm:p-8">
-          <h3 className="text-lg font-extrabold tracking-tight text-[#141915] mb-5">
+        <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8">
+          <h3 className="text-lg font-semibold tracking-tight text-[#19221B] mb-5">
             Recent Marketplace Orders
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#5E665F]">
+                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#59665B]">
                   <th className="pb-4 pr-4">Order</th>
                   <th className="pb-4 pr-4">Customer</th>
                   <th className="pb-4 pr-4">Store</th>
@@ -154,21 +154,21 @@ export default function AdminOverviewPage() {
                   <th className="pb-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E2DA]">
+              <tbody className="divide-y divide-[#DCE3DA]">
                 {orders.slice(0, 6).map((order) => (
-                  <tr key={order.id} className="hover:bg-[#FAFAF8]/50 transition-colors">
-                    <td className="py-3.5 pr-4 font-mono-tabular font-bold text-[#141915]">
+                  <tr key={order.id} className="hover:bg-[#FFFFFF]/50 transition-colors">
+                    <td className="py-3.5 pr-4 font-mono-tabular font-bold text-[#19221B]">
                       {order.orderNumber}
                     </td>
                     <td className="py-3.5 pr-4 font-semibold">{order.customerName}</td>
-                    <td className="py-3.5 pr-4 text-[#5E665F]">{order.storeName}</td>
+                    <td className="py-3.5 pr-4 text-[#59665B]">{order.storeName}</td>
                     <td className="py-3.5 pr-4 font-mono-tabular font-bold">
                       {formatCurrency(order.totalAmount)}
                     </td>
-                    <td className="py-3.5 pr-4 text-[#244232] font-semibold">
+                    <td className="py-3.5 pr-4 text-[#1E2F20] font-semibold">
                       {order.paymentStatus}
                     </td>
-                    <td className="py-3.5 font-semibold text-[#141915]">
+                    <td className="py-3.5 font-semibold text-[#19221B]">
                       {order.orderStatus}
                     </td>
                   </tr>
