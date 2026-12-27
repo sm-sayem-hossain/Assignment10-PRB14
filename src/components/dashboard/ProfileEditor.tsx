@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { Check, ImagePlus, MapPin, Phone, Store, User as UserIcon } from "lucide-react";
+import { SavedAddressesManager } from "@/components/dashboard/SavedAddressesManager";
 import { useAuth } from "@/context/AuthContext";
 import { uploadImageToImgBB } from "@/lib/imgbb";
 import type { User } from "@/types";
@@ -97,7 +98,7 @@ function ProfileEditorForm({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-[#F8F9F5] pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
           </div>
@@ -116,7 +117,7 @@ function ProfileEditorForm({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+880 17XX-XXXXXX"
-                className="w-full rounded-2xl bg-[#FFFFFF] pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-[#F8F9F5] pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
           </div>
@@ -136,7 +137,7 @@ function ProfileEditorForm({
                 type="text"
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-[#F8F9F5] pl-10 pr-4 py-3 text-sm text-[#0D110D] focus:outline-none"
               />
             </div>
           </div>
@@ -151,14 +152,14 @@ function ProfileEditorForm({
               type="url"
               value={photoUrl}
               onChange={(e) => setPhotoUrl(e.target.value)}
-              className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+              className="w-full rounded-2xl bg-[#F8F9F5] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
             />
           </div>
           <div>
             <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
               Or Upload Photo
             </label>
-            <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#F2F3EF] px-4 py-3 text-xs font-semibold text-[#0D110D] cursor-pointer transition-colors">
+            <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#F8F9F5] hover:bg-[#EFF1EB] px-4 py-3 text-xs font-semibold text-[#0D110D] cursor-pointer transition-colors">
               <ImagePlus size={15} className="text-[#132A17]" />
               <span>{uploadingPhoto ? "Uploading..." : "Upload to ImgBB"}</span>
               <input
@@ -199,6 +200,8 @@ function ProfileEditorForm({
           <span>Save Changes</span>
         </button>
       </form>
+
+      {user.role === "customer" && <SavedAddressesManager />}
     </div>
   );
 }
