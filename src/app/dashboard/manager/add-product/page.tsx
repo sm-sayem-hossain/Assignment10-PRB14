@@ -95,7 +95,7 @@ export default function ManagerAddProductPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-8 rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 space-y-5"
+          className="lg:col-span-8 rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -221,7 +221,7 @@ export default function ManagerAddProductPage() {
               <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#59665B] block mb-2">
                 Or Upload Local Image
               </label>
-              <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#E3E9E1] px-4 py-3 text-xs font-semibold text-[#19221B] cursor-pointer transition-colors">
+              <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#ECEEED] px-4 py-3 text-xs font-semibold text-[#19221B] cursor-pointer transition-colors">
                 <ImagePlus size={15} className="text-[#1E2F20]" />
                 <span>Choose Image File</span>
                 <input

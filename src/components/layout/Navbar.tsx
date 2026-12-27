@@ -251,7 +251,7 @@ export function Navbar({
                     window.dispatchEvent(new CustomEvent("open-shop-filter"));
                   }
                 }}
-                className="lg:hidden w-9 h-9 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] flex items-center justify-center text-[#19221B] transition-colors cursor-pointer"
+                className="lg:hidden w-9 h-9 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] flex items-center justify-center text-[#19221B] transition-colors cursor-pointer"
                 aria-label="Open catalog filters"
               >
                 <SlidersHorizontal size={15} />
@@ -261,7 +261,7 @@ export function Navbar({
             {/* Quick Search Link */}
             <Link
               href="/shop"
-              className="hidden sm:flex w-9 h-9 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] items-center justify-center text-[#19221B] transition-colors"
+              className="hidden sm:flex w-9 h-9 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] items-center justify-center text-[#19221B] transition-colors"
               aria-label="Search groceries"
               title="Search groceries"
             >
@@ -274,7 +274,7 @@ export function Navbar({
               className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
                 pathname === "/wishlist"
                   ? "bg-[#1E2F20] text-[#FFFFFF]"
-                  : "bg-[#EEF2EC] hover:bg-[#E3E9E1] text-[#19221B]"
+                  : "bg-[#F6F7F6] hover:bg-[#ECEEED] text-[#19221B]"
               }`}
               aria-label="Saved wishlist"
               title="Wishlist"
@@ -318,7 +318,7 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => setProfileOpen((p) => !p)}
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] transition-colors cursor-pointer"
                   aria-label="Open profile menu"
                 >
                   <div className="relative w-7 h-7 rounded-full overflow-hidden bg-[#1E2F20]/15">
@@ -349,7 +349,7 @@ export function Navbar({
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="absolute right-0 top-full mt-3 w-64 rounded-3xl bg-[#FFFFFF] shadow-[0_24px_60px_-15px_rgba(20,25,21,0.2)] p-2 z-50"
                     >
-                      <div className="px-3.5 py-3 rounded-2xl bg-[#EEF2EC]/75 mb-1.5">
+                      <div className="px-3.5 py-3 rounded-2xl bg-[#F6F7F6]/75 mb-1.5">
                         <p className="text-xs font-bold text-[#19221B] truncate">
                           {user.name}
                         </p>
@@ -364,7 +364,7 @@ export function Navbar({
                       <Link
                         href={dashboardHref}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#EEF2EC] transition-colors"
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#F6F7F6] transition-colors"
                       >
                         <LayoutDashboard size={14} className="text-[#1E2F20]" />
                         <span>Dashboard Overview</span>
@@ -373,7 +373,7 @@ export function Navbar({
                       <Link
                         href={`${dashboardHref}/profile`}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#EEF2EC] transition-colors"
+                        className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-[#19221B] hover:bg-[#F6F7F6] transition-colors"
                       >
                         <UserIcon size={14} className="text-[#59665B]" />
                         <span>Profile Settings</span>
@@ -490,7 +490,7 @@ export function Navbar({
               transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
               className="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-[#FFFFFF] rounded-t-[2rem] shadow-2xl z-[70] md:hidden flex flex-col overflow-hidden pb-8"
             >
-              <div className="w-12 h-1.5 bg-[#DCE3DA] rounded-full mx-auto mt-3 mb-2" />
+              <div className="w-12 h-1.5 bg-[#E3E5E3] rounded-full mx-auto mt-3 mb-2" />
               <div className="flex items-center justify-between px-6 py-3">
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#19221B]">
                   Browse Market Aisles
@@ -498,7 +498,7 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#EEF2EC] flex items-center justify-center text-[#19221B]"
+                  className="w-8 h-8 rounded-full bg-[#F6F7F6] flex items-center justify-center text-[#19221B]"
                   aria-label="Close drawer"
                 >
                   <X size={16} />

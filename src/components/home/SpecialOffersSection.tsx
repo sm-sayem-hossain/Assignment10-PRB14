@@ -23,7 +23,7 @@ export function SpecialOffersSection() {
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EEF2EC] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#F6F7F6] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
               Seasonal Reductions
             </span>
             <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#19221B]">
@@ -46,12 +46,12 @@ export function SpecialOffersSection() {
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="group rounded-[1.5rem] bg-[#F7F8F6] hover:bg-[#F0F2EF] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
+                className="group rounded-[1.5rem] bg-[#F6F7F6] hover:bg-[#ECEEED] p-4 sm:p-5 transition-colors flex flex-col justify-between h-full"
               >
                 <div className="flex gap-4 items-center">
                   <Link
                     href={`/shop/${item.id}`}
-                    className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-[#E3E9E1] shrink-0 block"
+                    className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-[#ECEEED] shrink-0 block"
                   >
                     <Image
                       src={item.image}

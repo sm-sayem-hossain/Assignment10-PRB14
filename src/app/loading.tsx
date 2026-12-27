@@ -16,7 +16,7 @@ export default function Loading() {
             Syncing neighborhood grocers and stock availability
           </p>
         </div>
-        <div className="w-40 h-1 rounded-full bg-[#EEF2EC] overflow-hidden mt-2">
+        <div className="w-40 h-1 rounded-full bg-[#F6F7F6] overflow-hidden mt-2">
           <div className="h-full w-1/2 rounded-full bg-[#1E2F20] animate-pulse" />
         </div>
       </div>

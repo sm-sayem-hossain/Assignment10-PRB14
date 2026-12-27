@@ -181,7 +181,7 @@ export default function ProductDetailsPage() {
                   y: ((e.clientY - rect.top) / rect.height) * 100,
                 });
               }}
-              className="relative w-full h-[360px] sm:h-[460px] rounded-[2.2rem] overflow-hidden bg-[#EEF2EC] cursor-zoom-in"
+              className="relative w-full h-[360px] sm:h-[460px] rounded-[2.2rem] overflow-hidden bg-[#F6F7F6] cursor-zoom-in"
             >
               <Image
                 src={product.image}
@@ -208,7 +208,7 @@ export default function ProductDetailsPage() {
                   className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     activeView === idx
                       ? "bg-[#19221B] text-[#FFFFFF]"
-                      : "bg-[#EEF2EC] text-[#59665B] hover:text-[#19221B]"
+                      : "bg-[#F6F7F6] text-[#59665B] hover:text-[#19221B]"
                   }`}
                 >
                   {view.label}
@@ -261,7 +261,7 @@ export default function ProductDetailsPage() {
             </div>
 
             {/* Pricing */}
-            <div className="rounded-3xl bg-[#EEF2EC] p-5 sm:p-6 flex flex-wrap items-baseline justify-between gap-4">
+            <div className="rounded-3xl bg-[#F6F7F6] p-5 sm:p-6 flex flex-wrap items-baseline justify-between gap-4">
               <div className="flex items-baseline gap-3">
                 <span className="font-mono-tabular text-3xl sm:text-4xl font-bold text-[#19221B]">
                   {formatCurrency(activePrice)}
@@ -286,7 +286,7 @@ export default function ProductDetailsPage() {
             {/* Store Card */}
             <Link
               href={`/shop?store=${product.storeId}`}
-              className="flex items-center justify-between p-4 rounded-3xl bg-[#EEF2EC]/75 hover:bg-[#E3E9E1] transition-colors group"
+              className="flex items-center justify-between p-4 rounded-3xl bg-[#F6F7F6]/75 hover:bg-[#ECEEED] transition-colors group"
             >
               <div className="flex items-center gap-3.5">
                 <div className="w-11 h-11 rounded-2xl bg-[#1E2F20] text-[#FFFFFF] flex items-center justify-center">
@@ -311,12 +311,12 @@ export default function ProductDetailsPage() {
 
             {/* Quantity & Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <div className="flex items-center gap-2 bg-[#EEF2EC] rounded-full p-1.5">
+              <div className="flex items-center gap-2 bg-[#F6F7F6] rounded-full p-1.5">
                 <button
                   type="button"
                   disabled={quantity <= 1 || outOfStock}
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#E3E9E1] disabled:opacity-40 flex items-center justify-center text-[#19221B] cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#ECEEED] disabled:opacity-40 flex items-center justify-center text-[#19221B] cursor-pointer"
                   aria-label="Decrease quantity"
                 >
                   <Minus size={14} />
@@ -330,7 +330,7 @@ export default function ProductDetailsPage() {
                   onClick={() =>
                     setQuantity((q) => Math.min(product.stock, q + 1))
                   }
-                  className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#E3E9E1] disabled:opacity-40 flex items-center justify-center text-[#19221B] cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#ECEEED] disabled:opacity-40 flex items-center justify-center text-[#19221B] cursor-pointer"
                   aria-label="Increase quantity"
                 >
                   <Plus size={14} />
@@ -358,7 +358,7 @@ export default function ProductDetailsPage() {
                 className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                   favored
                     ? "bg-[#1E2F20] text-[#FFFFFF]"
-                    : "bg-[#EEF2EC] text-[#19221B] hover:bg-[#E3E9E1]"
+                    : "bg-[#F6F7F6] text-[#19221B] hover:bg-[#ECEEED]"
                 }`}
               >
                 <Heart size={17} className={favored ? "fill-[#FFFFFF]" : ""} />
@@ -378,7 +378,7 @@ export default function ProductDetailsPage() {
                       className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                         active
                           ? "text-[#FFFFFF]"
-                          : "bg-[#EEF2EC] text-[#59665B] hover:text-[#19221B]"
+                          : "bg-[#F6F7F6] text-[#59665B] hover:text-[#19221B]"
                       }`}
                     >
                       {active && (
@@ -394,7 +394,7 @@ export default function ProductDetailsPage() {
                 })}
               </div>
 
-              <div className="rounded-3xl bg-[#EEF2EC]/75 p-5 text-xs sm:text-sm text-[#374439] leading-relaxed">
+              <div className="rounded-3xl bg-[#F6F7F6]/75 p-5 text-xs sm:text-sm text-[#374439] leading-relaxed">
                 {activeTab === "Origin & Storage" && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -441,7 +441,7 @@ export default function ProductDetailsPage() {
         {/* Verified Reviews Section (Bonus 3) */}
         <section className="mt-16 sm:mt-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 space-y-5">
+            <div className="lg:col-span-5 rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#59665B] block mb-1">
                   Verified Feedback
@@ -511,16 +511,16 @@ export default function ProductDetailsPage() {
 
             <div className="lg:col-span-7 space-y-4">
               {productReviews.length === 0 ? (
-                <div className="rounded-[2rem] bg-[#EEF2EC]/60 p-8 text-center text-sm text-[#59665B]">
+                <div className="rounded-[2rem] bg-[#F6F7F6]/60 p-8 text-center text-sm text-[#59665B]">
                   No reviews yet for {product.name}. Be the first verified customer to share feedback.
                 </div>
               ) : (
                 productReviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="rounded-3xl bg-[#EEF2EC]/75 p-5 sm:p-6 flex items-start gap-4"
+                    className="rounded-3xl bg-[#F6F7F6]/75 p-5 sm:p-6 flex items-start gap-4"
                   >
-                    <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#E3E9E1]">
+                    <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#ECEEED]">
                       <Image
                         src={rev.userAvatar}
                         alt={rev.userName}

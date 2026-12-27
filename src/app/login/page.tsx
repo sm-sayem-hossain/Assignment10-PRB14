@@ -87,13 +87,13 @@ function LoginFormContent() {
           </div>
 
           {redirectTarget && (
-            <div className="rounded-2xl bg-[#E3E9E1] p-4 text-xs text-[#1E2F20] font-medium">
+            <div className="rounded-2xl bg-[#ECEEED] p-4 text-xs text-[#1E2F20] font-medium">
               Sign in to continue directly to your requested product or checkout page.
             </div>
           )}
 
           {/* Subtle Demo Account Access */}
-          <div className="rounded-3xl bg-[#EEF2EC] p-5 space-y-3">
+          <div className="rounded-3xl bg-[#F6F7F6] p-5 space-y-3">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block">
               Quick Role Fill (Preview)
             </span>
@@ -124,7 +124,7 @@ function LoginFormContent() {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="lg:col-span-7 rounded-[2.2rem] bg-[#EEF2EC] p-6 sm:p-10 shadow-[0_24px_60px_-24px_rgba(20,25,21,0.14)]"
+          className="lg:col-span-7 rounded-[2.2rem] bg-[#F6F7F6] p-6 sm:p-10 shadow-[0_24px_60px_-24px_rgba(20,25,21,0.14)]"
         >
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
@@ -203,9 +203,9 @@ function LoginFormContent() {
           </form>
 
           <div className="my-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D7A6F]">
-            <span className="flex-1 h-px bg-[#DCE3DA]" />
+            <span className="flex-1 h-px bg-[#E3E5E3]" />
             <span>Or continue with</span>
-            <span className="flex-1 h-px bg-[#DCE3DA]" />
+            <span className="flex-1 h-px bg-[#E3E5E3]" />
           </div>
 
           <button
@@ -254,7 +254,7 @@ function LoginFormContent() {
                 <button
                   type="button"
                   onClick={() => setForgotOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#EEF2EC] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#F6F7F6] flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X size={15} />
@@ -270,7 +270,7 @@ function LoginFormContent() {
                   value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-2xl bg-[#EEF2EC] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
+                  className="w-full rounded-2xl bg-[#F6F7F6] px-4 py-3 text-sm text-[#19221B] focus:outline-none"
                 />
                 <button
                   type="submit"

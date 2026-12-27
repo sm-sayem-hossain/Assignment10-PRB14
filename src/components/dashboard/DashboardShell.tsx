@@ -158,14 +158,14 @@ export function DashboardShell({
       <div className="space-y-3 pt-6">
         <Link
           href="/shop"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#E3E9E1] text-xs font-semibold text-[#19221B] transition-colors"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#ECEEED] text-xs font-semibold text-[#19221B] transition-colors"
         >
           <ArrowLeft size={14} />
           <span>Back to Storefront</span>
         </Link>
 
         <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-[#FFFFFF]">
-          <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[#E3E9E1] shrink-0">
+          <div className="relative w-9 h-9 rounded-full overflow-hidden bg-[#ECEEED] shrink-0">
             <Image
               src={user.photoUrl}
               alt={user.name}
@@ -198,7 +198,7 @@ export function DashboardShell({
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#19221B] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-72 shrink-0 bg-[#EEF2EC] p-6 sticky top-0 h-screen overflow-y-auto">
+      <aside className="hidden lg:block w-72 shrink-0 bg-[#F6F7F6] p-6 sticky top-0 h-screen overflow-y-auto">
         {renderSidebarBody()}
       </aside>
 
@@ -218,7 +218,7 @@ export function DashboardShell({
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-72 max-w-[85vw] bg-[#EEF2EC] p-6 h-full overflow-y-auto shadow-2xl"
+              className="relative z-10 w-72 max-w-[85vw] bg-[#F6F7F6] p-6 h-full overflow-y-auto shadow-2xl"
             >
               <button
                 type="button"
@@ -242,7 +242,7 @@ export function DashboardShell({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden w-10 h-10 rounded-full bg-[#EEF2EC] flex items-center justify-center shrink-0"
+              className="lg:hidden w-10 h-10 rounded-full bg-[#F6F7F6] flex items-center justify-center shrink-0"
             >
               <Menu size={18} />
             </button>
@@ -258,7 +258,7 @@ export function DashboardShell({
 
           <Link
             href="/"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] text-xs font-semibold text-[#19221B] transition-colors shrink-0"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] text-xs font-semibold text-[#19221B] transition-colors shrink-0"
           >
             <span>Public Home</span>
           </Link>

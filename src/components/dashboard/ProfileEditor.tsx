@@ -36,8 +36,8 @@ function ProfileEditorForm({
 
   return (
     <div className="max-w-3xl space-y-6">
-      <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5">
-        <div className="relative w-20 h-20 rounded-full overflow-hidden bg-[#E3E9E1] shrink-0">
+      <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5">
+        <div className="relative w-20 h-20 rounded-full overflow-hidden bg-[#ECEEED] shrink-0">
           <Image
             src={photoUrl || user.photoUrl}
             alt={name || user.name}
@@ -63,7 +63,7 @@ function ProfileEditorForm({
 
       <form
         onSubmit={handleSave}
-        className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 space-y-5"
+        className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>

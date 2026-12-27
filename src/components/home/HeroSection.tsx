@@ -217,7 +217,7 @@ export function HeroSection() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous slide"
-                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#EEF2EC] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#F6F7F6] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowLeft size={13} />
               </button>
@@ -225,7 +225,7 @@ export function HeroSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next slide"
-                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#EEF2EC] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-[#F6F7F6] hover:text-[#1E2F20] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowRight size={13} />
               </button>
@@ -256,7 +256,7 @@ export function HeroSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14 sm:mb-16">
             <div className="md:col-span-5">
-              <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#EEF2EC]">
+              <div className="relative w-full h-[300px] sm:h-[360px] rounded-[1.75rem] overflow-hidden bg-[#F6F7F6]">
                 <Image
                   src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&auto=format&fit=crop&q=85"
                   alt="Fresh green organic leaves and vegetables"
@@ -268,7 +268,7 @@ export function HeroSection() {
             </div>
 
             <div className="md:col-span-7 relative md:pl-12">
-              <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#EEF2EC]">
+              <div className="relative w-full h-[280px] sm:h-[340px] rounded-[1.75rem] overflow-hidden bg-[#F6F7F6]">
                 <Image
                   src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1100&auto=format&fit=crop&q=85"
                   alt="Handpicked fresh grocery harvest"
@@ -291,7 +291,7 @@ export function HeroSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#EEF2EC] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em]">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#F6F7F6] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em]">
               About GreenBasket
             </span>
             <p className="text-xl sm:text-2xl font-normal text-[#19221B] leading-[1.42] tracking-tight max-w-xl">

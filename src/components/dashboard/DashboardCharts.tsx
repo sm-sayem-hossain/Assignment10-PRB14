@@ -24,7 +24,7 @@ export function SmoothBarChart({
   const max = Math.max(1, ...data.map((d) => d.value));
 
   return (
-    <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-7 flex flex-col justify-between h-full">
+    <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-7 flex flex-col justify-between h-full">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
           <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#19221B]">
@@ -33,7 +33,7 @@ export function SmoothBarChart({
           <p className="text-xs text-[#59665B] mt-0.5">{subtitle}</p>
         </div>
         {hovered !== null && data[hovered] && (
-          <span className="font-mono-tabular text-xs font-bold text-[#1E2F20] bg-[#E3E9E1] px-3 py-1 rounded-full">
+          <span className="font-mono-tabular text-xs font-bold text-[#1E2F20] bg-[#ECEEED] px-3 py-1 rounded-full">
             {data[hovered].label}:{" "}
             {isCurrency
               ? formatCurrency(data[hovered].value)
@@ -123,7 +123,7 @@ export function SmoothDonutChart({
   }, []);
 
   return (
-    <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-7 flex flex-col justify-between h-full">
+    <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-7 flex flex-col justify-between h-full">
       <div className="mb-5">
         <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#19221B]">
           {title}
@@ -139,7 +139,7 @@ export function SmoothDonutChart({
               cy="70"
               r={radius}
               fill="none"
-              stroke="#DCE3DA"
+              stroke="#E3E5E3"
               strokeWidth="14"
             />
             {arcs.map((seg) => (

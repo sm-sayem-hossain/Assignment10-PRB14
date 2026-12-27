@@ -57,7 +57,7 @@ export default function CustomerOrdersPage() {
             return (
               <div
                 key={order.id}
-                className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-7 space-y-5"
+                className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-7 space-y-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
@@ -124,7 +124,7 @@ export default function CustomerOrdersPage() {
                           key={step}
                           title={step}
                           className={`h-1.5 rounded-full transition-colors ${
-                            i <= stepIdx ? "bg-[#1E2F20]" : "bg-[#DCE3DA]"
+                            i <= stepIdx ? "bg-[#1E2F20]" : "bg-[#E3E5E3]"
                           }`}
                         />
                       ))}

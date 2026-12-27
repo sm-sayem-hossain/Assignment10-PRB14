@@ -55,12 +55,12 @@ export default function WishlistPage() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-[1.9rem] bg-[#EEF2EC] p-4 flex flex-col justify-between gap-4"
+                  className="rounded-[1.9rem] bg-[#F6F7F6] p-4 flex flex-col justify-between gap-4"
                 >
                   <div className="flex gap-4 items-center">
                     <Link
                       href={`/shop/${item.id}`}
-                      className="relative w-24 h-24 rounded-2xl overflow-hidden bg-[#E3E9E1] shrink-0"
+                      className="relative w-24 h-24 rounded-2xl overflow-hidden bg-[#ECEEED] shrink-0"
                     >
                       <Image
                         src={item.image}

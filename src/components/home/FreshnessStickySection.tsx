@@ -102,7 +102,7 @@ export function FreshnessStickySection() {
             <h3 className="text-2xl sm:text-3xl font-medium tracking-tight mb-2">
               Harvested to order
             </h3>
-            <p className="text-xs sm:text-sm text-[#E3E9E1] font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#ECEEED] font-light leading-relaxed">
               Every batch goes through strict cold-chain selection before reaching your kitchen table.
             </p>
           </div>
@@ -119,7 +119,7 @@ export function FreshnessStickySection() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#EEF2EC] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#F6F7F6] text-[#1E2F20] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
             Sourcing & Cold Chain
           </span>
           <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#19221B]">
@@ -179,8 +179,8 @@ export function FreshnessStickySection() {
                 onMouseEnter={() => setActiveChapter(index)}
                 className={`gb-story-chapter rounded-[1.75rem] p-6 sm:p-7 transition-all duration-300 cursor-default ${
                   isActive
-                    ? "bg-[#EEF2EC] opacity-100"
-                    : "bg-[#EEF2EC]/50 opacity-60 hover:opacity-90"
+                    ? "bg-[#F6F7F6] opacity-100"
+                    : "bg-[#F6F7F6]/50 opacity-60 hover:opacity-90"
                 }`}
               >
                 <div className="flex items-center gap-3 mb-2.5">

@@ -37,7 +37,7 @@ export function EmptyState({
   };
 
   return (
-    <div className="w-full py-16 px-6 rounded-[2rem] bg-[#EEF2EC]/75 text-center flex flex-col items-center justify-center">
+    <div className="w-full py-16 px-6 rounded-[2rem] bg-[#F6F7F6]/75 text-center flex flex-col items-center justify-center">
       {renderIllustration()}
       <h3 className="text-xl font-bold tracking-tight text-[#19221B] mb-2">
         {title}

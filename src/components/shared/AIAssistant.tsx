@@ -234,7 +234,7 @@ export function AIAssistant() {
                     className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
                       msg.role === "user"
                         ? "bg-[#1E2F20] text-[#FFFFFF]"
-                        : "bg-[#EEF2EC] text-[#19221B]"
+                        : "bg-[#F6F7F6] text-[#19221B]"
                     }`}
                   >
                     {msg.text}
@@ -245,10 +245,10 @@ export function AIAssistant() {
                       {msg.suggestions.map((item) => (
                         <div
                           key={item.id}
-                          className="rounded-2xl bg-[#EEF2EC] p-2.5 flex items-center justify-between gap-2.5"
+                          className="rounded-2xl bg-[#F6F7F6] p-2.5 flex items-center justify-between gap-2.5"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#E3E9E1] shrink-0">
+                            <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#ECEEED] shrink-0">
                               <Image
                                 src={item.image}
                                 alt={item.name}
@@ -288,7 +288,7 @@ export function AIAssistant() {
               ))}
 
               {loading && (
-                <div className="bg-[#EEF2EC] rounded-2xl px-4 py-3 inline-flex items-center gap-1.5">
+                <div className="bg-[#F6F7F6] rounded-2xl px-4 py-3 inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1E2F20] animate-bounce" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1E2F20] animate-bounce [animation-delay:0.15s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#1E2F20] animate-bounce [animation-delay:0.3s]" />
@@ -303,7 +303,7 @@ export function AIAssistant() {
                   key={prompt}
                   type="button"
                   onClick={() => handleSend(prompt)}
-                  className="shrink-0 px-3 py-1.5 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] text-[10px] font-semibold text-[#374439] transition-colors cursor-pointer"
+                  className="shrink-0 px-3 py-1.5 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] text-[10px] font-semibold text-[#374439] transition-colors cursor-pointer"
                 >
                   {prompt}
                 </button>
@@ -316,7 +316,7 @@ export function AIAssistant() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-3 bg-[#EEF2EC] flex items-center gap-2"
+              className="p-3 bg-[#F6F7F6] flex items-center gap-2"
             >
               <input
                 type="text"

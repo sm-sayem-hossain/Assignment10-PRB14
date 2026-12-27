@@ -164,7 +164,7 @@ export default function CheckoutPage() {
             {/* Delivery Address Form */}
             <form
               onSubmit={handleConfirmAddress}
-              className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 space-y-5"
+              className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -278,7 +278,7 @@ export default function CheckoutPage() {
 
             {/* Step 02: Payment Selection */}
             {addressConfirmed && (
-              <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 space-y-5">
+              <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-5">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1E2F20] block mb-1">
                     Step 02

@@ -138,12 +138,12 @@ export function CartView({ compact = false }: { compact?: boolean }) {
             return (
               <div
                 key={product.id}
-                className="rounded-[1.75rem] bg-[#EEF2EC] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="rounded-[1.75rem] bg-[#F6F7F6] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <Link
                     href={`/shop/${product.id}`}
-                    className="relative w-20 h-20 rounded-2xl overflow-hidden bg-[#E3E9E1] shrink-0"
+                    className="relative w-20 h-20 rounded-2xl overflow-hidden bg-[#ECEEED] shrink-0"
                   >
                     <Image
                       src={product.image}
@@ -173,7 +173,7 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                       type="button"
                       onClick={() => updateQuantity(product.id, quantity - 1)}
                       aria-label="Decrease quantity"
-                      className="w-8 h-8 rounded-full hover:bg-[#EEF2EC] flex items-center justify-center text-[#19221B] cursor-pointer"
+                      className="w-8 h-8 rounded-full hover:bg-[#F6F7F6] flex items-center justify-center text-[#19221B] cursor-pointer"
                     >
                       <Minus size={13} />
                     </button>
@@ -185,7 +185,7 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                       disabled={quantity >= product.stock}
                       onClick={() => updateQuantity(product.id, quantity + 1)}
                       aria-label="Increase quantity"
-                      className="w-8 h-8 rounded-full hover:bg-[#EEF2EC] disabled:opacity-35 flex items-center justify-center text-[#19221B] cursor-pointer"
+                      className="w-8 h-8 rounded-full hover:bg-[#F6F7F6] disabled:opacity-35 flex items-center justify-center text-[#19221B] cursor-pointer"
                     >
                       <Plus size={13} />
                     </button>
@@ -212,7 +212,7 @@ export function CartView({ compact = false }: { compact?: boolean }) {
         {/* Right: Summary & Delivery Slot */}
         <aside className={`lg:col-span-5 space-y-5 ${compact ? "" : "lg:sticky lg:top-28"}`}>
           {/* Delivery Window */}
-          <div className="rounded-[1.9rem] bg-[#EEF2EC] p-5 sm:p-6 space-y-3">
+          <div className="rounded-[1.9rem] bg-[#F6F7F6] p-5 sm:p-6 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#59665B]">
               <Clock size={13} className="text-[#1E2F20]" />
               <span>Preferred Delivery Window</span>
@@ -239,13 +239,13 @@ export function CartView({ compact = false }: { compact?: boolean }) {
           </div>
 
           {/* Coupon & Totals */}
-          <div className="rounded-[1.9rem] bg-[#EEF2EC] p-5 sm:p-6 space-y-5">
+          <div className="rounded-[1.9rem] bg-[#F6F7F6] p-5 sm:p-6 space-y-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#59665B] block mb-2.5">
                 Harvest Coupon
               </span>
               {appliedCouponCode && couponEval.valid ? (
-                <div className="flex items-center justify-between bg-[#E3E9E1] text-[#1E2F20] px-4 py-2.5 rounded-2xl text-xs font-bold">
+                <div className="flex items-center justify-between bg-[#ECEEED] text-[#1E2F20] px-4 py-2.5 rounded-2xl text-xs font-bold">
                   <span className="flex items-center gap-2">
                     <Tag size={13} />
                     {appliedCouponCode} applied (-{formatCurrency(discount)})

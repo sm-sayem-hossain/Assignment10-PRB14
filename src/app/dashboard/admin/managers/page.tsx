@@ -37,11 +37,11 @@ export default function AdminManagersPage() {
           return (
             <div
               key={mgr.id}
-              className="rounded-[2rem] bg-[#EEF2EC] p-6 flex flex-col justify-between gap-5"
+              className="rounded-[2rem] bg-[#F6F7F6] p-6 flex flex-col justify-between gap-5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#E3E9E1] shrink-0">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#ECEEED] shrink-0">
                     <Image
                       src={mgr.photoUrl}
                       alt={mgr.name}

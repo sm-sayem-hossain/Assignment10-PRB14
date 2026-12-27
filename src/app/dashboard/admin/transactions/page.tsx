@@ -43,7 +43,7 @@ export default function AdminTransactionsPage() {
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   active
                     ? "bg-[#1E2F20] text-[#FFFFFF]"
-                    : "bg-[#EEF2EC] text-[#59665B] hover:text-[#19221B]"
+                    : "bg-[#F6F7F6] text-[#59665B] hover:text-[#19221B]"
                 }`}
               >
                 {status}
@@ -61,7 +61,7 @@ export default function AdminTransactionsPage() {
             onAction={() => setStatusFilter("All")}
           />
         ) : (
-          <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 overflow-x-auto">
+          <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#59665B]">
@@ -74,7 +74,7 @@ export default function AdminTransactionsPage() {
                   <th className="pb-4">Payment Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE3DA]">
+              <tbody className="divide-y divide-[#E3E5E3]">
                 {filtered.map((tx) => (
                   <tr key={tx.id} className="hover:bg-[#FFFFFF]/60 transition-colors">
                     <td className="py-4 pr-4 font-mono-tabular font-bold text-[#19221B]">

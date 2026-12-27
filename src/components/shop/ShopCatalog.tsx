@@ -202,7 +202,7 @@ function ShopCatalogInner({
             setCurrentPage(1);
           }}
           placeholder="Search produce, pantry, store..."
-          className="w-full bg-[#EEF2EC] focus:bg-[#FFFFFF] rounded-2xl pl-11 pr-9 py-3 text-xs font-medium text-[#19221B] placeholder:text-[#6D7A6F] focus:outline-none focus:shadow-[0_8px_24px_-12px_rgba(20,25,21,0.16)] transition-all"
+          className="w-full bg-[#F6F7F6] focus:bg-[#FFFFFF] rounded-2xl pl-11 pr-9 py-3 text-xs font-medium text-[#19221B] placeholder:text-[#6D7A6F] focus:outline-none focus:shadow-[0_8px_24px_-12px_rgba(20,25,21,0.16)] transition-all"
         />
         {searchQuery && (
           <button
@@ -217,7 +217,7 @@ function ShopCatalogInner({
       </div>
 
       {/* Category Filter */}
-      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
+      <div className="rounded-3xl bg-[#F6F7F6]/75 p-4">
         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-3 px-2">
           Aisles & Categories
         </span>
@@ -258,7 +258,7 @@ function ShopCatalogInner({
       </div>
 
       {/* Store Filter */}
-      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
+      <div className="rounded-3xl bg-[#F6F7F6]/75 p-4">
         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-3 px-2">
           Partner Grocers
         </span>
@@ -301,7 +301,7 @@ function ShopCatalogInner({
       </div>
 
       {/* Dietary & Stock Quick Filter */}
-      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
+      <div className="rounded-3xl bg-[#F6F7F6]/75 p-4">
         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B] block mb-3 px-2">
           Preference & Availability
         </span>
@@ -335,7 +335,7 @@ function ShopCatalogInner({
       </div>
 
       {/* Price Ceiling Slider */}
-      <div className="rounded-3xl bg-[#EEF2EC]/75 p-4">
+      <div className="rounded-3xl bg-[#F6F7F6]/75 p-4">
         <div className="flex items-center justify-between mb-3 px-1">
           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#59665B]">
             Max Price
@@ -422,7 +422,7 @@ function ShopCatalogInner({
                   <button
                     type="button"
                     onClick={() => setMobileDrawerOpen(false)}
-                    className="w-8 h-8 rounded-full bg-[#EEF2EC] flex items-center justify-center"
+                    className="w-8 h-8 rounded-full bg-[#F6F7F6] flex items-center justify-center"
                     aria-label="Close filters"
                   >
                     <X size={15} />
@@ -456,7 +456,7 @@ function ShopCatalogInner({
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
-                className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2EC] text-xs font-bold text-[#19221B]"
+                className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F7F6] text-xs font-bold text-[#19221B]"
               >
                 <SlidersHorizontal size={14} />
                 <span>Filters{activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ""}</span>
@@ -479,7 +479,7 @@ function ShopCatalogInner({
                 <button
                   type="button"
                   onClick={() => setIsSortOpen((v) => !v)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] text-xs font-semibold text-[#19221B] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] text-xs font-semibold text-[#19221B] transition-colors cursor-pointer"
                 >
                   <ArrowUpDown size={13} className="text-[#1E2F20]" />
                   <span>{SORT_OPTIONS.find((s) => s.id === sortBy)?.label}</span>
@@ -511,7 +511,7 @@ function ShopCatalogInner({
                             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                               selected
                                 ? "bg-[#19221B] text-[#FFFFFF] font-semibold"
-                                : "text-[#374439] hover:bg-[#EEF2EC]"
+                                : "text-[#374439] hover:bg-[#F6F7F6]"
                             }`}
                           >
                             <span>{opt.label}</span>
@@ -525,7 +525,7 @@ function ShopCatalogInner({
               </div>
 
               {/* Grid Switcher */}
-              <div className="hidden md:flex items-center gap-1 bg-[#EEF2EC] rounded-full p-1">
+              <div className="hidden md:flex items-center gap-1 bg-[#F6F7F6] rounded-full p-1">
                 <button
                   type="button"
                   onClick={() => setGridCols(3)}
@@ -590,7 +590,7 @@ function ShopCatalogInner({
                     disabled={safePage === 1}
                     onClick={() => goToPage(safePage - 1)}
                     aria-label="Previous page"
-                    className="w-10 h-10 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] disabled:opacity-40 flex items-center justify-center text-[#19221B] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-10 h-10 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] disabled:opacity-40 flex items-center justify-center text-[#19221B] transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronLeft size={16} />
                   </button>
@@ -606,7 +606,7 @@ function ShopCatalogInner({
                         className={`w-10 h-10 rounded-full font-mono-tabular text-xs font-bold transition-colors cursor-pointer ${
                           active
                             ? "bg-[#1E2F20] text-[#FFFFFF]"
-                            : "bg-[#EEF2EC] text-[#374439] hover:bg-[#E3E9E1]"
+                            : "bg-[#F6F7F6] text-[#374439] hover:bg-[#ECEEED]"
                         }`}
                       >
                         {page}
@@ -619,7 +619,7 @@ function ShopCatalogInner({
                     disabled={safePage === totalPages}
                     onClick={() => goToPage(safePage + 1)}
                     aria-label="Next page"
-                    className="w-10 h-10 rounded-full bg-[#EEF2EC] hover:bg-[#E3E9E1] disabled:opacity-40 flex items-center justify-center text-[#19221B] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-10 h-10 rounded-full bg-[#F6F7F6] hover:bg-[#ECEEED] disabled:opacity-40 flex items-center justify-center text-[#19221B] transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronRight size={16} />
                   </button>

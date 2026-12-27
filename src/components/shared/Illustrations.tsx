@@ -72,7 +72,7 @@ export function GoogleMark({ className = "w-4 h-4" }: { className?: string }) {
 export function EmptyBasketIllustration({ className = "w-36 h-36" }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" fill="none" className={className} aria-hidden="true">
-      <circle cx="80" cy="82" r="58" fill="#EEF2EC" />
+      <circle cx="80" cy="82" r="58" fill="#F6F7F6" />
       <path
         d="M44 72H116L107.5 112C106.5 116.5 102.6 119.5 98 119.5H62C57.4 119.5 53.5 116.5 52.5 112L44 72Z"
         fill="#FFFFFF"
@@ -103,7 +103,7 @@ export function EmptyBasketIllustration({ className = "w-36 h-36" }: { className
 export function EmptySearchIllustration({ className = "w-36 h-36" }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" fill="none" className={className} aria-hidden="true">
-      <circle cx="80" cy="80" r="58" fill="#EEF2EC" />
+      <circle cx="80" cy="80" r="58" fill="#F6F7F6" />
       <circle cx="72" cy="72" r="28" fill="#FFFFFF" stroke="#1E2F20" strokeWidth="2.2" />
       <path d="M93 93L116 116" stroke="#1E2F20" strokeWidth="4" strokeLinecap="round" />
       <path
@@ -120,7 +120,7 @@ export function EmptySearchIllustration({ className = "w-36 h-36" }: { className
 export function EmptyOrdersIllustration({ className = "w-36 h-36" }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" fill="none" className={className} aria-hidden="true">
-      <circle cx="80" cy="80" r="58" fill="#EEF2EC" />
+      <circle cx="80" cy="80" r="58" fill="#F6F7F6" />
       <rect x="48" y="44" width="64" height="74" rx="14" fill="#FFFFFF" stroke="#1E2F20" strokeWidth="2.2" />
       <path d="M62 66H98M62 80H90M62 94H82" stroke="#9BA89E" strokeWidth="2.4" strokeLinecap="round" />
       <circle cx="104" cy="102" r="14" fill="#1E2F20" />
@@ -132,7 +132,7 @@ export function EmptyOrdersIllustration({ className = "w-36 h-36" }: { className
 export function ErrorHarvestIllustration({ className = "w-44 h-44" }: { className?: string }) {
   return (
     <svg viewBox="0 0 180 180" fill="none" className={className} aria-hidden="true">
-      <circle cx="90" cy="90" r="70" fill="#EEF2EC" />
+      <circle cx="90" cy="90" r="70" fill="#F6F7F6" />
       <path
         d="M52 104C52 80 70 62 90 62C110 62 128 80 128 104"
         stroke="#1E2F20"

@@ -105,6 +105,18 @@ input[type="range"].gb-range::-webkit-slider-thumb:hover {
   transform: scale(1.15);
 }
 
+/* Prevent browser autofill from painting harsh blue backgrounds over clean inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #19221b;
+  caret-color: #19221b;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Proportional frosted glass hero panel (container-query scaled) */
 .gb-hero {
   min-height: 100svh;
@@ -134,7 +146,7 @@ input[type="range"].gb-range::-webkit-slider-thumb:hover {
   -webkit-backdrop-filter: blur(calc(32 * var(--u))) saturate(1.12) brightness(0.84);
   border: 1px solid rgba(238, 242, 236, 0.14);
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.45);
-  color: #eef2ec;
+  color: #F6F7F6;
 }
 
 .gb-hero-abs {
@@ -204,7 +216,7 @@ input[type="range"].gb-range::-webkit-slider-thumb:hover {
 }
 
 .gb-hero-btn {
-  border: 1px solid #eef2ec;
+  border: 1px solid #F6F7F6;
   border-radius: 9999px;
   padding: calc(4 * var(--u)) calc(20 * var(--u));
   font-weight: 400;
@@ -213,12 +225,12 @@ input[type="range"].gb-range::-webkit-slider-thumb:hover {
 }
 
 .gb-hero-btn:hover {
-  background: #eef2ec;
+  background: #F6F7F6;
   color: #1e2f20;
 }
 
 .gb-hero-btn-fill {
-  background: #eef2ec;
+  background: #F6F7F6;
   color: #1e2f20;
   padding-inline: calc(24 * var(--u));
   font-weight: 500;
@@ -226,7 +238,7 @@ input[type="range"].gb-range::-webkit-slider-thumb:hover {
 
 .gb-hero-btn-fill:hover {
   background: transparent;
-  color: #eef2ec;
+  color: #F6F7F6;
 }
 
 .gb-hero-controls {

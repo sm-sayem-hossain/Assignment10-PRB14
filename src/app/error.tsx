@@ -40,7 +40,7 @@ export default function GlobalError({
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 bg-[#EEF2EC] text-[#19221B] px-6 py-3 rounded-full text-xs font-semibold hover:bg-[#E3E9E1] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#F6F7F6] text-[#19221B] px-6 py-3 rounded-full text-xs font-semibold hover:bg-[#ECEEED] transition-colors"
           >
             <Home size={14} />
             <span>Go Home</span>

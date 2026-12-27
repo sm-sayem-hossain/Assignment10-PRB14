@@ -195,7 +195,7 @@ export function ProductCard({
                 outOfStock
                   ? "opacity-40 cursor-not-allowed bg-[#59665B]/20 text-[#9FB0A1]"
                   : isDark
-                  ? "bg-[#FFFFFF] text-[#19221B] hover:bg-[#E3E9E1] cursor-pointer"
+                  ? "bg-[#FFFFFF] text-[#19221B] hover:bg-[#ECEEED] cursor-pointer"
                   : "bg-[#1E2F20] text-[#FFFFFF] hover:bg-[#142116] cursor-pointer"
               }`}
             >

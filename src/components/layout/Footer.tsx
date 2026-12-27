@@ -90,7 +90,7 @@ export function Footer() {
                         type="submit"
                         className="group relative h-full rounded-full p-[2.5px] overflow-hidden shrink-0 cursor-pointer active:scale-95 transition-transform"
                       >
-                        <div className="relative h-full bg-[#FFFFFF] text-[#19221B] px-6 sm:px-7 rounded-full flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider hover:bg-[#E3E9E1] transition-colors">
+                        <div className="relative h-full bg-[#FFFFFF] text-[#19221B] px-6 sm:px-7 rounded-full flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider hover:bg-[#ECEEED] transition-colors">
                           <span>Subscribe</span>
                           <ArrowUpRight
                             size={14}

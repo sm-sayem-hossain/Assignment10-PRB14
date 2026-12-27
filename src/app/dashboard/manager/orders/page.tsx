@@ -50,7 +50,7 @@ export default function ManagerOrdersPage() {
           {storeOrders.map((order) => (
             <div
               key={order.id}
-              className="rounded-[1.9rem] bg-[#EEF2EC] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+              className="rounded-[1.9rem] bg-[#F6F7F6] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-3 text-xs">

@@ -90,10 +90,10 @@ export default function ManagerMyStorePage() {
             {storeProducts.map((product) => (
               <div
                 key={product.id}
-                className="rounded-[1.9rem] bg-[#EEF2EC] p-4 flex flex-col justify-between gap-4"
+                className="rounded-[1.9rem] bg-[#F6F7F6] p-4 flex flex-col justify-between gap-4"
               >
                 <div className="flex gap-4 items-center">
-                  <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-[#E3E9E1] shrink-0">
+                  <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-[#ECEEED] shrink-0">
                     <Image
                       src={product.image}
                       alt={product.name}
@@ -182,7 +182,7 @@ export default function ManagerMyStorePage() {
                 <button
                   type="button"
                   onClick={() => setEditing(null)}
-                  className="w-8 h-8 rounded-full bg-[#EEF2EC] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#F6F7F6] flex items-center justify-center cursor-pointer"
                 >
                   <X size={15} />
                 </button>
@@ -198,7 +198,7 @@ export default function ManagerMyStorePage() {
                     required
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full rounded-2xl bg-[#EEF2EC] px-4 py-3 text-sm focus:outline-none"
+                    className="w-full rounded-2xl bg-[#F6F7F6] px-4 py-3 text-sm focus:outline-none"
                   />
                 </div>
 
@@ -213,7 +213,7 @@ export default function ManagerMyStorePage() {
                       min={1}
                       value={editPrice}
                       onChange={(e) => setEditPrice(e.target.value)}
-                      className="w-full rounded-2xl bg-[#EEF2EC] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-[#F6F7F6] px-4 py-3 text-sm focus:outline-none"
                     />
                   </div>
                   <div>
@@ -226,7 +226,7 @@ export default function ManagerMyStorePage() {
                       value={editDiscountPrice}
                       onChange={(e) => setEditDiscountPrice(e.target.value)}
                       placeholder="Optional"
-                      className="w-full rounded-2xl bg-[#EEF2EC] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-[#F6F7F6] px-4 py-3 text-sm focus:outline-none"
                     />
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export default function ManagerMyStorePage() {
                       required
                       value={editUnit}
                       onChange={(e) => setEditUnit(e.target.value)}
-                      className="w-full rounded-2xl bg-[#EEF2EC] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-[#F6F7F6] px-4 py-3 text-sm focus:outline-none"
                     />
                   </div>
                   <div>
@@ -254,7 +254,7 @@ export default function ManagerMyStorePage() {
                       min={0}
                       value={editStock}
                       onChange={(e) => setEditStock(e.target.value)}
-                      className="w-full rounded-2xl bg-[#EEF2EC] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-[#F6F7F6] px-4 py-3 text-sm focus:outline-none"
                     />
                   </div>
                 </div>
@@ -267,7 +267,7 @@ export default function ManagerMyStorePage() {
                     rows={3}
                     value={editDescription}
                     onChange={(e) => setEditDescription(e.target.value)}
-                    className="w-full rounded-2xl bg-[#EEF2EC] px-4 py-3 text-sm focus:outline-none"
+                    className="w-full rounded-2xl bg-[#F6F7F6] px-4 py-3 text-sm focus:outline-none"
                   />
                 </div>
 

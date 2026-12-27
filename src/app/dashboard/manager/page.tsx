@@ -98,7 +98,7 @@ export default function ManagerOverviewPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#EEF2EC] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                className="rounded-[1.75rem] bg-[#F6F7F6] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#59665B]">

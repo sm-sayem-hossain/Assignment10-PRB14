@@ -128,8 +128,8 @@ export default function RegisterPage() {
             </div>
 
             {/* Live Avatar Preview */}
-            <div className="rounded-3xl bg-[#EEF2EC] p-5 flex items-center gap-4">
-              <div className="relative w-14 h-14 rounded-full overflow-hidden bg-[#E3E9E1] shrink-0 flex items-center justify-center">
+            <div className="rounded-3xl bg-[#F6F7F6] p-5 flex items-center gap-4">
+              <div className="relative w-14 h-14 rounded-full overflow-hidden bg-[#ECEEED] shrink-0 flex items-center justify-center">
                 {photoUrl.trim() ? (
                   <Image
                     src={photoUrl.trim()}
@@ -160,7 +160,7 @@ export default function RegisterPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-7 rounded-[2.2rem] bg-[#EEF2EC] p-6 sm:p-10 shadow-[0_24px_60px_-24px_rgba(20,25,21,0.14)]"
+            className="lg:col-span-7 rounded-[2.2rem] bg-[#F6F7F6] p-6 sm:p-10 shadow-[0_24px_60px_-24px_rgba(20,25,21,0.14)]"
           >
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Role Selection */}
@@ -383,9 +383,9 @@ export default function RegisterPage() {
             </form>
 
             <div className="my-6 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D7A6F]">
-              <span className="flex-1 h-px bg-[#DCE3DA]" />
+              <span className="flex-1 h-px bg-[#E3E5E3]" />
               <span>Or continue with</span>
-              <span className="flex-1 h-px bg-[#DCE3DA]" />
+              <span className="flex-1 h-px bg-[#E3E5E3]" />
             </div>
 
             <button

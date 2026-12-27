@@ -99,7 +99,7 @@ export default function AdminOverviewPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#EEF2EC] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                className="rounded-[1.75rem] bg-[#F6F7F6] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#59665B]">
@@ -138,7 +138,7 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Recent Orders Table */}
-        <div className="rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8">
+        <div className="rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8">
           <h3 className="text-lg font-semibold tracking-tight text-[#19221B] mb-5">
             Recent Marketplace Orders
           </h3>
@@ -154,7 +154,7 @@ export default function AdminOverviewPage() {
                   <th className="pb-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE3DA]">
+              <tbody className="divide-y divide-[#E3E5E3]">
                 {orders.slice(0, 6).map((order) => (
                   <tr key={order.id} className="hover:bg-[#FFFFFF]/50 transition-colors">
                     <td className="py-3.5 pr-4 font-mono-tabular font-bold text-[#19221B]">

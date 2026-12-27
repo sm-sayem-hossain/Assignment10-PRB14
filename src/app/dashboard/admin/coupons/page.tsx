@@ -42,7 +42,7 @@ export default function AdminCouponsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <form
           onSubmit={handleCreate}
-          className="lg:col-span-5 rounded-[2rem] bg-[#EEF2EC] p-6 sm:p-8 space-y-4"
+          className="lg:col-span-5 rounded-[2rem] bg-[#F6F7F6] p-6 sm:p-8 space-y-4"
         >
           <h2 className="text-lg font-semibold text-[#19221B]">
             Create New Coupon
@@ -148,7 +148,7 @@ export default function AdminCouponsPage() {
           {coupons.map((c) => (
             <div
               key={c.id}
-              className="rounded-[1.8rem] bg-[#EEF2EC] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4"
+              className="rounded-[1.8rem] bg-[#F6F7F6] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4"
             >
               <div className="flex items-center gap-4">
                 <div className="w-11 h-11 rounded-2xl bg-[#1E2F20] text-[#FFFFFF] flex items-center justify-center">
@@ -176,7 +176,7 @@ export default function AdminCouponsPage() {
                   onClick={() => toggleCoupon(c.id)}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                     c.isActive
-                      ? "bg-[#FFFFFF] text-[#1E2F20] hover:bg-[#E3E9E1]"
+                      ? "bg-[#FFFFFF] text-[#1E2F20] hover:bg-[#ECEEED]"
                       : "bg-[#19221B] text-[#FFFFFF]"
                   }`}
                 >

@@ -11,7 +11,7 @@ export default function PaymentCancelPage() {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#19221B]">
       <Navbar />
       <main className="flex-1 flex items-center px-5 py-16">
-        <div className="max-w-xl w-full mx-auto rounded-[2.2rem] bg-[#EEF2EC] p-8 sm:p-12 text-center space-y-6">
+        <div className="max-w-xl w-full mx-auto rounded-[2.2rem] bg-[#F6F7F6] p-8 sm:p-12 text-center space-y-6">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#4E6B50] block mb-2">
               Checkout Cancelled
@@ -34,7 +34,7 @@ export default function PaymentCancelPage() {
             </Link>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#19221B] hover:bg-[#E3E9E1] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#19221B] hover:bg-[#ECEEED] px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <ShoppingBag size={14} />
               <span>Continue Browsing</span>
