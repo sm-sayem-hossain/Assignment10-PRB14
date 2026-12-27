@@ -48,6 +48,8 @@ function LoginFormContent() {
     if (res.ok && res.user) {
       toast.success(`Signed in with Google as ${res.user.name}`);
       router.push(redirectTarget || getDashboardPath(res.user.role));
+    } else {
+      toast.error(res.error || "Google sign-in failed.");
     }
   };
 

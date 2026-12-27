@@ -1,8 +1,10 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { signInWithPopup } from "firebase/auth";
 import { GROCERY_STORES, INITIAL_USERS } from "@/data/groceries";
 import { apiFetch, getStoredToken, setStoredToken } from "@/lib/api";
+import { getFirebaseAuth, googleProvider, isFirebaseConfigured } from "@/lib/firebase";
 import type { GroceryStore, User, UserRole } from "@/types";
 
 interface LoginResult {
@@ -180,6 +182,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     preferredRole: "customer" | "manager" = "customer"
   ): Promise<LoginResult> => {
     try {
+      if (!isFirebaseConfigured()) {
+        return {
+          ok: false,
+          error: "Google sign-in is not configured in this environment.",
+        };
+      }
+
+      const auth = getFirebaseAuth();
+      const credential = await signInWithPopup(auth, googleProvider);
+      const fbUser = credential.user;
+
+      if (!fbUser.email) {
+        return {
+          ok: false,
+          error: "Google account did not return an email address.",
+        };
+      }
+
       const res = await apiFetch<{
         success?: boolean;
         token?: string;
@@ -188,7 +208,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }>("/api/auth/google", {
         method: "POST",
         skipAuth: true,
-        body: JSON.stringify({ role: preferredRole }),
+        body: JSON.stringify({
+          email: fbUser.email,
+          name: fbUser.displayName || fbUser.email.split("@")[0],
+          photoUrl: fbUser.photoURL || undefined,
+          role: preferredRole,
+        }),
       });
 
       if (!res.ok || !res.data.token || !res.data.user) {
@@ -202,8 +227,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       void refreshStores();
       return { ok: true, user: res.data.user };
-    } catch {
-      return { ok: false, error: "Could not complete Google sign-in." };
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        return { ok: false, error: "Google sign-in popup was closed." };
+      }
+      if (code === "auth/operation-not-allowed") {
+        return {
+          ok: false,
+          error: "Enable Google Sign-In inside Firebase Console > Authentication > Sign-in method.",
+        };
+      }
+      if (code === "auth/unauthorized-domain") {
+        return {
+          ok: false,
+          error: "Add this domain to Firebase Console > Authentication > Settings > Authorized domains.",
+        };
+      }
+      return {
+        ok: false,
+        error: "Could not complete Google sign-in. Please try again.",
+      };
     }
   };
 
