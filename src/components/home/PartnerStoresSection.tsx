@@ -9,105 +9,144 @@ import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import {
   MOTION_EASE,
+  PRESS_TAP,
+  Reveal,
   RevealText,
   StaggerItem,
   useGridColumns,
 } from "@/components/shared/MotionPrimitives";
 
+const STORE_CARD_COLORS = [
+  "#14653f",
+  "#b92f5c",
+  "#b56a00",
+  "#17566e",
+] as const;
+
 export function PartnerStoresSection() {
   const { stores } = useAuth();
   const { products } = useStoreData();
-  const gridCols = useGridColumns(1, 2, 3);
   const prefersReduced = useReducedMotion();
 
   const activeStores = stores.filter((s) => s.isActive);
+  const gridCols = useGridColumns(1, 2, activeStores.length === 4 ? 4 : 3);
 
   return (
     <section
       id="partner-stores"
-      className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-8 sm:py-12 scroll-mt-24"
+      className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-10 sm:py-14 scroll-mt-24 space-y-5"
     >
-      <div className="rounded-[26px] bg-banner-gradient p-6 sm:p-10 lg:p-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
-          <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-card text-lime text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
-              Neighborhood Collective
-            </span>
+      {/* Top Banner matching Taza Bazar dark-mode sky-to-card banner */}
+      <div className="rounded-[26px] bg-banner-gradient px-7 py-10 sm:px-12 sm:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-center">
+          <Reveal exitOnScroll={false}>
+            <div
+              className="text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.15] select-none"
+              aria-hidden="true"
+            >
+              🥬🌽🍆
+              <br />
+              🥒🍅🫑🥔
+            </div>
+          </Reveal>
+
+          <div className="flex flex-col items-center">
             <RevealText
               as="h2"
               text="Partner Grocery Stores"
-              className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
-              paragraph="Shop directly from curated independent markets, farm co-ops, and dairy specialists across the city."
-              paragraphClassName="text-xs sm:text-sm text-mute max-w-md leading-relaxed mt-3"
+              className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-ink leading-[1.12]"
+              paragraph="Picked at dawn from independent neighborhood markets, farm co-ops, and dairy specialists across the city."
+              paragraphClassName="text-sm sm:text-base text-mute max-w-md leading-relaxed mt-3 mb-6"
             />
+            <motion.div whileTap={prefersReduced ? undefined : PRESS_TAP}>
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2 rounded-full bg-green hover:bg-green-dark text-white px-7 py-3 text-sm font-semibold transition-colors"
+              >
+                <span>Explore all stores</span>
+                <ArrowRight size={15} />
+              </Link>
+            </motion.div>
           </div>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {activeStores.map((store, idx) => {
-            const itemCount = products.filter((p) => p.storeId === store.id).length;
+      {/* Bottom Solid Colored Store Cards Row (balanced 4-col when 4 stores, 3-col otherwise) */}
+      <div
+        className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${
+          activeStores.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+        }`}
+      >
+        {activeStores.map((store, idx) => {
+          const itemCount = products.filter((p) => p.storeId === store.id).length;
+          const cardBg = STORE_CARD_COLORS[idx % STORE_CARD_COLORS.length];
 
-            return (
-              <StaggerItem
-                key={store.id}
-                index={idx}
-                columns={gridCols}
-                className="h-full"
-              >
-                <Link href={`/shop?store=${store.id}`} className="block group h-full">
-                  <motion.div
-                    whileHover={prefersReduced ? undefined : { y: -5 }}
-                    transition={{ duration: 0.28, ease: MOTION_EASE }}
-                    className="rounded-[18px] bg-card p-3.5 h-full flex flex-col justify-between transition-colors"
-                  >
-                    <div>
-                      <div className="relative h-52 w-full rounded-[18px] overflow-hidden bg-sky/40 mb-4">
-                        <Image
-                          src={store.coverImage}
-                          alt={store.name}
-                          fill
-                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-green-dark/70 via-transparent to-transparent" />
-                        <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-xs font-medium">
-                          <span className="flex items-center gap-1.5">
-                            <Clock size={12} />
-                            {store.deliveryEta}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Star size={12} className="fill-lime text-lime" />
-                            {store.rating}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="px-1">
-                        <h3 className="text-lg font-semibold text-ink group-hover:text-lime transition-colors">
-                          {store.name}
-                        </h3>
-                        <p className="text-xs text-mute mt-1 leading-relaxed">
-                          {store.tagline}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-4 mt-4 px-1 text-xs border-t border-border-subtle">
-                      <span className="text-mute flex items-center gap-1.5">
-                        <MapPin size={12} className="text-lime" />
-                        {store.location}
+          return (
+            <StaggerItem
+              key={store.id}
+              index={idx}
+              columns={gridCols}
+              className="h-full"
+            >
+              <Link href={`/shop?store=${store.id}`} className="block group h-full">
+                <motion.div
+                  whileHover={prefersReduced ? undefined : { y: -5 }}
+                  transition={{ duration: 0.28, ease: MOTION_EASE }}
+                  style={{ backgroundColor: cardBg }}
+                  className="rounded-[22px] p-6 text-white h-full min-h-[290px] flex flex-col justify-between"
+                >
+                  {/* Top: Store Name + ETA/Rating */}
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-white/85 mb-2">
+                      <span className="inline-flex items-center gap-1">
+                        <Clock size={12} />
+                        {store.deliveryEta}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-lime">
+                      <span className="inline-flex items-center gap-1 font-semibold">
+                        <Star size={12} className="fill-lime text-lime" />
+                        {store.rating}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold leading-snug text-white group-hover:text-lime transition-colors">
+                      {store.name}
+                    </h3>
+                  </div>
+
+                  {/* Center: Rounded Store Image */}
+                  <div className="relative w-full h-32 my-4 rounded-[16px] overflow-hidden bg-white/15">
+                    <Image
+                      src={store.coverImage}
+                      alt={store.name}
+                      fill
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  </div>
+
+                  {/* Bottom: Tagline + Location + Item count */}
+                  <div>
+                    <p className="text-xs text-white/85 line-clamp-1 mb-2.5">
+                      {store.tagline}
+                    </p>
+                    <div className="flex items-center justify-between text-xs pt-2.5 border-t border-white/20">
+                      <span className="inline-flex items-center gap-1 text-white/85 truncate">
+                        <MapPin size={12} className="shrink-0" />
+                        <span className="truncate">{store.location}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-semibold text-white group-hover:text-lime transition-colors shrink-0 ml-2">
                         <span>{itemCount} items</span>
-                        <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight
+                          size={13}
+                          className="transition-transform group-hover:translate-x-0.5"
+                        />
                       </span>
                     </div>
-                  </motion.div>
-                </Link>
-              </StaggerItem>
-            );
-          })}
-        </div>
+                  </div>
+                </motion.div>
+              </Link>
+            </StaggerItem>
+          );
+        })}
       </div>
     </section>
   );
