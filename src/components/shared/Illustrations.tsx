@@ -47,6 +47,49 @@ export function GreenBasketLogoMark({
   );
 }
 
+export function AssistantAvatarMark({
+  className = "w-7 h-7",
+  dark = true,
+}: {
+  className?: string;
+  dark?: boolean;
+}) {
+  const body = dark ? "#F9FAF4" : "#1C2F1C";
+  const cut = dark ? "#142414" : "#F9FAF4";
+  const accent = "#C9DC73";
+
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Clean floating leaf-antenna accent */}
+      <path
+        d="M18 10.5C18.5 6.4 22.4 4.2 26.6 5.2C25.9 9.2 22.2 11.4 18 10.5Z"
+        fill={accent}
+      />
+      {/* Friendly rounded assistant head/speech-bubble silhouette (transparent bg) */}
+      <path
+        d="M6.5 18.5C6.5 12.7 11.6 8.5 18 8.5C24.4 8.5 29.5 12.7 29.5 18.5C29.5 24.3 24.4 28.5 18 28.5C15.9 28.5 13.9 28 12.2 27.2L6.8 29.6L8.2 24.2C7.1 22.6 6.5 20.6 6.5 18.5Z"
+        fill={body}
+      />
+      {/* Minimal expressive eyes */}
+      <circle cx="14.1" cy="18.2" r="2.1" fill={cut} />
+      <circle cx="21.9" cy="18.2" r="2.1" fill={cut} />
+      {/* Subtle warm smile */}
+      <path
+        d="M15 22.3C16.2 23.6 19.8 23.6 21 22.3"
+        stroke={cut}
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function GoogleMark({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
