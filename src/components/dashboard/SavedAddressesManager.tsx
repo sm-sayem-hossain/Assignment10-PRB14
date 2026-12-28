@@ -89,13 +89,13 @@ export function SavedAddressesManager() {
   };
 
   return (
-    <div className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 space-y-5">
+    <div className="rounded-[24px] bg-card p-6 sm:p-8 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold tracking-tight text-[#0D110D]">
+          <h3 className="text-lg font-semibold tracking-tight text-ink">
             Saved Delivery Addresses ({addresses.length}/{MAX_SAVED_ADDRESSES})
           </h3>
-          <p className="text-xs text-[#646B64] mt-0.5">
+          <p className="text-xs text-mute mt-0.5">
             Your default address auto-fills during checkout (Inside Dhaka {formatCurrency(60)} · Outside {formatCurrency(120)})
           </p>
         </div>
@@ -115,7 +115,7 @@ export function SavedAddressesManager() {
               setContactNumber(user.phone || "");
               setAdding(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#132A17] hover:bg-[#0D110D] text-[#FFFFFF] px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-green hover:bg-green-dark text-white px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
           >
             <Plus size={14} />
             <span>Add Address</span>
@@ -124,7 +124,7 @@ export function SavedAddressesManager() {
       </div>
 
       {addresses.length === 0 && !adding && (
-        <div className="rounded-2xl bg-[#F8F9F5] p-6 text-center text-xs text-[#646B64]">
+        <div className="rounded-2xl bg-bg p-6 text-center text-xs text-mute">
           No saved addresses yet. Add up to {MAX_SAVED_ADDRESSES} addresses so you never have to re-select your location at checkout.
         </div>
       )}
@@ -135,17 +135,17 @@ export function SavedAddressesManager() {
             <div
               key={addr.id}
               className={`rounded-2xl p-5 space-y-2.5 ${
-                addr.isDefault ? "bg-[#132A17] text-[#FFFFFF]" : "bg-[#F8F9F5] text-[#0D110D]"
+                addr.isDefault ? "bg-green text-white" : "bg-bg text-ink"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold">
-                  <MapPin size={13} className={addr.isDefault ? "text-[#C9DC73]" : "text-[#132A17]"} />
+                  <MapPin size={13} className="text-lime" />
                   {addr.label}
                 </span>
                 <span
                   className={`text-[10px] font-semibold ${
-                    addr.isDefault ? "text-[#C9DC73]" : "text-[#646B64]"
+                    addr.isDefault ? "text-lime" : "text-mute"
                   }`}
                 >
                   {addr.isDefault ? "Default" : getDeliveryZoneLabel(addr.district)}
@@ -156,7 +156,7 @@ export function SavedAddressesManager() {
               </p>
               <p
                 className={`text-xs leading-relaxed ${
-                  addr.isDefault ? "text-[#D2DED3]" : "text-[#646B64]"
+                  addr.isDefault ? "text-white/85" : "text-mute"
                 }`}
               >
                 {addr.streetAddress}, {addr.thana}, {addr.district}, {addr.division}
@@ -164,7 +164,7 @@ export function SavedAddressesManager() {
               <div className="flex items-center justify-between pt-2 text-[11px]">
                 <span
                   className={`font-mono-tabular font-semibold ${
-                    addr.isDefault ? "text-[#FFFFFF]" : "text-[#132A17]"
+                    addr.isDefault ? "text-white" : "text-lime"
                   }`}
                 >
                   {getDeliveryZoneLabel(addr.district)} · {formatCurrency(getDeliveryChargeByDistrict(addr.district))}
@@ -175,7 +175,7 @@ export function SavedAddressesManager() {
                       type="button"
                       disabled={saving}
                       onClick={() => void handleSetDefault(addr.id)}
-                      className="inline-flex items-center gap-1 font-semibold text-[#132A17] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 font-semibold text-lime hover:underline cursor-pointer"
                     >
                       <Check size={12} />
                       <span>Set Default</span>
@@ -186,7 +186,7 @@ export function SavedAddressesManager() {
                     disabled={saving}
                     onClick={() => void handleDelete(addr.id)}
                     className={`inline-flex items-center gap-1 font-semibold cursor-pointer ${
-                      addr.isDefault ? "text-[#F0C7C3] hover:text-[#FFFFFF]" : "text-[#8C4742] hover:underline"
+                      addr.isDefault ? "text-white/90 hover:text-white" : "text-[#f0707a] hover:underline"
                     }`}
                   >
                     <Trash2 size={12} />
@@ -200,7 +200,7 @@ export function SavedAddressesManager() {
       )}
 
       {adding && (
-        <form onSubmit={handleAdd} className="rounded-2xl bg-[#F8F9F5] p-5 space-y-4">
+        <form onSubmit={handleAdd} className="rounded-2xl bg-bg p-5 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             {LABELS.map((lbl) => (
               <button
@@ -209,8 +209,8 @@ export function SavedAddressesManager() {
                 onClick={() => setLabel(lbl)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                   label === lbl
-                    ? "bg-[#132A17] text-[#FFFFFF]"
-                    : "bg-[#FFFFFF] text-[#646B64] hover:text-[#0D110D]"
+                    ? "bg-green text-white"
+                    : "bg-card text-mute hover:text-ink"
                 }`}
               >
                 {lbl}
@@ -225,7 +225,7 @@ export function SavedAddressesManager() {
               value={recipientName}
               onChange={(e) => setRecipientName(e.target.value)}
               placeholder="Recipient name"
-              className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+              className="w-full rounded-2xl bg-card px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
             />
             <input
               type="tel"
@@ -233,11 +233,11 @@ export function SavedAddressesManager() {
               value={contactNumber}
               onChange={(e) => setContactNumber(e.target.value)}
               placeholder="Contact phone (01XXXXXXXXX)"
-              className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+              className="w-full rounded-2xl bg-card px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
             />
           </div>
 
-          <div className="rounded-2xl bg-[#FFFFFF] p-3">
+          <div className="rounded-2xl bg-card p-3">
             <BangladeshLocationPicker
               division={division}
               district={district}
@@ -256,21 +256,21 @@ export function SavedAddressesManager() {
             value={streetAddress}
             onChange={(e) => setStreetAddress(e.target.value)}
             placeholder="House, road, block, flat number..."
-            className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+            className="w-full rounded-2xl bg-card px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
           />
 
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="submit"
               disabled={saving}
-              className="rounded-full bg-[#132A17] hover:bg-[#0D110D] disabled:opacity-50 text-[#FFFFFF] px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer"
+              className="rounded-full bg-green hover:bg-green-dark disabled:opacity-50 text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer"
             >
               {saving ? "Saving..." : "Save Address"}
             </button>
             <button
               type="button"
               onClick={() => setAdding(false)}
-              className="rounded-full bg-[#FFFFFF] text-[#646B64] hover:text-[#0D110D] px-5 py-2.5 text-xs font-semibold cursor-pointer"
+              className="rounded-full bg-card text-mute hover:text-ink px-5 py-2.5 text-xs font-semibold cursor-pointer"
             >
               Cancel
             </button>
