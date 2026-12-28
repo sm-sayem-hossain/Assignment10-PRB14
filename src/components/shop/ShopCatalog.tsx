@@ -2,8 +2,10 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import {
+  ArrowRight,
   ArrowUpDown,
   Check,
   ChevronDown,
@@ -20,7 +22,16 @@ import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { formatCurrency } from "@/lib/utils";
+import {
+  MOTION_EASE,
+  PRESS_TAP,
+  Reveal,
+  RevealText,
+  StaggerItem,
+  useGridColumns,
+} from "@/components/shared/MotionPrimitives";
+import { useSmoothScrollTo } from "@/components/shared/SmoothScrollProvider";
+import { formatCurrency, getCategoryTintVar } from "@/lib/utils";
 import type { GroceryCategory } from "@/types";
 
 const CATEGORIES: ("All" | GroceryCategory)[] = [
@@ -65,6 +76,9 @@ function ShopCatalogInner({
 }) {
   const { products } = useStoreData();
   const { stores } = useAuth();
+  const lenis = useLenis();
+  const scrollTo = useSmoothScrollTo();
+  const prefersReduced = useReducedMotion();
 
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [selectedStore, setSelectedStore] = useState<string>(initialStore);
@@ -79,9 +93,10 @@ function ShopCatalogInner({
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
+  const responsiveCols = useGridColumns(2, 3, gridCols);
   const sortRef = useRef<HTMLDivElement>(null);
-  const topRef = useRef<HTMLDivElement>(null);
-  const itemsPerPage = 9;
+  const catalogRef = useRef<HTMLDivElement>(null);
+  const itemsPerPage = gridCols === 4 ? 12 : 9;
 
   useEffect(() => {
     const handleOpen = () => setMobileDrawerOpen(true);
@@ -147,7 +162,8 @@ function ShopCatalogInner({
         return false;
       }
       if (query) {
-        const hay = `${item.name} ${item.category} ${item.storeName} ${item.description} ${item.origin}`.toLowerCase();
+        const hay =
+          `${item.name} ${item.category} ${item.storeName} ${item.description} ${item.origin}`.toLowerCase();
         if (!hay.includes(query)) return false;
       }
       return true;
@@ -171,7 +187,15 @@ function ShopCatalogInner({
     }
 
     return sorted;
-  }, [products, selectedCategory, selectedStore, availabilityFilter, maxPrice, searchQuery, sortBy]);
+  }, [
+    products,
+    selectedCategory,
+    selectedStore,
+    availabilityFilter,
+    maxPrice,
+    searchQuery,
+    sortBy,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
   const safePage = Math.min(currentPage, totalPages);
@@ -179,20 +203,32 @@ function ShopCatalogInner({
   const paginatedProducts = useMemo(() => {
     const start = (safePage - 1) * itemsPerPage;
     return filteredProducts.slice(start, start + itemsPerPage);
-  }, [filteredProducts, safePage]);
+  }, [filteredProducts, safePage, itemsPerPage]);
+
+  useEffect(() => {
+    if (!lenis) return;
+    const id = requestAnimationFrame(() => lenis.resize());
+    return () => cancelAnimationFrame(id);
+  }, [lenis, paginatedProducts.length, selectedCategory, selectedStore, availabilityFilter, maxPrice, searchQuery, sortBy, safePage]);
 
   const goToPage = (page: number) => {
-    setCurrentPage(page);
-    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const clamped = Math.max(1, Math.min(totalPages, page));
+    setCurrentPage(clamped);
+    scrollTo(catalogRef.current, 16);
   };
 
+  const activeStoreName =
+    selectedStore === "All"
+      ? null
+      : stores.find((s) => s.id === selectedStore)?.name ?? null;
+
   const renderFilterSidebar = () => (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Search Box */}
       <div className="relative">
         <Search
           size={15}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-[#646B64]"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-mute"
         />
         <input
           type="text"
@@ -202,13 +238,13 @@ function ShopCatalogInner({
             setCurrentPage(1);
           }}
           placeholder="Search produce, pantry, store..."
-          className="w-full bg-[#FFFFFF] focus:bg-[#FFFFFF] rounded-2xl pl-11 pr-9 py-3 text-xs font-medium text-[#0D110D] placeholder:text-[#646B64] focus:outline-none focus:shadow-[0_8px_24px_-12px_rgba(20,25,21,0.16)] transition-all"
+          className="w-full bg-card rounded-full pl-11 pr-9 py-3 text-xs font-medium text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/40 transition-all"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#646B64] hover:text-[#0D110D] cursor-pointer"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-mute hover:text-ink cursor-pointer"
             aria-label="Clear search"
           >
             <X size={14} />
@@ -217,8 +253,8 @@ function ShopCatalogInner({
       </div>
 
       {/* Category Filter */}
-      <div className="rounded-3xl bg-[#FFFFFF]/75 p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#646B64] block mb-3 px-2">
+      <div className="rounded-[22px] bg-card p-4">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute block mb-3 px-2">
           Aisles & Categories
         </span>
         <div className="space-y-1">
@@ -237,16 +273,16 @@ function ShopCatalogInner({
                   setSelectedCategory(category);
                   setCurrentPage(1);
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#132A17] text-[#FFFFFF] font-bold"
-                    : "text-[#3F463F] hover:bg-[#FFFFFF]/70 font-medium"
+                    ? "bg-green text-white font-bold"
+                    : "text-ink/85 hover:bg-bg font-medium"
                 }`}
               >
                 <span>{category}</span>
                 <span
                   className={`font-mono-tabular text-[11px] ${
-                    active ? "text-[#D2DED3]" : "text-[#646B64]"
+                    active ? "text-lime" : "text-mute"
                   }`}
                 >
                   {count}
@@ -258,8 +294,8 @@ function ShopCatalogInner({
       </div>
 
       {/* Store Filter */}
-      <div className="rounded-3xl bg-[#FFFFFF]/75 p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#646B64] block mb-3 px-2">
+      <div className="rounded-[22px] bg-card p-4">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute block mb-3 px-2">
           Partner Grocers
         </span>
         <div className="space-y-1">
@@ -269,10 +305,10 @@ function ShopCatalogInner({
               setSelectedStore("All");
               setCurrentPage(1);
             }}
-            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
+            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
               selectedStore === "All"
-                ? "bg-[#0D110D] text-[#FFFFFF] font-bold"
-                : "text-[#3F463F] hover:bg-[#FFFFFF]/70 font-medium"
+                ? "bg-green text-white font-bold"
+                : "text-ink/85 hover:bg-bg font-medium"
             }`}
           >
             <span>All Partner Stores</span>
@@ -287,10 +323,10 @@ function ShopCatalogInner({
                   setSelectedStore(store.id);
                   setCurrentPage(1);
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#0D110D] text-[#FFFFFF] font-bold"
-                    : "text-[#3F463F] hover:bg-[#FFFFFF]/70 font-medium"
+                    ? "bg-green text-white font-bold"
+                    : "text-ink/85 hover:bg-bg font-medium"
                 }`}
               >
                 <span className="truncate">{store.name}</span>
@@ -301,8 +337,8 @@ function ShopCatalogInner({
       </div>
 
       {/* Dietary & Stock Quick Filter */}
-      <div className="rounded-3xl bg-[#FFFFFF]/75 p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#646B64] block mb-3 px-2">
+      <div className="rounded-[22px] bg-card p-4">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute block mb-3 px-2">
           Preference & Availability
         </span>
         <div className="grid grid-cols-2 gap-1.5">
@@ -321,10 +357,10 @@ function ShopCatalogInner({
                   setAvailabilityFilter(opt.id as typeof availabilityFilter);
                   setCurrentPage(1);
                 }}
-                className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#132A17] text-[#FFFFFF]"
-                    : "bg-[#FFFFFF]/75 text-[#3F463F] hover:bg-[#FFFFFF]"
+                    ? "bg-green text-white"
+                    : "bg-bg text-ink/85 hover:bg-sky/40"
                 }`}
               >
                 {opt.label}
@@ -335,12 +371,12 @@ function ShopCatalogInner({
       </div>
 
       {/* Price Ceiling Slider */}
-      <div className="rounded-3xl bg-[#FFFFFF]/75 p-4">
+      <div className="rounded-[22px] bg-card p-4">
         <div className="flex items-center justify-between mb-3 px-1">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#646B64]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute">
             Max Price
           </span>
-          <span className="font-mono-tabular text-xs font-bold text-[#0D110D]">
+          <span className="font-mono-tabular text-xs font-bold text-lime">
             {formatCurrency(maxPrice)}
           </span>
         </div>
@@ -357,43 +393,122 @@ function ShopCatalogInner({
           className="w-full gb-range"
           aria-label="Filter maximum price"
         />
-        <div className="flex justify-between text-[10px] text-[#646B64] mt-1.5 font-mono-tabular">
+        <div className="flex justify-between text-[10px] text-mute mt-1.5 font-mono-tabular">
           <span>৳150</span>
           <span>৳1,600</span>
         </div>
       </div>
 
       {activeFiltersCount > 0 && (
-        <button
+        <motion.button
+          whileTap={prefersReduced ? undefined : PRESS_TAP}
           type="button"
           onClick={resetFilters}
-          className="w-full py-2.5 px-4 rounded-full bg-[#0D110D] text-[#FFFFFF] text-xs font-semibold hover:bg-[#132A17] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-full bg-green hover:bg-green-dark text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <RotateCcw size={13} />
           <span>Reset Filters ({activeFiltersCount})</span>
-        </button>
+        </motion.button>
       )}
     </div>
   );
 
   return (
-    <section
-      ref={topRef}
-      className="w-full max-w-[1400px] mx-auto px-5 md:px-12 pt-6 sm:pt-10 pb-16 scroll-mt-24"
-    >
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
-        <div>
-          <span className="text-[11px] font-bold tracking-[0.24em] uppercase text-[#646B64] block mb-2">
-            Marketplace Catalogue
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#0D110D]">
-            Shop Fresh Groceries
-          </h1>
+    <section className="w-full max-w-[1320px] mx-auto px-5 md:px-10 pt-4 sm:pt-6 pb-16">
+      {/* Taza Bazar Dark-Mode Sky-to-Card Banner */}
+      <div className="rounded-[26px] bg-banner-gradient px-7 py-10 sm:px-12 sm:py-12 mb-8 sm:mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-center">
+          <Reveal exitOnScroll={false}>
+            <div
+              className="text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.18] select-none"
+              aria-hidden="true"
+            >
+              🥦🥕🍅🥑
+              <br />
+              🍎🥐🥛🐟
+            </div>
+          </Reveal>
+
+          <div className="flex flex-col items-center">
+            <RevealText
+              as="h1"
+              text={
+                activeStoreName
+                  ? activeStoreName
+                  : selectedCategory !== "All"
+                  ? selectedCategory
+                  : "Shop Fresh Groceries"
+              }
+              trigger="mount"
+              exitOnScroll={false}
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-ink leading-[1.12]"
+              paragraph={`Browse ${products.length} farm-fresh items across ${stores.filter((s) => s.isActive).length} active partner stores — delivered chilled to your kitchen.`}
+              paragraphClassName="text-sm sm:text-base text-mute max-w-md leading-relaxed mt-3 mb-6"
+            />
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <motion.button
+                whileTap={prefersReduced ? undefined : PRESS_TAP}
+                type="button"
+                onClick={() => {
+                  setAvailabilityFilter("offers");
+                  setCurrentPage(1);
+                  scrollTo(catalogRef.current, 16);
+                }}
+                className="inline-flex items-center gap-2 rounded-full bg-green hover:bg-green-dark text-white px-6 py-2.5 text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <span>See today&apos;s offers</span>
+                <ArrowRight size={15} />
+              </motion.button>
+              {activeFiltersCount > 0 && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-card text-ink hover:text-lime px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <RotateCcw size={13} />
+                  <span>Clear filters</span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
-        <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
-          Browse {products.length} curated items across produce, grass-fed dairy, artisan pantry staples, and fresh bakery drops.
-        </p>
+      </div>
+
+      {/* Quick Tinted Category Pills */}
+      <div
+        ref={catalogRef}
+        className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 scroll-mt-24"
+      >
+        {CATEGORIES.map((category) => {
+          const active = selectedCategory === category;
+          const tintVar =
+            category === "All" ? "var(--green)" : getCategoryTintVar(category);
+          return (
+            <motion.button
+              whileTap={prefersReduced ? undefined : PRESS_TAP}
+              key={category}
+              type="button"
+              onClick={() => {
+                setSelectedCategory(category);
+                setCurrentPage(1);
+              }}
+              style={
+                !active && category !== "All"
+                  ? ({ "--cat-tint": tintVar } as React.CSSProperties)
+                  : undefined
+              }
+              className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                active
+                  ? "bg-green text-white"
+                  : category === "All"
+                  ? "bg-card text-ink hover:bg-sky/40"
+                  : "category-tint text-ink hover:brightness-110"
+              }`}
+            >
+              {category}
+            </motion.button>
+          );
+        })}
       </div>
 
       {/* Mobile Filter Drawer */}
@@ -405,24 +520,24 @@ function ShopCatalogInner({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileDrawerOpen(false)}
-              className="fixed inset-0 bg-[#0D110D]/50 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             />
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-[320px] max-w-[88vw] h-full bg-[#FFFFFF] p-5 overflow-y-auto z-10 flex flex-col justify-between shadow-2xl"
+              transition={{ duration: 0.3, ease: MOTION_EASE }}
+              className="relative w-[320px] max-w-[88vw] h-full bg-bg p-5 overflow-y-auto z-10 flex flex-col justify-between shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0D110D]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
                     Filters & Aisles
                   </span>
                   <button
                     type="button"
                     onClick={() => setMobileDrawerOpen(false)}
-                    className="w-8 h-8 rounded-full bg-[#FFFFFF] flex items-center justify-center"
+                    className="w-8 h-8 rounded-full bg-card text-ink flex items-center justify-center cursor-pointer"
                     aria-label="Close filters"
                   >
                     <X size={15} />
@@ -433,7 +548,7 @@ function ShopCatalogInner({
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
-                className="w-full py-3 mt-6 rounded-full bg-[#132A17] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider"
+                className="w-full py-3 mt-6 rounded-full bg-green hover:bg-green-dark text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
               >
                 Show {filteredProducts.length} Items
               </button>
@@ -442,7 +557,7 @@ function ShopCatalogInner({
         )}
       </AnimatePresence>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block lg:col-span-3 lg:sticky lg:top-24">
           {renderFilterSidebar()}
@@ -451,24 +566,31 @@ function ShopCatalogInner({
         {/* Product Catalog Main */}
         <div className="lg:col-span-9">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-2">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
-                className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFFFF] text-xs font-bold text-[#0D110D]"
+                className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card text-xs font-bold text-ink cursor-pointer"
               >
                 <SlidersHorizontal size={14} />
-                <span>Filters{activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ""}</span>
+                <span>
+                  Filters{activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ""}
+                </span>
               </button>
 
-              <p className="text-xs font-semibold text-[#646B64]">
+              <p className="text-xs font-medium text-mute">
                 Showing{" "}
-                <span className="text-[#0D110D] font-bold">
-                  {filteredProducts.length === 0 ? 0 : (safePage - 1) * itemsPerPage + 1}–
-                  {Math.min(safePage * itemsPerPage, filteredProducts.length)}
+                <span className="text-ink font-semibold font-mono-tabular">
+                  {filteredProducts.length === 0
+                    ? 0
+                    : (safePage - 1) * itemsPerPage + 1}
+                  –{Math.min(safePage * itemsPerPage, filteredProducts.length)}
                 </span>{" "}
-                of <span className="text-[#0D110D] font-bold">{filteredProducts.length}</span>{" "}
+                of{" "}
+                <span className="text-ink font-semibold font-mono-tabular">
+                  {filteredProducts.length}
+                </span>{" "}
                 items
               </p>
             </div>
@@ -479,9 +601,9 @@ function ShopCatalogInner({
                 <button
                   type="button"
                   onClick={() => setIsSortOpen((v) => !v)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#F2F3EF] text-xs font-semibold text-[#0D110D] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-card hover:bg-sky/40 text-xs font-semibold text-ink transition-colors cursor-pointer"
                 >
-                  <ArrowUpDown size={13} className="text-[#132A17]" />
+                  <ArrowUpDown size={13} className="text-lime" />
                   <span>{SORT_OPTIONS.find((s) => s.id === sortBy)?.label}</span>
                   <ChevronDown
                     size={13}
@@ -496,7 +618,7 @@ function ShopCatalogInner({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.96 }}
                       transition={{ duration: 0.16 }}
-                      className="absolute right-0 top-full mt-2 w-52 bg-[#FFFFFF] rounded-2xl p-1.5 shadow-[0_20px_45px_-12px_rgba(20,25,21,0.2)] z-40"
+                      className="absolute right-0 top-full mt-2 w-52 bg-card rounded-2xl p-1.5 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.45)] z-40"
                     >
                       {SORT_OPTIONS.map((opt) => {
                         const selected = sortBy === opt.id;
@@ -510,8 +632,8 @@ function ShopCatalogInner({
                             }}
                             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                               selected
-                                ? "bg-[#0D110D] text-[#FFFFFF] font-semibold"
-                                : "text-[#3F463F] hover:bg-[#FFFFFF]"
+                                ? "bg-green text-white font-semibold"
+                                : "text-ink/85 hover:bg-bg"
                             }`}
                           >
                             <span>{opt.label}</span>
@@ -525,27 +647,33 @@ function ShopCatalogInner({
               </div>
 
               {/* Grid Switcher */}
-              <div className="hidden md:flex items-center gap-1 bg-[#FFFFFF] rounded-full p-1">
+              <div className="hidden md:flex items-center gap-1 bg-card rounded-full p-1">
                 <button
                   type="button"
-                  onClick={() => setGridCols(3)}
+                  onClick={() => {
+                    setGridCols(3);
+                    setCurrentPage(1);
+                  }}
                   aria-label="3 column grid"
                   className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                     gridCols === 3
-                      ? "bg-[#0D110D] text-[#FFFFFF]"
-                      : "text-[#646B64] hover:text-[#0D110D]"
+                      ? "bg-green text-white"
+                      : "text-mute hover:text-ink"
                   }`}
                 >
                   <Grid3X3 size={14} />
                 </button>
                 <button
                   type="button"
-                  onClick={() => setGridCols(4)}
+                  onClick={() => {
+                    setGridCols(4);
+                    setCurrentPage(1);
+                  }}
                   aria-label="4 column grid"
                   className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                     gridCols === 4
-                      ? "bg-[#0D110D] text-[#FFFFFF]"
-                      : "text-[#646B64] hover:text-[#0D110D]"
+                      ? "bg-green text-white"
+                      : "text-mute hover:text-ink"
                   }`}
                 >
                   <LayoutGrid size={14} />
@@ -566,63 +694,89 @@ function ShopCatalogInner({
           ) : (
             <>
               <div
+                key={`${selectedCategory}-${selectedStore}-${availabilityFilter}-${sortBy}-${searchQuery}-${maxPrice}-${safePage}-${gridCols}`}
                 className={`grid gap-3.5 sm:gap-5 ${
                   gridCols === 3
                     ? "grid-cols-2 md:grid-cols-3"
                     : "grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
                 }`}
               >
-                {paginatedProducts.map((product) => (
-                  <ProductCard
+                {paginatedProducts.map((product, index) => (
+                  <StaggerItem
                     key={product.id}
-                    product={product}
-                    tone="light"
-                    showViewDetails
-                  />
+                    index={index}
+                    columns={responsiveCols}
+                    className="h-full"
+                  >
+                    <ProductCard product={product} tone="light" showViewDetails />
+                  </StaggerItem>
                 ))}
               </div>
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 pt-12">
-                  <button
+                <div className="flex flex-wrap items-center justify-center gap-1.5 pt-12">
+                  <motion.button
+                    whileTap={prefersReduced ? undefined : PRESS_TAP}
                     type="button"
                     disabled={safePage === 1}
                     onClick={() => goToPage(safePage - 1)}
                     aria-label="Previous page"
-                    className="w-10 h-10 rounded-full bg-[#FFFFFF] hover:bg-[#F2F3EF] disabled:opacity-40 flex items-center justify-center text-[#0D110D] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-10 h-10 rounded-full bg-card hover:bg-green hover:text-white disabled:opacity-40 flex items-center justify-center text-ink transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronLeft size={16} />
-                  </button>
+                  </motion.button>
 
-                  {Array.from({ length: totalPages }).map((_, idx) => {
-                    const page = idx + 1;
-                    const active = safePage === page;
-                    return (
-                      <button
-                        key={page}
-                        type="button"
-                        onClick={() => goToPage(page)}
-                        className={`w-10 h-10 rounded-full font-mono-tabular text-xs font-bold transition-colors cursor-pointer ${
-                          active
-                            ? "bg-[#132A17] text-[#FFFFFF]"
-                            : "bg-[#FFFFFF] text-[#3F463F] hover:bg-[#F2F3EF]"
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    );
-                  })}
+                  {Array.from({ length: totalPages })
+                    .map((_, idx) => idx + 1)
+                    .filter(
+                      (page) =>
+                        page === 1 ||
+                        page === totalPages ||
+                        Math.abs(page - safePage) <= 1
+                    )
+                    .reduce<Array<number | "ellipsis">>((acc, page, idx, arr) => {
+                      if (idx > 0 && page - arr[idx - 1] > 1) {
+                        acc.push("ellipsis");
+                      }
+                      acc.push(page);
+                      return acc;
+                    }, [])
+                    .map((entry, idx) =>
+                      entry === "ellipsis" ? (
+                        <span
+                          key={`ellipsis-${idx}`}
+                          className="px-2 text-xs text-mute"
+                        >
+                          ...
+                        </span>
+                      ) : (
+                        <motion.button
+                          whileTap={prefersReduced ? undefined : PRESS_TAP}
+                          key={entry}
+                          type="button"
+                          onClick={() => goToPage(entry)}
+                          className={`w-10 h-10 rounded-full font-mono-tabular text-xs font-bold transition-colors cursor-pointer ${
+                            safePage === entry
+                              ? "bg-green text-white"
+                              : "bg-card text-mute hover:text-ink"
+                          }`}
+                        >
+                          {entry}
+                        </motion.button>
+                      )
+                    )}
 
-                  <button
+                  <motion.button
+                    whileTap={prefersReduced ? undefined : PRESS_TAP}
                     type="button"
                     disabled={safePage === totalPages}
                     onClick={() => goToPage(safePage + 1)}
                     aria-label="Next page"
-                    className="w-10 h-10 rounded-full bg-[#FFFFFF] hover:bg-[#F2F3EF] disabled:opacity-40 flex items-center justify-center text-[#0D110D] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-10 h-10 rounded-full bg-card hover:bg-green hover:text-white disabled:opacity-40 flex items-center justify-center text-ink transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronRight size={16} />
-                  </button>
+                  </motion.button>
                 </div>
               )}
             </>

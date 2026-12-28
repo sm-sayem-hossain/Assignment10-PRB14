@@ -6,12 +6,12 @@ import { ProductGridSkeleton } from "@/components/shared/SkeletonLoaders";
 
 export default function ShopPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9F5] text-[#0D110D]">
+    <div className="min-h-screen flex flex-col bg-bg text-ink">
       <Navbar />
       <main className="flex-1">
         <Suspense
           fallback={
-            <div className="w-full max-w-[1400px] mx-auto px-5 md:px-12 py-12">
+            <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-12">
               <ProductGridSkeleton count={6} />
             </div>
           }
