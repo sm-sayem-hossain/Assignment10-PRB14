@@ -87,7 +87,6 @@ function useViewportReveal(
 
   useEffect(() => {
     if (trigger === "mount") {
-      setIsVisible(true);
       return;
     }
 
@@ -151,7 +150,7 @@ function useViewportReveal(
     };
   }, [ref, trigger]);
 
-  return isVisible;
+  return trigger === "mount" ? true : isVisible;
 }
 
 /**
@@ -557,7 +556,6 @@ export function AnimatedCounter({
 
   useEffect(() => {
     if (prefersReduced) {
-      setDisplay(value);
       return;
     }
     const controls = animate(motionValue, value, {
