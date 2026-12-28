@@ -14,6 +14,7 @@ import {
 import { useStoreData } from "@/context/StoreDataContext";
 import { useCart } from "@/context/CartContext";
 import { AssistantAvatarMark } from "@/components/shared/Illustrations";
+import { ChatMarkdown } from "@/components/shared/ChatMarkdown";
 import { formatCurrency } from "@/lib/utils";
 import type { GroceryProduct } from "@/types";
 
@@ -451,7 +452,11 @@ export function AIAssistant() {
                     </button>
                   )}
 
-                  <span className="whitespace-pre-wrap break-words">{msg.text}</span>
+                  {isUser ? (
+                    <span className="whitespace-pre-wrap break-words">{msg.text}</span>
+                  ) : (
+                    <ChatMarkdown content={msg.text} />
+                  )}
                 </motion.div>
 
                 {/* Live Product Suggestion Cards */}
