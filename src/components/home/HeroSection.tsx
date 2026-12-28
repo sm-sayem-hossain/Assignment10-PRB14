@@ -68,7 +68,7 @@ export function HeroSection() {
   // Light parallax on hero backdrop image & giant background wordmark
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
   const bgParallaxScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.15]);
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -18]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, 14]);
 
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -107,17 +107,6 @@ export function HeroSection() {
         ref={heroWrapperRef}
         className="relative overflow-hidden rounded-[28px] bg-hero-gradient px-6 sm:px-10 lg:px-14 pt-10 sm:pt-14 pb-8 sm:pb-12 shadow-[0_24px_60px_-28px_rgba(15,84,52,0.4)]"
       >
-        {/* Huge "GreenBasket" background display word tucked cleanly along the bottom band */}
-        <motion.div
-          style={prefersReduced ? undefined : { y: wordmarkY }}
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-0 bottom-[-0.14em] flex justify-center z-0 overflow-hidden"
-        >
-          <span className="text-[16vw] sm:text-[13.5vw] lg:text-[12rem] font-bold tracking-[-0.05em] leading-[0.82] text-hero-pale-ink/[0.08] whitespace-nowrap">
-            GreenBasket
-          </span>
-        </motion.div>
-
         <div className="relative z-10">
           {/* Upper Dark Emerald Zone: Headline (--lime), White Subtitle, CTAs & Visuals */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -362,6 +351,17 @@ export function HeroSection() {
             </div>
           </motion.div>
         </div>
+
+        {/* Dedicated bottom brand wordmark row — zero overlap with any text or stats */}
+        <motion.div
+          style={prefersReduced ? undefined : { y: wordmarkY }}
+          aria-hidden="true"
+          className="pointer-events-none select-none relative z-0 -mx-6 sm:-mx-10 lg:-mx-14 -mb-8 sm:-mb-12 mt-4 sm:mt-6 flex justify-center overflow-hidden"
+        >
+          <span className="text-[15.5vw] sm:text-[13vw] lg:text-[11.5rem] font-bold tracking-[-0.05em] leading-[0.76] text-hero-pale-ink/[0.10] whitespace-nowrap translate-y-[10%]">
+            GreenBasket
+          </span>
+        </motion.div>
       </div>
     </section>
   );
