@@ -196,3 +196,115 @@ export function ErrorHarvestIllustration({ className = "w-44 h-44" }: { classNam
     </svg>
   );
 }
+
+export function FreshnessTrustIllustration({
+  className = "w-44 h-36",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 220 150" fill="none" className={className} aria-hidden="true">
+      {/* Soft botanical halo */}
+      <ellipse cx="110" cy="78" rx="82" ry="52" fill="#14653f" fillOpacity="0.28" />
+      <circle cx="110" cy="76" r="46" fill="#0c1812" fillOpacity="0.65" stroke="#b8f26a" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 5" />
+
+      {/* Left floating cold-chain snowflake badge */}
+      <circle cx="48" cy="54" r="18" fill="#15261d" stroke="#4bb8e8" strokeWidth="1.8" />
+      <path d="M48 44V64M39 49L57 59M57 49L39 59" stroke="#4bb8e8" strokeWidth="2" strokeLinecap="round" />
+
+      {/* Right floating verified shield badge */}
+      <path
+        d="M172 40L188 46V61C188 71.5 181 79 172 82.5C163 79 156 71.5 156 61V46L172 40Z"
+        fill="#15261d"
+        stroke="#b8f26a"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M165 60.5L170 65.5L179.5 55.5" stroke="#b8f26a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Center Fresh Produce Basket */}
+      <path
+        d="M84 74C84 55 95 45 110 45C125 45 136 55 136 74"
+        stroke="#b8f26a"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+      />
+      {/* Sprouting leaf on handle */}
+      <path
+        d="M110 48C113 33 125 27 137 31C134 44 123 51 110 48Z"
+        fill="#5cc46a"
+      />
+      <path
+        d="M110 48C106 36 96 31 87 34C89 45 99 50 110 48Z"
+        fill="#b8f26a"
+      />
+      {/* Basket bowl */}
+      <path
+        d="M68 74H152L143 114C141.5 120.5 136 125 129.5 125H90.5C84 125 78.5 120.5 77 114L68 74Z"
+        fill="#14653f"
+        stroke="#b8f26a"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <path d="M92 92C102 101 118 101 128 92" stroke="#eaf5ee" strokeWidth="3" strokeLinecap="round" />
+
+      {/* Sparkle dots */}
+      <circle cx="64" cy="108" r="3.5" fill="#f2b632" />
+      <circle cx="158" cy="104" r="4" fill="#5cc46a" />
+      <circle cx="148" cy="34" r="2.5" fill="#eaf5ee" fillOpacity="0.6" />
+      <circle cx="72" cy="34" r="2.5" fill="#b8f26a" fillOpacity="0.7" />
+    </svg>
+  );
+}
+
+export function SpecialOffersIllustration({
+  className = "w-44 h-36",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 220 150" fill="none" className={className} aria-hidden="true">
+      {/* Soft warm-botanical halo */}
+      <ellipse cx="110" cy="78" rx="82" ry="52" fill="#b92f5c" fillOpacity="0.22" />
+      <ellipse cx="118" cy="76" rx="52" ry="44" fill="#b56a00" fillOpacity="0.18" />
+
+      {/* Tilted back coupon card */}
+      <rect
+        x="52"
+        y="42"
+        width="96"
+        height="64"
+        rx="14"
+        transform="rotate(-11 52 42)"
+        fill="#b56a00"
+        stroke="#f2b632"
+        strokeWidth="1.8"
+      />
+
+      {/* Front price tag card */}
+      <path
+        d="M78 44H148C156 44 162 50 162 58V94C162 102 156 108 148 108H78L56 76L78 44Z"
+        fill="#14653f"
+        stroke="#b8f26a"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      {/* Tag punch hole */}
+      <circle cx="76" cy="76" r="6" fill="#0c1812" stroke="#b8f26a" strokeWidth="2" />
+
+      {/* Bold % emblem */}
+      <circle cx="106" cy="66" r="7" stroke="#b8f26a" strokeWidth="3.2" />
+      <circle cx="132" cy="86" r="7" stroke="#eaf5ee" strokeWidth="3.2" />
+      <path d="M133 60L105 92" stroke="#f2b632" strokeWidth="3.8" strokeLinecap="round" />
+
+      {/* Floating star burst */}
+      <path
+        d="M172 34L175.2 42.8L184 46L175.2 49.2L172 58L168.8 49.2L160 46L168.8 42.8L172 34Z"
+        fill="#b8f26a"
+      />
+      <circle cx="176" cy="108" r="5" fill="#f0707a" />
+      <circle cx="44" cy="102" r="4" fill="#f2b632" />
+      <circle cx="152" cy="28" r="2.5" fill="#eaf5ee" fillOpacity="0.65" />
+    </svg>
+  );
+}
