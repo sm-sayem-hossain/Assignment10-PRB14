@@ -72,16 +72,38 @@ export function AIAssistant() {
       ? QUICK_PROMPTS_BY_ROLE.manager
       : QUICK_PROMPTS_BY_ROLE.customer;
 
+  const sessionKey = user
+    ? `${user.role}:${user.email || user.id}`
+    : "guest";
+
+  const getWelcomeMessage = (role?: string): ChatMessage => {
+    if (role === "admin") {
+      return {
+        id: "welcome",
+        role: "assistant",
+        text: "Welcome back, Admin. Ask me for platform revenue, order metrics, store health, or subscriber counts.",
+      };
+    }
+    if (role === "manager") {
+      return {
+        id: "welcome",
+        role: "assistant",
+        text: "Welcome back, Store Manager. Ask me about your store inventory, low-stock alerts, or pending orders.",
+      };
+    }
+    return {
+      id: "welcome",
+      role: "assistant",
+      text: "Hello. I am the GreenBasket Grocery Assistant. Ask me for weekly pantry lists, meal ingredients, brand comparisons, or in-stock alternatives.",
+    };
+  };
+
   const [open, setOpen] = useState(false);
   const [showGreeting, setShowGreeting] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "welcome",
-      role: "assistant",
-      text: "Hello. I am the GreenBasket Grocery Assistant. Ask me for weekly pantry lists, meal ingredients, brand comparisons, or in-stock alternatives.",
-    },
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [
+    getWelcomeMessage(user?.role),
   ]);
 
   // Telegram-style Reply state
@@ -96,6 +118,28 @@ export function AIAssistant() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const ctxMenuRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const prevSessionKeyRef = useRef<string>(sessionKey);
+  const currentSessionKeyRef = useRef<string>(sessionKey);
+
+  // Strictly isolate chat history when logging out or switching accounts
+  useEffect(() => {
+    currentSessionKeyRef.current = sessionKey;
+    if (prevSessionKeyRef.current === sessionKey) return;
+    prevSessionKeyRef.current = sessionKey;
+
+    abortRef.current?.abort();
+    abortRef.current = null;
+
+    setMessages([getWelcomeMessage(user?.role)]);
+    setInput("");
+    setReplyTarget(null);
+    setContextMenu(null);
+    setHighlightedId(null);
+    setLoading(false);
+    setShowGreeting(false);
+    setOpen(false);
+  }, [sessionKey, user?.role]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -262,6 +306,11 @@ export function AIAssistant() {
     setLoading(true);
     scrollToBottom();
 
+    const requestSessionKey = currentSessionKeyRef.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     try {
       const historyPayload = messages.slice(-4).map((m) => ({
         role: m.role,
@@ -275,6 +324,7 @@ export function AIAssistant() {
       const res = await fetch(`${API_BASE}/api/ai/chat`, {
         method: "POST",
         headers,
+        signal: controller.signal,
         body: JSON.stringify({
           message: contextualMessage,
           history: historyPayload,
@@ -289,6 +339,8 @@ export function AIAssistant() {
         meta?: { model?: string; label?: string; switchedFrom?: string };
       };
 
+      if (currentSessionKeyRef.current !== requestSessionKey) return;
+
       setMessages((prev) => [
         ...prev,
         {
@@ -298,7 +350,13 @@ export function AIAssistant() {
           suggestions: Array.isArray(data.suggestions) ? data.suggestions : [],
         },
       ]);
-    } catch {
+    } catch (err) {
+      if (
+        (err instanceof DOMException && err.name === "AbortError") ||
+        currentSessionKeyRef.current !== requestSessionKey
+      ) {
+        return;
+      }
       const reply = buildSmartReply(query);
       setMessages((prev) => [
         ...prev,
@@ -310,8 +368,10 @@ export function AIAssistant() {
         },
       ]);
     } finally {
-      setLoading(false);
-      scrollToBottom();
+      if (currentSessionKeyRef.current === requestSessionKey) {
+        setLoading(false);
+        scrollToBottom();
+      }
     }
   };
 
