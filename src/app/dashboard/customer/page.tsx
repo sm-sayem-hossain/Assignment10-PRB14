@@ -10,6 +10,8 @@ import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { formatCurrency } from "@/lib/utils";
 
+const STAT_TINTS = ["#5cc46a", "#f2b632", "#4bb8e8", "#f0707a"] as const;
+
 export default function CustomerOverviewPage() {
   const { user } = useAuth();
   const { orders } = useStoreData();
@@ -61,24 +63,29 @@ export default function CustomerOverviewPage() {
       title={`Welcome, ${user?.name.split(" ")[0] || "Shopper"}`}
       subtitle="Track recent grocery orders, active deliveries, and weekly pantry spending"
     >
-      <div className="space-y-8">
+      <div className="space-y-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {stats.map((stat) => {
+          {stats.map((stat, idx) => {
             const Icon = stat.icon;
+            const tint = STAT_TINTS[idx % STAT_TINTS.length];
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                style={{ "--cat-tint": tint } as React.CSSProperties}
+                className="category-tint rounded-[22px] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#646B64]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink/80">
                     {stat.label}
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#132A17] flex items-center justify-center">
+                  <div
+                    style={{ backgroundColor: tint }}
+                    className="w-8 h-8 rounded-xl text-[#0c1812] flex items-center justify-center shrink-0"
+                  >
                     <Icon size={15} />
                   </div>
                 </div>
-                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-[#0D110D]">
+                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-ink">
                   {stat.value}
                 </span>
               </div>
@@ -95,14 +102,14 @@ export default function CustomerOverviewPage() {
             />
           </div>
 
-          <div className="lg:col-span-6 rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-7 space-y-4">
+          <div className="lg:col-span-6 rounded-[24px] bg-card p-6 sm:p-7 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#0D110D]">
+              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-ink">
                 Recent Orders
               </h3>
               <Link
                 href="/dashboard/customer/orders"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#132A17] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-bold text-lime hover:underline"
               >
                 <span>View All</span>
                 <ArrowRight size={13} />
@@ -122,21 +129,21 @@ export default function CustomerOverviewPage() {
                 {myOrders.slice(0, 4).map((order) => (
                   <div
                     key={order.id}
-                    className="rounded-2xl bg-[#FFFFFF] p-4 flex items-center justify-between gap-3"
+                    className="rounded-2xl bg-bg p-4 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="font-mono-tabular text-xs font-semibold text-[#0D110D]">
+                      <p className="font-mono-tabular text-xs font-semibold text-ink">
                         {order.orderNumber}
                       </p>
-                      <p className="text-xs text-[#646B64] truncate mt-0.5">
+                      <p className="text-xs text-mute truncate mt-0.5">
                         {order.storeName} · {order.items.length} items
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono-tabular text-sm font-semibold text-[#0D110D]">
+                      <p className="font-mono-tabular text-sm font-semibold text-ink">
                         {formatCurrency(order.totalAmount)}
                       </p>
-                      <p className="text-[11px] font-semibold text-[#132A17]">
+                      <p className="text-[11px] font-semibold text-lime">
                         {order.orderStatus}
                       </p>
                     </div>

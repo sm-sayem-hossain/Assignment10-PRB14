@@ -47,7 +47,7 @@ export default function CustomerOrdersPage() {
           actionHref="/shop"
         />
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {myOrders.map((order) => {
             const stepIdx = TRACKING_STEPS.indexOf(order.orderStatus);
             const isCancelled = order.orderStatus === "Cancel";
@@ -57,22 +57,22 @@ export default function CustomerOrdersPage() {
             return (
               <div
                 key={order.id}
-                className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-7 space-y-5"
+                className="rounded-[24px] bg-card p-6 sm:p-7 space-y-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="font-mono-tabular font-semibold text-[#0D110D]">
+                      <span className="font-mono-tabular font-semibold text-ink">
                         {order.orderNumber}
                       </span>
-                      <span className="text-[#646B64]">
+                      <span className="text-mute">
                         {new Date(order.createdAt).toLocaleDateString()}
                       </span>
-                      <span className="text-[#646B64]">
+                      <span className="text-mute">
                         {order.storeName}
                       </span>
                     </div>
-                    <p className="text-xs text-[#3F463F] mt-2">
+                    <p className="text-xs text-ink/80 mt-2">
                       {order.items
                         .map((i) => `${i.quantity}× ${i.name}`)
                         .join(" · ")}
@@ -81,10 +81,10 @@ export default function CustomerOrdersPage() {
 
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="font-mono-tabular text-lg font-semibold text-[#0D110D]">
+                      <p className="font-mono-tabular text-lg font-semibold text-ink">
                         {formatCurrency(order.totalAmount)}
                       </p>
-                      <p className="text-[11px] font-semibold text-[#646B64]">
+                      <p className="text-[11px] font-semibold text-mute">
                         {order.paymentStatus} · {order.paymentMethod}
                       </p>
                     </div>
@@ -95,7 +95,7 @@ export default function CustomerOrdersPage() {
                         onClick={() =>
                           handleCancelOrder(order.id, order.orderNumber)
                         }
-                        className="px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#F7EFEF] text-xs font-bold text-[#8C4742] transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-full bg-bg hover:bg-[#f0707a]/20 text-xs font-bold text-[#f0707a] transition-colors cursor-pointer"
                       >
                         Cancel Order
                       </button>
@@ -105,16 +105,16 @@ export default function CustomerOrdersPage() {
 
                 {/* Calm Delivery Stepper */}
                 {isCancelled ? (
-                  <div className="rounded-2xl bg-[#F7EFEF] px-4 py-3 text-xs font-semibold text-[#8C4742]">
+                  <div className="rounded-2xl bg-[#f0707a]/15 px-4 py-3 text-xs font-semibold text-[#f0707a]">
                     Order Status: Cancelled
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-[#FFFFFF] p-4 space-y-2.5">
+                  <div className="rounded-2xl bg-bg p-4 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#132A17]">
+                      <span className="font-bold text-lime">
                         Status: {order.orderStatus}
                       </span>
-                      <span className="text-[#646B64]">
+                      <span className="text-mute">
                         {order.deliveryInfo.deliverySlot || "Express Delivery"}
                       </span>
                     </div>
@@ -124,7 +124,7 @@ export default function CustomerOrdersPage() {
                           key={step}
                           title={step}
                           className={`h-1.5 rounded-full transition-colors ${
-                            i <= stepIdx ? "bg-[#132A17]" : "bg-[#E6E8E3]"
+                            i <= stepIdx ? "bg-lime" : "bg-border-subtle"
                           }`}
                         />
                       ))}
