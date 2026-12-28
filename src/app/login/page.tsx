@@ -8,7 +8,6 @@ import { sendPasswordResetEmail } from "firebase/auth";
 import { toast } from "sonner";
 import { Eye, EyeOff, X } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { AuthShell } from "@/components/shared/AuthShell";
 import {
   GoogleMark,
@@ -98,21 +97,21 @@ function LoginFormContent() {
     >
       {/* Brand Mark */}
       <Link href="/" className="flex items-center justify-center gap-2 mb-5 group">
-        <GreenBasketLogoMark className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
-        <span className="text-base font-bold tracking-tight text-[#1C2F1C]">
+        <GreenBasketLogoMark dark className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
+        <span className="text-base font-bold tracking-tight text-ink">
           GreenBasket
         </span>
       </Link>
 
       {/* Centered Heading */}
       <div className="text-center mb-6">
-        <h1 className="text-3xl sm:text-[34px] font-bold tracking-tight text-[#0D110D] leading-[1.08]">
+        <h1 className="text-3xl sm:text-[34px] font-bold tracking-tight text-ink leading-[1.08]">
           Welcome
           <br />
           back
         </h1>
         {redirectTarget && (
-          <p className="mt-2.5 text-[11px] font-medium text-[#1C2F1C] bg-[#F4F6EE] rounded-xl px-3 py-2">
+          <p className="mt-2.5 text-[11px] font-medium text-lime bg-green/25 rounded-xl px-3 py-2">
             Sign in to continue to your requested page.
           </p>
         )}
@@ -126,7 +125,7 @@ function LoginFormContent() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email address"
-          className="w-full rounded-full bg-[#F4F6EE] ring-1 ring-[#E2E6DC] px-5 py-3.5 text-sm text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none focus:ring-2 focus:ring-[#1C2F1C]/35 transition-all"
+          className="w-full rounded-full bg-bg border border-border-subtle px-5 py-3.5 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/40 transition-all"
         />
 
         <div className="relative">
@@ -137,13 +136,13 @@ function LoginFormContent() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Password"
-            className="w-full rounded-full bg-[#F4F6EE] ring-1 ring-[#E2E6DC] pl-5 pr-12 py-3.5 text-sm text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none focus:ring-2 focus:ring-[#1C2F1C]/35 transition-all"
+            className="w-full rounded-full bg-bg border border-border-subtle pl-5 pr-12 py-3.5 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/40 transition-all"
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             aria-label="Toggle password visibility"
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#646B64] hover:text-[#1C2F1C] cursor-pointer"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-mute hover:text-lime cursor-pointer"
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
@@ -153,7 +152,7 @@ function LoginFormContent() {
           <button
             type="button"
             onClick={() => setForgotOpen(true)}
-            className="text-[11px] font-medium text-[#646B64] hover:text-[#1C2F1C] cursor-pointer"
+            className="text-[11px] font-medium text-mute hover:text-lime cursor-pointer"
           >
             Forgot password?
           </button>
@@ -162,28 +161,28 @@ function LoginFormContent() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-full bg-[#1C2F1C] hover:bg-[#142414] disabled:opacity-55 text-[#F9FAF4] py-3.5 text-sm font-semibold transition-colors cursor-pointer"
+          className="w-full rounded-full bg-green hover:bg-green-dark disabled:opacity-55 text-white py-3.5 text-sm font-semibold transition-colors cursor-pointer"
         >
           {submitting ? "Signing in..." : "Sign in"}
         </button>
       </form>
 
       <div className="mt-5 text-center space-y-3">
-        <p className="text-[11px] font-medium text-[#646B64]">or sign in with</p>
+        <p className="text-[11px] font-medium text-mute">or sign in with</p>
 
         <button
           type="button"
           onClick={handleGoogleLogin}
           disabled={submitting}
-          className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#F4F6EE] ring-1 ring-[#E2E6DC] hover:bg-[#E9EDE3] text-[#0D110D] py-3 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-55"
+          className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-bg border border-border-subtle hover:bg-green/20 text-ink py-3 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-55"
         >
           <GoogleMark className="w-4 h-4" />
           <span>Continue with Google</span>
         </button>
       </div>
 
-      <div className="mt-5 pt-4 border-t border-[#ECEFE7] text-center space-y-2">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A817A] block">
+      <div className="mt-5 pt-4 border-t border-border-subtle text-center space-y-2">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-mute block">
           Demo role fill
         </span>
         <div className="flex items-center justify-center gap-1.5 flex-wrap">
@@ -196,7 +195,7 @@ function LoginFormContent() {
               key={demo.label}
               type="button"
               onClick={() => handleQuickFill(demo.email)}
-              className="px-3 py-1 rounded-full bg-[#F4F6EE] hover:bg-[#1C2F1C] hover:text-[#F9FAF4] text-[11px] font-semibold text-[#3F463F] transition-colors cursor-pointer"
+              className="px-3 py-1 rounded-full bg-bg hover:bg-green hover:text-white text-[11px] font-semibold text-ink/85 transition-colors cursor-pointer"
             >
               {demo.label}
             </button>
@@ -204,11 +203,11 @@ function LoginFormContent() {
         </div>
       </div>
 
-      <p className="text-center text-xs text-[#646B64] mt-5">
+      <p className="text-center text-xs text-mute mt-5">
         New to GreenBasket?{" "}
         <Link
           href="/register"
-          className="font-semibold text-[#1C2F1C] hover:underline underline-offset-4"
+          className="font-semibold text-lime hover:underline underline-offset-4"
         >
           Create account
         </Link>
@@ -223,28 +222,28 @@ function LoginFormContent() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setForgotOpen(false)}
-              className="fixed inset-0 bg-[#142414]/55 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/65 backdrop-blur-sm"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-md rounded-[2rem] bg-[#FFFFFF] p-7 shadow-2xl"
+              className="relative z-10 w-full max-w-md rounded-[26px] bg-card border border-border-subtle p-7 shadow-2xl"
             >
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-[#0D110D]">
+                <h2 className="text-lg font-semibold text-ink">
                   Reset Password
                 </h2>
                 <button
                   type="button"
                   onClick={() => setForgotOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#F4F6EE] hover:bg-[#E9EDE3] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-bg hover:bg-green/25 text-ink flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X size={15} />
                 </button>
               </div>
-              <p className="text-xs text-[#646B64] leading-relaxed mb-5">
+              <p className="text-xs text-mute leading-relaxed mb-5">
                 Enter your registered email address and we will send a secure password recovery link via Firebase Auth.
               </p>
               <form onSubmit={handleForgotSubmit} className="space-y-4">
@@ -254,11 +253,11 @@ function LoginFormContent() {
                   value={resetEmail}
                   onChange={(e) => setResetEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-full bg-[#F4F6EE] ring-1 ring-[#E2E6DC] px-5 py-3 text-sm text-[#0D110D] focus:outline-none focus:ring-2 focus:ring-[#1C2F1C]/35"
+                  className="w-full rounded-full bg-bg border border-border-subtle px-5 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/40"
                 />
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full bg-[#1C2F1C] text-[#F9FAF4] text-xs font-semibold uppercase tracking-wider hover:bg-[#142414] transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-full bg-green hover:bg-green-dark text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Send Recovery Link
                 </button>
@@ -273,12 +272,12 @@ function LoginFormContent() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9FAF4] text-[#0D110D]">
+    <div className="min-h-screen flex flex-col bg-bg text-ink">
       <Navbar />
       <main className="flex-1 flex items-center">
         <Suspense
           fallback={
-            <div className="w-full py-20 text-center text-xs text-[#646B64]">
+            <div className="w-full py-20 text-center text-xs text-mute">
               Loading sign-in...
             </div>
           }
@@ -286,7 +285,6 @@ export default function LoginPage() {
           <LoginFormContent />
         </Suspense>
       </main>
-      <Footer />
     </div>
   );
 }
