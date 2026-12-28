@@ -37,7 +37,7 @@ const SHOP_MEGA_DATA = {
   curated: [
     { name: "Seasonal Harvest Offers", href: "/#offers" },
     { name: "Top Rated Harvests", href: "/shop?sort=rating" },
-    { name: "Farm-to-Door Cold Chain", href: "/#freshness-craft" },
+    { name: "Browse Full Market", href: "/#market-catalogue" },
     { name: "Saved Wishlist", href: "/wishlist" },
   ],
 };

@@ -3,20 +3,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
   Play,
-  Search,
-  ShoppingBag,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
-import { useCart } from "@/context/CartContext";
 import { formatCurrency } from "@/lib/utils";
-import type { GroceryCategory } from "@/types";
 
 const HERO_SLIDES = [
   {
@@ -48,23 +43,11 @@ const HERO_SLIDES = [
   },
 ];
 
-const QUICK_CATEGORIES: Array<{ label: string; value: "All" | GroceryCategory }> = [
-  { label: "All", value: "All" },
-  { label: "Produce", value: "Fresh Produce" },
-  { label: "Dairy", value: "Dairy & Eggs" },
-  { label: "Pantry", value: "Pantry Essentials" },
-  { label: "Bakery", value: "Bakery & Grains" },
-];
-
 export function HeroSection() {
-  const router = useRouter();
   const { stores } = useAuth();
   const { products } = useStoreData();
-  const { addToCart } = useCart();
 
   const [activeSlide, setActiveSlide] = useState(0);
-  const [selectedCategory, setSelectedCategory] = useState<"All" | GroceryCategory>("All");
-  const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -89,29 +72,9 @@ export function HeroSection() {
       ? spotlightProducts[activeSlide % spotlightProducts.length]
       : null;
 
-  const showcasedProducts = useMemo(() => {
-    const q = searchText.trim().toLowerCase();
-    return products
-      .filter((p) => {
-        if (selectedCategory !== "All" && p.category !== selectedCategory) return false;
-        if (q && !`${p.name} ${p.category} ${p.storeName}`.toLowerCase().includes(q)) {
-          return false;
-        }
-        return true;
-      })
-      .slice(0, 4);
-  }, [products, selectedCategory, searchText]);
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchText.trim()) {
-      router.push(`/shop?category=${encodeURIComponent(selectedCategory)}`);
-    }
-  };
-
   return (
     <section className="w-full overflow-x-clip">
-      {/* 1. UPPER CRISP IVORY-WHITE HERO SHEET */}
+      {/* Upper Crisp Ivory-White Hero Sheet */}
       <div className="relative z-10 bg-[#F9FAF4] rounded-b-[2.5rem] sm:rounded-b-[3rem] pt-10 sm:pt-14 pb-16 sm:pb-20">
         <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -146,10 +109,10 @@ export function HeroSection() {
                   Shop now
                 </Link>
                 <a
-                  href="#freshness-craft"
+                  href="#market-catalogue"
                   className="inline-flex items-center gap-2.5 text-xs font-medium text-[#0D110D] hover:opacity-70 transition-opacity"
                 >
-                  <span>How it works</span>
+                  <span>Browse market</span>
                   <span className="w-7 h-7 rounded-full border border-[#0D110D]/25 flex items-center justify-center">
                     <Play size={11} className="fill-[#0D110D] ml-0.5" />
                   </span>
@@ -283,129 +246,6 @@ export function HeroSection() {
                   <ArrowRight size={13} />
                 </button>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. LOWER CURVED DEEP FOREST "SHOP NOW" BAND */}
-      <div className="bg-[#1C2F1C] text-white -mt-12 pt-20 sm:pt-24 pb-14 sm:pb-18">
-        <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
-          {/* Top Category Pills + Dark Rounded Search Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
-            <div className="flex flex-wrap items-center gap-2">
-              {QUICK_CATEGORIES.map((cat) => {
-                const active = selectedCategory === cat.value;
-                return (
-                  <button
-                    key={cat.label}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat.value)}
-                    className={`px-5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
-                      active
-                        ? "bg-white text-[#132A17]"
-                        : "border border-white/25 text-white/90 hover:border-white/60"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <form
-              onSubmit={handleSearchSubmit}
-              className="relative flex items-center w-full md:w-[270px] rounded-xl bg-[#142414] border border-white/20 overflow-hidden"
-            >
-              <input
-                type="text"
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                placeholder="Search"
-                className="w-full bg-transparent pl-4 pr-11 py-2.5 text-xs text-white placeholder:text-white/55 focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Search groceries"
-                className="absolute right-1 w-8 h-8 rounded-lg bg-white text-[#0D110D] flex items-center justify-center hover:bg-[#D2DF57] transition-colors cursor-pointer"
-              >
-                <Search size={14} />
-              </button>
-            </form>
-          </div>
-
-          {/* Shop Now Label + 4 Crisp White Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-2 pt-2 space-y-2.5">
-              <h2 className="text-2xl font-medium tracking-tight text-white">
-                Shop now
-              </h2>
-              <p className="text-xs text-white/70 leading-relaxed max-w-[180px]">
-                Discover fresh seasonal essentials picked daily for your kitchen.
-              </p>
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C9DC73] hover:underline pt-1"
-              >
-                <span>View all ({products.length})</span>
-                <ArrowRight size={13} />
-              </Link>
-            </div>
-
-            <div className="lg:col-span-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
-              {showcasedProducts.length === 0 ? (
-                <div className="col-span-full rounded-[1.6rem] bg-[#0C1C0F] py-12 text-center text-xs text-white/75">
-                  No groceries matched &ldquo;{searchText}&rdquo;. Clear search to view all items.
-                </div>
-              ) : (
-                showcasedProducts.map((product) => {
-                  const activePrice = product.discountPrice ?? product.price;
-                  return (
-                    <div
-                      key={product.id}
-                      className="group relative bg-white text-[#0D110D] rounded-[1.6rem] p-3.5 pt-4 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
-                    >
-                      {/* Top Row: Price Left + Floating Cart Button Right */}
-                      <div className="flex items-start justify-between mb-3">
-                        <span className="font-mono-tabular text-base font-semibold text-[#0D110D]">
-                          {formatCurrency(activePrice)}
-                        </span>
-                        <button
-                          type="button"
-                          disabled={product.stock <= 0}
-                          onClick={() => addToCart(product, 1)}
-                          aria-label={`Add ${product.name} to basket`}
-                          className="w-9 h-9 -mt-1 -mr-1 rounded-full bg-[#F8F9F5] hover:bg-[#132A17] hover:text-white text-[#0D110D] shadow-sm flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
-                        >
-                          <ShoppingBag size={14} />
-                        </button>
-                      </div>
-
-                      <Link
-                        href={`/shop/${product.id}`}
-                        className="relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden bg-[#F8F9F5] block mb-3"
-                      >
-                        <Image
-                          src={product.image}
-                          alt={product.name}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          sizes="(max-width: 768px) 50vw, 220px"
-                        />
-                      </Link>
-
-                      <Link href={`/shop/${product.id}`}>
-                        <h3 className="text-xs sm:text-sm font-medium text-[#0D110D] line-clamp-1 group-hover:text-[#132A17]">
-                          {product.name}
-                        </h3>
-                        <p className="text-[11px] text-[#646B64] truncate mt-0.5">
-                          {product.unit} · {product.storeName}
-                        </p>
-                      </Link>
-                    </div>
-                  );
-                })
-              )}
             </div>
           </div>
         </div>
