@@ -368,7 +368,7 @@ export default function AdminAiSettingsPage() {
             {status.providers.map((item) => (
               <div
                 key={item.id}
-                className="rounded-[24px] bg-card p-6 space-y-5 flex flex-col justify-between"
+                className="rounded-[24px] bg-card p-6 flex flex-col gap-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -448,37 +448,37 @@ export default function AdminAiSettingsPage() {
                   </div>
                 </div>
 
-                {/* Live Groq Rate Limit Quota */}
+                {/* Live Groq Rate Limit Quota — Always visible with consistent aligned layout */}
                 {(() => {
                   const rl = item.rateLimits;
-                  if (
-                    !rl ||
-                    (rl.limitRequests == null && rl.limitTokens == null)
-                  ) {
-                    return (
-                      <div className="rounded-2xl bg-bg/70 px-4 py-3 text-[11px] text-mute flex items-center gap-2">
-                        <Activity size={13} className="text-lime/70 shrink-0" />
-                        <span>
-                          Click <strong className="text-ink">Test</strong> or send a chat message to load live Groq rate limits.
-                        </span>
-                      </div>
-                    );
-                  }
+                  const hasReq =
+                    rl?.limitRequests != null && rl?.remainingRequests != null;
+                  const hasTok =
+                    rl?.limitTokens != null && rl?.remainingTokens != null;
+                  const hasAny = hasReq || hasTok;
 
-                  const reqPct =
-                    rl.limitRequests && rl.remainingRequests != null
-                      ? Math.max(
-                          0,
-                          Math.min(100, Math.round((rl.remainingRequests / rl.limitRequests) * 100))
+                  const reqPct = hasReq
+                    ? Math.max(
+                        0,
+                        Math.min(
+                          100,
+                          Math.round(
+                            (rl!.remainingRequests! / rl!.limitRequests!) * 100
+                          )
                         )
-                      : null;
-                  const tokPct =
-                    rl.limitTokens && rl.remainingTokens != null
-                      ? Math.max(
-                          0,
-                          Math.min(100, Math.round((rl.remainingTokens / rl.limitTokens) * 100))
+                      )
+                    : 0;
+                  const tokPct = hasTok
+                    ? Math.max(
+                        0,
+                        Math.min(
+                          100,
+                          Math.round(
+                            (rl!.remainingTokens! / rl!.limitTokens!) * 100
+                          )
                         )
-                      : null;
+                      )
+                    : 0;
                   const barTone = (pct: number) =>
                     pct <= 10
                       ? "bg-[#f0707a]"
@@ -487,68 +487,96 @@ export default function AdminAiSettingsPage() {
                       : "bg-lime";
 
                   return (
-                    <div className="rounded-2xl bg-bg p-4 space-y-3">
+                    <div className="rounded-2xl bg-bg p-4 space-y-3 flex-1 flex flex-col justify-center">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-lime flex items-center gap-1.5">
                           <Activity size={12} />
                           Live Groq Quota
                         </span>
-                        {rl.updatedAt && (
+                        {hasAny && rl?.updatedAt ? (
                           <span className="text-[10px] text-mute font-mono-tabular">
+                            Synced{" "}
                             {new Date(rl.updatedAt).toLocaleTimeString([], {
                               hour: "2-digit",
                               minute: "2-digit",
                               second: "2-digit",
                             })}
                           </span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={testingId !== null}
+                            onClick={() => handleTest(item.id)}
+                            className="inline-flex items-center gap-1 rounded-full bg-green/25 hover:bg-green text-lime hover:text-white px-2.5 py-0.5 text-[10px] font-semibold cursor-pointer transition-colors disabled:opacity-50"
+                          >
+                            <RefreshCw
+                              size={10}
+                              className={testingId === item.id ? "animate-spin" : ""}
+                            />
+                            <span>
+                              {testingId === item.id ? "Syncing..." : "Sync quota"}
+                            </span>
+                          </button>
                         )}
                       </div>
 
-                      {reqPct !== null && (
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between text-[11px] gap-2">
-                            <span className="text-mute">Requests Remaining</span>
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between text-[11px] gap-2">
+                          <span className="text-mute">Requests Remaining</span>
+                          {hasReq ? (
                             <span className="font-mono-tabular font-semibold text-ink">
-                              {rl.remainingRequests?.toLocaleString()} /{" "}
-                              {rl.limitRequests?.toLocaleString()}
-                              {rl.resetRequests ? (
+                              {rl!.remainingRequests!.toLocaleString()} /{" "}
+                              {rl!.limitRequests!.toLocaleString()}
+                              {rl?.resetRequests ? (
                                 <span className="text-mute font-normal">
                                   {" "}· resets {rl.resetRequests}
                                 </span>
                               ) : null}
                             </span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-card overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all duration-500 ${barTone(reqPct)}`}
-                              style={{ width: `${reqPct}%` }}
-                            />
-                          </div>
+                          ) : (
+                            <span className="font-mono-tabular text-mute">
+                              Not synced yet
+                            </span>
+                          )}
                         </div>
-                      )}
+                        <div className="h-1.5 w-full rounded-full bg-card overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${
+                              hasReq ? barTone(reqPct) : "bg-transparent"
+                            }`}
+                            style={{ width: `${hasReq ? reqPct : 0}%` }}
+                          />
+                        </div>
+                      </div>
 
-                      {tokPct !== null && (
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between text-[11px] gap-2">
-                            <span className="text-mute">Tokens Remaining</span>
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between text-[11px] gap-2">
+                          <span className="text-mute">Tokens Remaining</span>
+                          {hasTok ? (
                             <span className="font-mono-tabular font-semibold text-ink">
-                              {rl.remainingTokens?.toLocaleString()} /{" "}
-                              {rl.limitTokens?.toLocaleString()}
-                              {rl.resetTokens ? (
+                              {rl!.remainingTokens!.toLocaleString()} /{" "}
+                              {rl!.limitTokens!.toLocaleString()}
+                              {rl?.resetTokens ? (
                                 <span className="text-mute font-normal">
                                   {" "}· resets {rl.resetTokens}
                                 </span>
                               ) : null}
                             </span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-card overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all duration-500 ${barTone(tokPct)}`}
-                              style={{ width: `${tokPct}%` }}
-                            />
-                          </div>
+                          ) : (
+                            <span className="font-mono-tabular text-mute">
+                              Not synced yet
+                            </span>
+                          )}
                         </div>
-                      )}
+                        <div className="h-1.5 w-full rounded-full bg-card overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${
+                              hasTok ? barTone(tokPct) : "bg-transparent"
+                            }`}
+                            style={{ width: `${hasTok ? tokPct : 0}%` }}
+                          />
+                        </div>
+                      </div>
                     </div>
                   );
                 })()}
