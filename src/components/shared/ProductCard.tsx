@@ -3,12 +3,17 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Heart, ShoppingBag, ArrowUpRight } from "lucide-react";
 import type { GroceryProduct } from "@/types";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
-import { formatCurrency, getDiscountPercent } from "@/lib/utils";
+import {
+  formatCurrency,
+  getCategoryTintVar,
+  getDiscountPercent,
+} from "@/lib/utils";
+import { MOTION_EASE, PRESS_TAP } from "@/components/shared/MotionPrimitives";
 
 interface ProductCardProps {
   product: GroceryProduct;
@@ -23,41 +28,45 @@ export function ProductCard({
 }: ProductCardProps) {
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const prefersReduced = useReducedMotion();
   const favored = isInWishlist(product.id);
   const activePrice = product.discountPrice ?? product.price;
   const discountPct = getDiscountPercent(product.price, product.discountPrice);
   const outOfStock = product.stock <= 0;
   const lowStock = product.stock > 0 && product.stock <= 6;
+  const tintVar = getCategoryTintVar(product.category);
 
   const isDark = tone === "dark";
 
   return (
     <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className={`group flex flex-col justify-between transition-all duration-300 ${
+      whileHover={prefersReduced ? undefined : { y: -5 }}
+      transition={{ duration: 0.28, ease: MOTION_EASE }}
+      className={`group flex flex-col justify-between h-full transition-colors duration-300 ${
         isDark
-          ? "rounded-[1.6rem] p-3 bg-[#132A17] hover:bg-[#0C1C0F] text-[#FFFFFF]"
-          : "bg-transparent text-[#0D110D]"
+          ? "rounded-[1.6rem] p-3 bg-green hover:bg-green-dark text-white"
+          : "bg-transparent text-ink"
       }`}
     >
-      {/* Frameless Edge-to-Edge Image */}
+      {/* Frameless Edge-to-Edge Image with subtle category tint backdrop */}
       <Link
         href={`/shop/${product.id}`}
-        className="relative w-full aspect-[4/4.1] rounded-[1.35rem] overflow-hidden bg-[#F5F6F4] block"
+        style={{ "--cat-tint": tintVar } as React.CSSProperties}
+        className="relative w-full aspect-[4/4.1] rounded-[1.35rem] overflow-hidden category-tint block shadow-[0_8px_24px_-16px_rgba(16,35,26,0.22)]"
       >
         <Image
           src={product.image}
           alt={product.name}
           fill
-          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] ${
+          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] ${
             outOfStock ? "opacity-55 grayscale-[30%]" : ""
           }`}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
         />
 
         {/* Quiet Frosted Wishlist Toggle */}
-        <button
+        <motion.button
+          whileTap={prefersReduced ? undefined : PRESS_TAP}
           type="button"
           onClick={(e) => {
             e.preventDefault();
@@ -65,17 +74,17 @@ export function ProductCard({
             toggleWishlist(product);
           }}
           aria-label={favored ? "Remove from wishlist" : "Save to wishlist"}
-          className={`absolute top-3 right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer z-10 active:scale-90 ${
+          className={`absolute top-3 right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors duration-200 cursor-pointer z-10 ${
             favored
-              ? "bg-[#132A17] text-[#FFFFFF] shadow-sm"
-              : "bg-white/90 backdrop-blur-md text-[#0D110D] hover:bg-white shadow-sm"
+              ? "bg-green text-white shadow-sm"
+              : "bg-card/90 backdrop-blur-md text-ink hover:bg-card shadow-sm"
           }`}
         >
           <Heart
             size={14}
-            className={favored ? "fill-[#FFFFFF] text-[#FFFFFF]" : ""}
+            className={favored ? "fill-white text-white" : ""}
           />
-        </button>
+        </motion.button>
       </Link>
 
       {/* Clean Frameless Copy Directly Below Image */}
@@ -84,7 +93,7 @@ export function ProductCard({
           <div className="flex items-center justify-between gap-2 mb-1">
             <span
               className={`text-[10px] sm:text-[11px] truncate ${
-                isDark ? "text-[#9FB0A1]" : "text-[#6D756E]"
+                isDark ? "text-white/75" : "text-mute"
               }`}
             >
               {product.storeName} · {product.unit}
@@ -92,23 +101,27 @@ export function ProductCard({
             <span
               className={`flex items-center gap-1.5 text-[10px] font-medium shrink-0 ${
                 outOfStock
-                  ? "text-[#8C4742]"
+                  ? "text-offer-2"
                   : lowStock
-                  ? "text-[#132A17]"
+                  ? isDark
+                    ? "text-lime"
+                    : "text-offer-3"
                   : isDark
-                  ? "text-[#A5BDA2]"
-                  : "text-[#132A17]"
+                  ? "text-lime"
+                  : "text-green"
               }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   outOfStock
-                    ? "bg-[#8C4742]"
+                    ? "bg-offer-2"
                     : lowStock
-                    ? "bg-[#132A17]"
+                    ? isDark
+                      ? "bg-lime"
+                      : "bg-offer-3"
                     : isDark
-                    ? "bg-[#A5BDA2]"
-                    : "bg-[#132A17]"
+                    ? "bg-lime"
+                    : "bg-green"
                 }`}
               />
               {outOfStock ? "Sold Out" : lowStock ? `${product.stock} left` : "Fresh"}
@@ -119,29 +132,32 @@ export function ProductCard({
             <h3
               className={`text-sm sm:text-[15px] font-medium leading-snug line-clamp-1 transition-colors ${
                 isDark
-                  ? "text-[#FFFFFF] group-hover:text-[#D8E3D9]"
-                  : "text-[#0D110D] group-hover:text-[#132A17]"
+                  ? "text-white group-hover:text-lime"
+                  : "text-ink group-hover:text-green"
               }`}
             >
               {product.name}
             </h3>
           </Link>
 
-          <div className="flex items-center gap-1.5 mt-0.5">
+          <div className="flex items-center gap-1.5 mt-1">
             <span
-              className={`text-[11px] ${
-                isDark ? "text-[#8EA090]" : "text-[#788079]"
+              style={{ "--cat-tint": tintVar } as React.CSSProperties}
+              className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                isDark
+                  ? "bg-white/12 text-white/90"
+                  : "category-tint text-ink"
               }`}
             >
               {product.category}
             </span>
             {discountPct > 0 && (
               <span
-                className={`text-[11px] font-medium ${
-                  isDark ? "text-[#A5BDA2]" : "text-[#132A17]"
+                className={`text-[11px] font-semibold ${
+                  isDark ? "text-lime" : "text-green"
                 }`}
               >
-                · Save {discountPct}%
+                Save {discountPct}%
               </span>
             )}
           </div>
@@ -152,7 +168,7 @@ export function ProductCard({
           <div className="flex items-baseline gap-2">
             <span
               className={`font-mono-tabular text-lg font-semibold tracking-tight ${
-                isDark ? "text-[#FFFFFF]" : "text-[#0D110D]"
+                isDark ? "text-white" : "text-ink"
               }`}
             >
               {formatCurrency(activePrice)}
@@ -160,7 +176,7 @@ export function ProductCard({
             {product.discountPrice && (
               <span
                 className={`font-mono-tabular text-xs line-through ${
-                  isDark ? "text-[#829184]" : "text-[#8E958F]"
+                  isDark ? "text-white/60" : "text-mute"
                 }`}
               >
                 {formatCurrency(product.price)}
@@ -173,16 +189,17 @@ export function ProductCard({
               <Link
                 href={`/shop/${product.id}`}
                 aria-label={`View details for ${product.name}`}
-                className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
                   isDark
-                    ? "bg-[#273B29] text-[#FFFFFF] hover:bg-[#314734]"
-                    : "bg-[#F4F5F3] text-[#0D110D] hover:bg-[#E7E9E6]"
+                    ? "bg-white/15 text-white hover:bg-white/25"
+                    : "bg-bg border border-border-subtle text-ink hover:bg-sky/40"
                 }`}
               >
                 <ArrowUpRight size={15} />
               </Link>
             )}
-            <button
+            <motion.button
+              whileTap={prefersReduced || outOfStock ? undefined : PRESS_TAP}
               type="button"
               disabled={outOfStock}
               onClick={(e) => {
@@ -191,16 +208,16 @@ export function ProductCard({
                 addToCart(product, 1);
               }}
               aria-label={`Add ${product.name} to basket`}
-              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-200 ${
                 outOfStock
-                  ? "opacity-40 cursor-not-allowed bg-[#646B64]/20 text-[#9FB0A1]"
+                  ? "opacity-40 cursor-not-allowed bg-mute/20 text-mute"
                   : isDark
-                  ? "bg-[#FFFFFF] text-[#0D110D] hover:bg-[#F2F3EF] cursor-pointer"
-                  : "bg-[#132A17] text-[#FFFFFF] hover:bg-[#0C1C0F] cursor-pointer"
+                  ? "bg-lime text-hero-pale-ink hover:bg-card cursor-pointer"
+                  : "bg-green text-white hover:bg-green-dark cursor-pointer"
               }`}
             >
               <ShoppingBag size={14} strokeWidth={2} />
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>

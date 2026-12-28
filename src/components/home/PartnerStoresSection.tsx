@@ -23,14 +23,14 @@ export function PartnerStoresSection() {
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white text-[#1C2F1C] text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-card border border-border-subtle text-green text-[11px] font-medium uppercase tracking-[0.16em] mb-3">
               Neighborhood Collective
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#0D110D]">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-ink">
               Partner Grocery Stores
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-[#646B64] max-w-sm leading-relaxed">
+          <p className="text-xs sm:text-sm text-mute max-w-sm leading-relaxed">
             Shop directly from curated independent markets, farm co-ops, and dairy specialists across the city.
           </p>
         </div>
@@ -49,7 +49,7 @@ export function PartnerStoresSection() {
                   className="bg-transparent transition-all h-full flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-52 w-full rounded-[1.5rem] overflow-hidden bg-[#F5F6F4] mb-4">
+                    <div className="relative h-52 w-full rounded-[1.5rem] overflow-hidden bg-sky/40 mb-4">
                       <Image
                         src={store.coverImage}
                         alt={store.name}
@@ -57,7 +57,7 @@ export function PartnerStoresSection() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0C1C0F]/65 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-green-dark/70 via-transparent to-transparent" />
                       <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-xs font-medium">
                         <span className="flex items-center gap-1.5">
                           <Clock size={12} />
@@ -71,21 +71,21 @@ export function PartnerStoresSection() {
                     </div>
 
                     <div className="px-1">
-                      <h3 className="text-lg font-medium text-[#0D110D] group-hover:text-[#1C2F1C] transition-colors">
+                      <h3 className="text-lg font-medium text-ink group-hover:text-green transition-colors">
                         {store.name}
                       </h3>
-                      <p className="text-xs text-[#646B64] mt-1 leading-relaxed">
+                      <p className="text-xs text-mute mt-1 leading-relaxed">
                         {store.tagline}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between pt-4 mt-4 px-1 text-xs">
-                    <span className="text-[#646B64] flex items-center gap-1.5">
-                      <MapPin size={12} className="text-[#1C2F1C]" />
+                    <span className="text-mute flex items-center gap-1.5">
+                      <MapPin size={12} className="text-green" />
                       {store.location}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 font-medium text-[#1C2F1C]">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-green">
                       <span>{itemCount} items</span>
                       <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                     </span>

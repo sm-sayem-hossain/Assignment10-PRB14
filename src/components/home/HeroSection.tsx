@@ -1,17 +1,27 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Play,
-} from "lucide-react";
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { formatCurrency } from "@/lib/utils";
+import {
+  AnimatedCounter,
+  FloatLoop,
+  MOTION_EASE,
+  PRESS_TAP,
+  RevealText,
+  useIsMobile,
+} from "@/components/shared/MotionPrimitives";
 
 const HERO_SLIDES = [
   {
@@ -46,6 +56,18 @@ const HERO_SLIDES = [
 export function HeroSection() {
   const { stores } = useAuth();
   const { products } = useStoreData();
+  const prefersReduced = useReducedMotion();
+  const isMobile = useIsMobile();
+
+  const heroWrapperRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroWrapperRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Light parallax on hero backdrop image
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const bgParallaxScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.16]);
 
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -58,12 +80,17 @@ export function HeroSection() {
 
   const slide = HERO_SLIDES[activeSlide];
   const activeStoreCount = stores.filter((s) => s.isActive).length;
+  const revealBlur = isMobile ? 6 : 12;
 
   const spotlightProducts = useMemo(() => {
     const inStock = products.filter((p) => p.stock > 0);
     const pool = inStock.length > 0 ? inStock : products;
     return [...pool]
-      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || b.rating - a.rating)
+      .sort(
+        (a, b) =>
+          Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+          b.rating - a.rating
+      )
       .slice(0, 3);
   }, [products]);
 
@@ -74,85 +101,114 @@ export function HeroSection() {
 
   return (
     <section className="w-full overflow-x-clip">
-      {/* Upper Crisp Ivory-White Hero Sheet */}
-      <div className="relative z-10 bg-[#F9FAF4] rounded-b-[2.5rem] sm:rounded-b-[3rem] pt-10 sm:pt-14 pb-16 sm:pb-20">
+      {/* Non-transformed outer measurement wrapper for hero parallax */}
+      <div
+        ref={heroWrapperRef}
+        className="relative z-10 bg-hero-gradient rounded-b-[2.5rem] sm:rounded-b-[3rem] pt-10 sm:pt-14 pb-12 sm:pb-16"
+      >
         <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Copy & Metrics */}
+          {/* Upper Dark Emerald Zone: Headline (--lime), White Subtitle, CTAs & Visuals */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Copy */}
             <div className="lg:col-span-5 space-y-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={slide.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.35 }}
-                  className="space-y-4"
-                >
-                  <h1 className="text-4xl sm:text-5xl lg:text-[3.45rem] font-medium tracking-[-0.03em] leading-[1.06] text-[#0D110D]">
-                    {slide.titleLine1}
-                    <br />
-                    {slide.titleLine2}
-                  </h1>
-                  <p className="text-sm text-[#646B64] leading-relaxed max-w-sm">
-                    {slide.subtitle}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
+              <div className="space-y-4 min-h-[168px] sm:min-h-[190px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={slide.id}
+                    initial={prefersReduced ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={
+                      prefersReduced
+                        ? undefined
+                        : { opacity: 0, y: -10, filter: `blur(${isMobile ? 4 : 6}px)` }
+                    }
+                    transition={{ duration: 0.3, ease: MOTION_EASE }}
+                    className="space-y-4"
+                  >
+                    <RevealText
+                      as="h1"
+                      text={`${slide.titleLine1} ${slide.titleLine2}`}
+                      trigger="mount"
+                      exitOnScroll={false}
+                      delay={0}
+                      wordDelay={0.06}
+                      className="text-4xl sm:text-5xl lg:text-[3.45rem] font-semibold tracking-[-0.03em] leading-[1.06] text-lime drop-shadow-[0_2px_18px_rgba(12,46,29,0.28)]"
+                      paragraph={slide.subtitle}
+                      paragraphClassName="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-sm"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-              {/* CTA Buttons matching reference */}
-              <div className="flex flex-wrap items-center gap-5 pt-1">
-                <Link
-                  href={slide.ctaHref}
-                  className="inline-flex items-center justify-center rounded-xl bg-[#0D110D] hover:bg-[#132A17] text-white px-7 py-3 text-xs font-medium transition-colors"
-                >
-                  Shop now
-                </Link>
-                <a
+              {/* CTA Buttons: step 3 in load sequence */}
+              <motion.div
+                initial={
+                  prefersReduced
+                    ? false
+                    : { opacity: 0, y: 24, filter: `blur(${revealBlur}px)` }
+                }
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.7, delay: 0.32, ease: MOTION_EASE }}
+                className="flex flex-wrap items-center gap-5 pt-1"
+              >
+                <motion.div whileTap={prefersReduced ? undefined : PRESS_TAP}>
+                  <Link
+                    href={slide.ctaHref}
+                    className="inline-flex items-center justify-center rounded-xl bg-lime hover:bg-card text-hero-pale-ink px-7 py-3 text-xs font-semibold transition-colors shadow-[0_10px_28px_-10px_rgba(12,46,29,0.45)]"
+                  >
+                    Shop now
+                  </Link>
+                </motion.div>
+                <motion.a
+                  whileTap={prefersReduced ? undefined : PRESS_TAP}
                   href="#market-catalogue"
-                  className="inline-flex items-center gap-2.5 text-xs font-medium text-[#0D110D] hover:opacity-70 transition-opacity"
+                  className="inline-flex items-center gap-2.5 text-xs font-medium text-white hover:text-lime transition-colors"
                 >
                   <span>Browse market</span>
-                  <span className="w-7 h-7 rounded-full border border-[#0D110D]/25 flex items-center justify-center">
-                    <Play size={11} className="fill-[#0D110D] ml-0.5" />
+                  <span className="w-7 h-7 rounded-full border border-white/40 flex items-center justify-center">
+                    <Play size={11} className="fill-current ml-0.5" />
                   </span>
-                </a>
-              </div>
-
-              {/* Clean Live Stats Row */}
-              <div className="flex items-center gap-10 pt-6 sm:pt-8">
-                <div>
-                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D] font-mono-tabular">
-                    {products.length}
-                  </p>
-                  <p className="text-xs text-[#646B64] mt-0.5">
-                    Fresh items listed
-                  </p>
-                </div>
-                <div>
-                  <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0D110D] font-mono-tabular">
-                    {activeStoreCount}
-                  </p>
-                  <p className="text-xs text-[#646B64] mt-0.5">
-                    Active partner stores
-                  </p>
-                </div>
-              </div>
+                </motion.a>
+              </motion.div>
             </div>
 
-            {/* Right Botanical Backdrop + Overlapping Spotlight Product Card */}
+            {/* Right Botanical Backdrop (light parallax) + Floating Spotlight Product Card */}
             <div className="lg:col-span-7 flex flex-col items-end">
               <div className="relative w-full max-w-[600px] pt-10 sm:pt-12 pb-6">
-                {/* Dark Lush Leaf Backdrop Card */}
-                <div className="relative w-full h-[270px] sm:h-[310px] rounded-[2rem] overflow-hidden bg-[#132A17]">
-                  <Image
-                    src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1400&auto=format&fit=crop&q=80"
-                    alt="Deep green botanical background"
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 600px"
-                  />
+                {/* Step 5: Botanical backdrop image entering with light scroll parallax */}
+                <motion.div
+                  initial={
+                    prefersReduced
+                      ? false
+                      : {
+                          opacity: 0,
+                          y: 36,
+                          scale: 0.96,
+                          filter: `blur(${revealBlur}px)`,
+                        }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  transition={{ duration: 0.85, delay: 0.2, ease: MOTION_EASE }}
+                  className="relative w-full h-[270px] sm:h-[310px] rounded-[2rem] overflow-hidden bg-green-dark shadow-[0_24px_55px_-20px_rgba(12,46,29,0.45)]"
+                >
+                  <motion.div
+                    style={
+                      prefersReduced
+                        ? undefined
+                        : { y: bgParallaxY, scale: bgParallaxScale }
+                    }
+                    className="relative w-full h-full will-change-transform"
+                  >
+                    <Image
+                      src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1400&auto=format&fit=crop&q=80"
+                      alt="Deep green botanical background"
+                      fill
+                      priority
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                    />
+                  </motion.div>
+
                   {/* Subtle Editorial Vertical Hairlines */}
                   <div
                     className="absolute inset-y-0 left-10 flex gap-3 pointer-events-none opacity-20"
@@ -162,92 +218,147 @@ export function HeroSection() {
                       <span key={i} className="w-px h-full bg-white" />
                     ))}
                   </div>
-                  <div className="absolute inset-0 bg-[#0C1C0F]/25" />
+                  <div className="absolute inset-0 bg-green-dark/30" />
 
                   {/* Bottom-Left Frosted Tag */}
                   <div className="absolute bottom-5 left-5 sm:left-7 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-medium">
                     <span>{liveSpotlight?.storeName || slide.tag}</span>
-                    <span className="w-2 h-2 rounded-full bg-white" />
+                    <span className="w-2 h-2 rounded-full bg-lime" />
                   </div>
-                </div>
+                </motion.div>
 
-                {/* Overlapping White-Framed Spotlight Product Card (100% live from MongoDB) */}
+                {/* Step 6: Overlapping Spotlight Card (separate entrance, float & hover layers) */}
                 {liveSpotlight && (
-                  <Link
-                    href={`/shop/${liveSpotlight.id}`}
-                    className="absolute top-0 right-5 sm:right-12 w-[180px] sm:w-[215px] group"
+                  <motion.div
+                    initial={
+                      prefersReduced
+                        ? false
+                        : {
+                            opacity: 0,
+                            y: 44,
+                            scale: 0.94,
+                            filter: `blur(${revealBlur}px)`,
+                          }
+                    }
+                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                    transition={{ duration: 0.85, delay: 0.48, ease: MOTION_EASE }}
+                    className="absolute top-0 right-5 sm:right-12 w-[180px] sm:w-[215px]"
                   >
-                    <div className="rounded-[2rem] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(13,17,13,0.32)] transition-transform duration-300 group-hover:-translate-y-1">
-                      <div className="relative h-[175px] sm:h-[205px] rounded-[1.5rem] overflow-hidden bg-[#0A0F0B]">
-                        <AnimatePresence mode="wait">
-                          <motion.div
-                            key={liveSpotlight.id}
-                            initial={{ opacity: 0.35, scale: 1.05 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0.35 }}
-                            transition={{ duration: 0.4 }}
-                            className="relative w-full h-full"
-                          >
-                            <Image
-                              src={liveSpotlight.image}
-                              alt={liveSpotlight.name}
-                              fill
-                              priority
-                              unoptimized
-                              className="object-cover"
-                              sizes="215px"
-                            />
-                          </motion.div>
-                        </AnimatePresence>
-                      </div>
-                      <div className="py-3 text-center">
-                        <p className="font-mono-tabular text-xs font-semibold text-[#0D110D]">
-                          {formatCurrency(liveSpotlight.discountPrice ?? liveSpotlight.price)} · {liveSpotlight.unit}
-                        </p>
-                        <p className="text-[10px] text-[#646B64] truncate px-2 mt-0.5">
-                          {liveSpotlight.name}
-                        </p>
-                      </div>
-                    </div>
+                    <FloatLoop amplitude={8} duration={4.8}>
+                      <Link
+                        href={`/shop/${liveSpotlight.id}`}
+                        className="block group relative"
+                      >
+                        <div className="rounded-[2rem] bg-card p-2 shadow-[0_24px_55px_-14px_rgba(12,46,29,0.38)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
+                          <div className="relative h-[175px] sm:h-[205px] rounded-[1.5rem] overflow-hidden bg-green-dark">
+                            <AnimatePresence mode="wait">
+                              <motion.div
+                                key={liveSpotlight.id}
+                                initial={{ opacity: 0.35, scale: 1.05 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0.35 }}
+                                transition={{ duration: 0.4 }}
+                                className="relative w-full h-full"
+                              >
+                                <Image
+                                  src={liveSpotlight.image}
+                                  alt={liveSpotlight.name}
+                                  fill
+                                  priority
+                                  unoptimized
+                                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                  sizes="215px"
+                                />
+                              </motion.div>
+                            </AnimatePresence>
+                          </div>
+                          <div className="py-3 text-center">
+                            <p className="font-mono-tabular text-xs font-semibold text-ink">
+                              {formatCurrency(
+                                liveSpotlight.discountPrice ?? liveSpotlight.price
+                              )}{" "}
+                              · {liveSpotlight.unit}
+                            </p>
+                            <p className="text-[10px] text-mute truncate px-2 mt-0.5">
+                              {liveSpotlight.name}
+                            </p>
+                          </div>
+                        </div>
 
-                    {/* Signature Lime-Chartreuse Live Product Rating */}
-                    <div className="absolute -left-5 bottom-11 w-11 h-11 rounded-full bg-[#C9DC73] text-[#0D110D] flex items-center justify-center text-xs font-semibold shadow-md font-mono-tabular">
-                      {liveSpotlight.rating.toFixed(1)}
-                    </div>
-                  </Link>
+                        {/* Signature Lime Live Product Rating */}
+                        <div className="absolute -left-5 bottom-11 w-11 h-11 rounded-full bg-lime text-hero-pale-ink flex items-center justify-center text-xs font-bold shadow-md font-mono-tabular">
+                          {liveSpotlight.rating.toFixed(1)}
+                        </div>
+                      </Link>
+                    </FloatLoop>
+                  </motion.div>
                 )}
-              </div>
-
-              {/* Minimal 3-Slide Controls */}
-              <div className="flex items-center gap-2.5 pr-2">
-                <span className="font-mono-tabular text-[11px] text-[#646B64] mr-1">
-                  0{activeSlide + 1} / 0{HERO_SLIDES.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveSlide(
-                      (p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-                    )
-                  }
-                  aria-label="Previous slide"
-                  className="w-8 h-8 rounded-full border border-[#DCE0D8] hover:bg-[#0D110D] hover:text-white hover:border-[#0D110D] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowLeft size={13} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveSlide((p) => (p + 1) % HERO_SLIDES.length)
-                  }
-                  aria-label="Next slide"
-                  className="w-8 h-8 rounded-full border border-[#DCE0D8] hover:bg-[#0D110D] hover:text-white hover:border-[#0D110D] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowRight size={13} />
-                </button>
               </div>
             </div>
           </div>
+
+          {/* Lower Pale Mint Band: #0c2e1d ink for crisp contrast against #d9f2d0 */}
+          <motion.div
+            initial={
+              prefersReduced
+                ? false
+                : { opacity: 0, y: 24, filter: `blur(${isMobile ? 4 : 8}px)` }
+            }
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.75, delay: 0.44, ease: MOTION_EASE }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-8 sm:pt-10 mt-4 sm:mt-6"
+          >
+            {/* Step 4: Live Count-Up Stats */}
+            <div className="flex items-center gap-10 sm:gap-14">
+              <div>
+                <p className="text-3xl sm:text-4xl font-semibold tracking-tight text-hero-pale-ink font-mono-tabular">
+                  <AnimatedCounter value={products.length} delay={0.5} />
+                </p>
+                <p className="text-xs font-medium text-hero-pale-ink/75 mt-0.5">
+                  Fresh items listed
+                </p>
+              </div>
+              <div>
+                <p className="text-3xl sm:text-4xl font-semibold tracking-tight text-hero-pale-ink font-mono-tabular">
+                  <AnimatedCounter value={activeStoreCount} delay={0.6} />
+                </p>
+                <p className="text-xs font-medium text-hero-pale-ink/75 mt-0.5">
+                  Active partner stores
+                </p>
+              </div>
+            </div>
+
+            {/* Minimal 3-Slide Controls */}
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono-tabular text-[11px] font-medium text-hero-pale-ink/80 mr-1">
+                0{activeSlide + 1} / 0{HERO_SLIDES.length}
+              </span>
+              <motion.button
+                whileTap={prefersReduced ? undefined : PRESS_TAP}
+                type="button"
+                onClick={() =>
+                  setActiveSlide(
+                    (p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                  )
+                }
+                aria-label="Previous slide"
+                className="w-9 h-9 rounded-full border border-hero-pale-ink/25 text-hero-pale-ink hover:bg-hero-pale-ink hover:text-lime hover:border-hero-pale-ink flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowLeft size={14} />
+              </motion.button>
+              <motion.button
+                whileTap={prefersReduced ? undefined : PRESS_TAP}
+                type="button"
+                onClick={() =>
+                  setActiveSlide((p) => (p + 1) % HERO_SLIDES.length)
+                }
+                aria-label="Next slide"
+                className="w-9 h-9 rounded-full border border-hero-pale-ink/25 text-hero-pale-ink hover:bg-hero-pale-ink hover:text-lime hover:border-hero-pale-ink flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ArrowRight size={14} />
+              </motion.button>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

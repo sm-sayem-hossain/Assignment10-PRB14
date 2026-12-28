@@ -74,6 +74,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
 
   const dashboardHref = getDashboardPath();
   const isShopPage = pathname.startsWith("/shop");
+  const isHomeTop = pathname === "/" && !isScrolled && !megaOpen;
 
   const handleLogout = () => {
     logout();
@@ -98,7 +99,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 w-screen h-screen bg-[#0D110D]/25 backdrop-blur-sm z-40"
+            className="fixed inset-0 w-screen h-screen bg-ink/25 backdrop-blur-sm z-40"
             onClick={() => setMegaOpen(false)}
           />
         )}
@@ -107,10 +108,12 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
       <div
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           megaOpen
-            ? "bg-[#F9FAF4]"
+            ? "bg-bg"
+            : isHomeTop
+            ? "bg-green-dark text-white"
             : isScrolled
-            ? "bg-[#F9FAF4]/95 backdrop-blur-md shadow-[0_10px_30px_-24px_rgba(28,47,28,0.28)]"
-            : "bg-[#F9FAF4]"
+            ? "bg-bg/95 backdrop-blur-md shadow-[0_10px_30px_-24px_rgba(15,84,52,0.28)]"
+            : "bg-bg"
         }`}
         onMouseLeave={() => setMegaOpen(false)}
       >
@@ -126,7 +129,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                     window.dispatchEvent(new CustomEvent("open-shop-filter"));
                   }
                 }}
-                className="lg:hidden w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#0D110D] shadow-xs cursor-pointer"
+                className="lg:hidden w-9 h-9 rounded-full bg-card flex items-center justify-center text-ink shadow-xs cursor-pointer"
                 aria-label="Open catalog filters"
               >
                 <SlidersHorizontal size={15} />
@@ -134,8 +137,8 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             )}
 
             <Link href="/" className="flex items-center gap-2 group">
-              <GreenBasketLogoMark className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
-              <span className="text-base sm:text-lg font-semibold tracking-tight text-[#0D110D]">
+              <GreenBasketLogoMark dark={isHomeTop} className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
+              <span className={`text-base sm:text-lg font-semibold tracking-tight transition-colors ${isHomeTop ? "text-white" : "text-ink"}`}>
                 GreenBasket
               </span>
             </Link>
@@ -146,9 +149,11 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             <Link
               href="/"
               className={
-                pathname === "/"
-                  ? "text-[#0D110D] font-semibold"
-                  : "text-[#646B64] hover:text-[#0D110D] transition-colors"
+                isHomeTop
+                  ? "text-lime font-semibold"
+                  : pathname === "/"
+                  ? "text-ink font-semibold"
+                  : "text-mute hover:text-ink transition-colors"
               }
             >
               Home
@@ -160,9 +165,11 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               <Link
                 href="/shop"
                 className={`inline-flex items-center gap-1 transition-colors ${
-                  isShopPage || megaOpen
-                    ? "text-[#0D110D] font-semibold"
-                    : "text-[#646B64] hover:text-[#0D110D]"
+                  isHomeTop
+                    ? "text-white/85 hover:text-lime"
+                    : isShopPage || megaOpen
+                    ? "text-ink font-semibold"
+                    : "text-mute hover:text-ink"
                 }`}
               >
                 <span>Shop</span>
@@ -176,9 +183,11 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               <Link
                 href={dashboardHref}
                 className={
-                  pathname.startsWith("/dashboard")
-                    ? "text-[#1C2F1C] font-semibold"
-                    : "text-[#646B64] hover:text-[#0D110D] transition-colors"
+                  isHomeTop
+                    ? "text-white/85 hover:text-lime transition-colors"
+                    : pathname.startsWith("/dashboard")
+                    ? "text-green font-semibold"
+                    : "text-mute hover:text-ink transition-colors"
                 }
               >
                 Dashboard
@@ -190,15 +199,27 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
           <div className="flex items-center justify-end gap-2 sm:gap-3">
             <Link
               href="/wishlist"
-              className="relative hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-[#0D110D] hover:bg-white transition-colors"
+              className={`relative hidden sm:flex w-9 h-9 rounded-full items-center justify-center transition-colors ${
+                isHomeTop
+                  ? "text-white hover:bg-white/15"
+                  : "text-ink hover:bg-card"
+              }`}
               aria-label="Wishlist"
             >
               <Heart
                 size={16}
-                className={wishlistCount > 0 ? "fill-[#132A17] text-[#132A17]" : ""}
+                className={
+                  wishlistCount > 0
+                    ? isHomeTop
+                      ? "fill-lime text-lime"
+                      : "fill-green text-green"
+                    : ""
+                }
               />
               {wishlistCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#132A17] text-white text-[9px] font-semibold flex items-center justify-center">
+                <span className={`absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[9px] font-semibold flex items-center justify-center ${
+                  isHomeTop ? "bg-lime text-hero-pale-ink" : "bg-green text-white"
+                }`}>
                   {wishlistCount}
                 </span>
               )}
@@ -206,12 +227,18 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
 
             <Link
               href="/cart"
-              className="relative flex w-9 h-9 rounded-full items-center justify-center text-[#0D110D] hover:bg-white transition-colors"
+              className={`relative flex w-9 h-9 rounded-full items-center justify-center transition-colors ${
+                isHomeTop
+                  ? "text-white hover:bg-white/15"
+                  : "text-ink hover:bg-card"
+              }`}
               aria-label="Shopping Basket"
             >
               <ShoppingBag size={16} />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#132A17] text-white text-[9px] font-semibold flex items-center justify-center font-mono-tabular">
+                <span className={`absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-semibold flex items-center justify-center font-mono-tabular ${
+                  isHomeTop ? "bg-lime text-hero-pale-ink" : "bg-green text-white"
+                }`}>
                   {cartCount}
                 </span>
               )}
@@ -222,7 +249,11 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                 <button
                   type="button"
                   onClick={() => setProfileOpen((p) => !p)}
-                  className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-[#0D110D] text-white text-xs font-medium cursor-pointer hover:bg-[#132A17] transition-colors"
+                  className={`flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+                    isHomeTop
+                      ? "bg-lime text-hero-pale-ink hover:bg-card"
+                      : "bg-ink text-white hover:bg-green"
+                  }`}
                   aria-label="Profile menu"
                 >
                   <div className="relative w-6 h-6 rounded-full overflow-hidden bg-white/15">
@@ -250,39 +281,39 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.96 }}
                       transition={{ duration: 0.16 }}
-                      className="absolute right-0 top-full mt-3 w-60 rounded-2xl bg-white shadow-[0_20px_50px_-15px_rgba(13,17,13,0.18)] p-2 z-50"
+                      className="absolute right-0 top-full mt-3 w-60 rounded-2xl bg-card shadow-[0_20px_50px_-15px_rgba(16,35,26,0.18)] p-2 z-50"
                     >
-                      <div className="px-3 py-2.5 rounded-xl bg-[#F8F9F5] mb-1">
-                        <p className="text-xs font-semibold text-[#0D110D] truncate">
+                      <div className="px-3 py-2.5 rounded-xl bg-bg mb-1">
+                        <p className="text-xs font-semibold text-ink truncate">
                           {user.name}
                         </p>
-                        <p className="text-[11px] text-[#646B64] truncate">
+                        <p className="text-[11px] text-mute truncate">
                           {user.email}
                         </p>
-                        <p className="text-[10px] uppercase tracking-[0.14em] text-[#132A17] font-semibold mt-1">
+                        <p className="text-[10px] uppercase tracking-[0.14em] text-green font-semibold mt-1">
                           {roleLabel}
                         </p>
                       </div>
                       <Link
                         href={dashboardHref}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#0D110D] hover:bg-[#F8F9F5]"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-bg"
                       >
-                        <LayoutDashboard size={14} className="text-[#132A17]" />
+                        <LayoutDashboard size={14} className="text-green" />
                         <span>Dashboard</span>
                       </Link>
                       <Link
                         href={`${dashboardHref}/profile`}
                         onClick={() => setProfileOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#0D110D] hover:bg-[#F8F9F5]"
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-ink hover:bg-bg"
                       >
-                        <UserIcon size={14} className="text-[#646B64]" />
+                        <UserIcon size={14} className="text-mute" />
                         <span>Profile</span>
                       </Link>
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#8C4742] hover:bg-[#F7EFEF] mt-1 cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-offer-2 hover:bg-offer-2/10 mt-1 cursor-pointer"
                       >
                         <LogOut size={14} />
                         <span>Sign out</span>
@@ -295,13 +326,19 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               <div className="flex items-center gap-2">
                 <Link
                   href="/register"
-                  className="hidden md:inline-block text-xs font-medium text-[#646B64] hover:text-[#0D110D] px-2 transition-colors"
+                  className={`hidden md:inline-block text-xs font-medium px-2 transition-colors ${
+                    isHomeTop ? "text-white/85 hover:text-lime" : "text-mute hover:text-ink"
+                  }`}
                 >
                   Register
                 </Link>
                 <Link
                   href="/login"
-                  className="inline-flex items-center justify-center rounded-xl bg-[#0D110D] hover:bg-[#132A17] text-white px-4 sm:px-5 py-2 text-xs font-medium transition-colors"
+                  className={`inline-flex items-center justify-center rounded-xl px-4 sm:px-5 py-2 text-xs font-semibold transition-colors ${
+                    isHomeTop
+                      ? "bg-lime hover:bg-card text-hero-pale-ink"
+                      : "bg-green hover:bg-green-dark text-white"
+                  }`}
                 >
                   Sign in
                 </Link>
@@ -318,13 +355,13 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-full left-0 w-full bg-[#F8F9F5] shadow-[0_24px_50px_-20px_rgba(13,17,13,0.16)] z-50"
+              className="absolute top-full left-0 w-full bg-bg shadow-[0_24px_50px_-20px_rgba(16,35,26,0.16)] z-50"
               onMouseLeave={() => setMegaOpen(false)}
             >
               <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 pt-8 pb-12">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
                   <div className="md:col-span-5 space-y-2.5">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64] block mb-2">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-mute block mb-2">
                       Grocery Aisles
                     </span>
                     <ul className="space-y-1.5">
@@ -333,7 +370,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-xl lg:text-2xl font-medium text-[#0D110D] hover:text-[#132A17] transition-colors block"
+                            className="text-xl lg:text-2xl font-medium text-ink hover:text-green transition-colors block"
                           >
                             {item.name}
                           </Link>
@@ -343,7 +380,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                   </div>
 
                   <div className="md:col-span-4 space-y-2.5">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64] block mb-2">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-mute block mb-2">
                       Partner Stores
                     </span>
                     <ul className="space-y-2.5">
@@ -355,9 +392,9 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                             <Link
                               href={`/shop?store=${encodeURIComponent(item.id)}`}
                               onClick={() => setMegaOpen(false)}
-                              className="text-sm text-[#0D110D] hover:text-[#1C2F1C] flex items-center gap-2 transition-colors"
+                              className="text-sm text-ink hover:text-green flex items-center gap-2 transition-colors"
                             >
-                              <Store size={14} className="text-[#1C2F1C]" />
+                              <Store size={14} className="text-green" />
                               <span>{item.name}</span>
                             </Link>
                           </li>
@@ -366,7 +403,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                   </div>
 
                   <div className="md:col-span-3 space-y-2.5">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#646B64] block mb-2">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-mute block mb-2">
                       Quick Access
                     </span>
                     <ul className="space-y-2.5">
@@ -375,7 +412,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                           <Link
                             href={item.href}
                             onClick={() => setMegaOpen(false)}
-                            className="text-sm text-[#0D110D] hover:text-[#132A17] block transition-colors"
+                            className="text-sm text-ink hover:text-green block transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -398,7 +435,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-[#0D110D]/45 backdrop-blur-sm z-[60] md:hidden"
+              className="fixed inset-0 bg-ink/45 backdrop-blur-sm z-[60] md:hidden"
               onClick={() => setMobileSheetOpen(false)}
             />
             <motion.div
@@ -406,17 +443,17 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-[#F8F9F5] rounded-t-[2rem] shadow-2xl z-[70] md:hidden flex flex-col overflow-hidden pb-8"
+              className="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-bg rounded-t-[2rem] shadow-2xl z-[70] md:hidden flex flex-col overflow-hidden pb-8"
             >
-              <div className="w-10 h-1 bg-[#D6D9D2] rounded-full mx-auto mt-3 mb-2" />
+              <div className="w-10 h-1 bg-border-subtle rounded-full mx-auto mt-3 mb-2" />
               <div className="flex items-center justify-between px-6 py-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0D110D]">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">
                   Browse Aisles
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
-                  className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#0D110D]"
+                  className="w-8 h-8 rounded-full bg-card flex items-center justify-center text-ink"
                   aria-label="Close drawer"
                 >
                   <X size={16} />
@@ -429,10 +466,10 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                       key={item.name}
                       href={item.href}
                       onClick={() => setMobileSheetOpen(false)}
-                      className="flex items-center justify-between py-2.5 text-lg font-medium text-[#0D110D]"
+                      className="flex items-center justify-between py-2.5 text-lg font-medium text-ink"
                     >
                       <span>{item.name}</span>
-                      <ArrowUpRight size={16} className="text-[#646B64]" />
+                      <ArrowUpRight size={16} className="text-mute" />
                     </Link>
                   ))}
                 </div>
@@ -443,7 +480,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
       </AnimatePresence>
 
       {/* Mobile Bottom Nav */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#F8F9F5]/92 backdrop-blur-xl border-t border-[#E6E8E3] px-2 pt-2 pb-3">
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-bg/92 backdrop-blur-xl border-t border-border-subtle px-2 pt-2 pb-3">
         <nav className="grid grid-cols-4 items-center max-w-md mx-auto">
           <Link
             href="/"
@@ -452,13 +489,13 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             <div
               className={`px-3.5 py-1 rounded-full transition-colors ${
                 pathname === "/"
-                  ? "bg-[#132A17] text-white"
-                  : "text-[#646B64]"
+                  ? "bg-green text-white"
+                  : "text-mute"
               }`}
             >
               <Home size={17} />
             </div>
-            <span className={pathname === "/" ? "text-[#0D110D]" : "text-[#646B64]"}>
+            <span className={pathname === "/" ? "text-ink" : "text-mute"}>
               Home
             </span>
           </Link>
@@ -470,7 +507,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
           >
             <div
               className={`relative px-3.5 py-1 rounded-full transition-colors ${
-                isShopPage ? "bg-[#132A17] text-white" : "text-[#646B64]"
+                isShopPage ? "bg-green text-white" : "text-mute"
               }`}
             >
               <Store size={17} />
@@ -481,7 +518,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                 }`}
               />
             </div>
-            <span className={isShopPage ? "text-[#0D110D]" : "text-[#646B64]"}>
+            <span className={isShopPage ? "text-ink" : "text-mute"}>
               Shop
             </span>
           </button>
@@ -493,8 +530,8 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             <div
               className={`px-3.5 py-1 rounded-full transition-colors ${
                 pathname.startsWith("/dashboard") || pathname === "/login"
-                  ? "bg-[#132A17] text-white"
-                  : "text-[#646B64]"
+                  ? "bg-green text-white"
+                  : "text-mute"
               }`}
             >
               {user ? <LayoutDashboard size={17} /> : <UserIcon size={17} />}
@@ -502,8 +539,8 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             <span
               className={
                 pathname.startsWith("/dashboard") || pathname === "/login"
-                  ? "text-[#0D110D]"
-                  : "text-[#646B64]"
+                  ? "text-ink"
+                  : "text-mute"
               }
             >
               {user ? "Dashboard" : "Account"}
@@ -517,18 +554,18 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             <div
               className={`relative px-3.5 py-1 rounded-full transition-colors ${
                 pathname === "/cart"
-                  ? "bg-[#132A17] text-white"
-                  : "text-[#646B64]"
+                  ? "bg-green text-white"
+                  : "text-mute"
               }`}
             >
               <ShoppingBag size={17} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#132A17] text-white text-[9px] font-semibold flex items-center justify-center">
+                <span className="absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-green text-white text-[9px] font-semibold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
             </div>
-            <span className={pathname === "/cart" ? "text-[#0D110D]" : "text-[#646B64]"}>
+            <span className={pathname === "/cart" ? "text-ink" : "text-mute"}>
               Basket
             </span>
           </Link>
