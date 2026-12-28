@@ -116,30 +116,30 @@ export function GoogleMark({ className = "w-4 h-4" }: { className?: string }) {
 export function EmptyBasketIllustration({ className = "w-36 h-36" }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" fill="none" className={className} aria-hidden="true">
-      <circle cx="80" cy="82" r="58" fill="#FFFFFF" />
+      <circle cx="80" cy="82" r="58" fill="var(--card)" />
       <path
         d="M44 72H116L107.5 112C106.5 116.5 102.6 119.5 98 119.5H62C57.4 119.5 53.5 116.5 52.5 112L44 72Z"
-        fill="#FFFFFF"
-        stroke="#132A17"
-        strokeWidth="2.2"
+        fill="var(--bg)"
+        stroke="var(--lime)"
+        strokeWidth="2.4"
         strokeLinejoin="round"
       />
       <path
         d="M58 72C58 55 67 44 80 44C93 44 102 55 102 72"
-        stroke="#132A17"
-        strokeWidth="2.2"
+        stroke="var(--lime)"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
-      <path d="M64 88V103M80 86V105M96 88V103" stroke="#9BA89E" strokeWidth="2" strokeLinecap="round" />
+      <path d="M64 88V103M80 86V105M96 88V103" stroke="var(--mute)" strokeWidth="2" strokeLinecap="round" />
       <path
         d="M107 49C113 42 122 41 127 46C124 53 116 57 108 55"
-        fill="#D6E2DA"
-        stroke="#132A17"
+        fill="var(--green)"
+        stroke="var(--lime)"
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
-      <circle cx="42" cy="48" r="3" fill="#132A17" opacity="0.5" />
-      <circle cx="122" cy="110" r="2.5" fill="#132A17" opacity="0.35" />
+      <circle cx="42" cy="48" r="3" fill="var(--lime)" opacity="0.55" />
+      <circle cx="122" cy="110" r="2.5" fill="var(--lime)" opacity="0.35" />
     </svg>
   );
 }
@@ -147,16 +147,16 @@ export function EmptyBasketIllustration({ className = "w-36 h-36" }: { className
 export function EmptySearchIllustration({ className = "w-36 h-36" }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" fill="none" className={className} aria-hidden="true">
-      <circle cx="80" cy="80" r="58" fill="#FFFFFF" />
-      <circle cx="72" cy="72" r="28" fill="#FFFFFF" stroke="#132A17" strokeWidth="2.2" />
-      <path d="M93 93L116 116" stroke="#132A17" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="80" cy="80" r="58" fill="var(--card)" />
+      <circle cx="72" cy="72" r="28" fill="var(--bg)" stroke="var(--lime)" strokeWidth="2.4" />
+      <path d="M93 93L116 116" stroke="var(--lime)" strokeWidth="4" strokeLinecap="round" />
       <path
         d="M64 72C64 65 71 60 79 62C78 70 72 76 64 72Z"
-        fill="#D6E2DA"
-        stroke="#132A17"
+        fill="var(--green)"
+        stroke="var(--lime)"
         strokeWidth="1.6"
       />
-      <circle cx="116" cy="50" r="3" fill="#132A17" opacity="0.45" />
+      <circle cx="116" cy="50" r="3" fill="var(--lime)" opacity="0.45" />
     </svg>
   );
 }
@@ -164,11 +164,11 @@ export function EmptySearchIllustration({ className = "w-36 h-36" }: { className
 export function EmptyOrdersIllustration({ className = "w-36 h-36" }: { className?: string }) {
   return (
     <svg viewBox="0 0 160 160" fill="none" className={className} aria-hidden="true">
-      <circle cx="80" cy="80" r="58" fill="#FFFFFF" />
-      <rect x="48" y="44" width="64" height="74" rx="14" fill="#FFFFFF" stroke="#132A17" strokeWidth="2.2" />
-      <path d="M62 66H98M62 80H90M62 94H82" stroke="#9BA89E" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="104" cy="102" r="14" fill="#132A17" />
-      <path d="M98 102L102 106L110 98" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="80" cy="80" r="58" fill="var(--card)" />
+      <rect x="48" y="44" width="64" height="74" rx="14" fill="var(--bg)" stroke="var(--lime)" strokeWidth="2.4" />
+      <path d="M62 66H98M62 80H90M62 94H82" stroke="var(--mute)" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="104" cy="102" r="14" fill="var(--green)" />
+      <path d="M98 102L102 106L110 98" stroke="var(--lime)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -176,21 +176,21 @@ export function EmptyOrdersIllustration({ className = "w-36 h-36" }: { className
 export function ErrorHarvestIllustration({ className = "w-44 h-44" }: { className?: string }) {
   return (
     <svg viewBox="0 0 180 180" fill="none" className={className} aria-hidden="true">
-      <circle cx="90" cy="90" r="70" fill="#FFFFFF" />
+      <circle cx="90" cy="90" r="70" fill="var(--card)" />
       <path
         d="M52 104C52 80 70 62 90 62C110 62 128 80 128 104"
-        stroke="#132A17"
+        stroke="var(--lime)"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeDasharray="6 6"
       />
-      <rect x="58" y="88" width="64" height="40" rx="12" fill="#FFFFFF" stroke="#132A17" strokeWidth="2.2" />
-      <path d="M82 108H98" stroke="#132A17" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M74 102V104M106 102V104" stroke="#132A17" strokeWidth="2.6" strokeLinecap="round" />
+      <rect x="58" y="88" width="64" height="40" rx="12" fill="var(--bg)" stroke="var(--lime)" strokeWidth="2.4" />
+      <path d="M82 108H98" stroke="var(--lime)" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M74 102V104M106 102V104" stroke="var(--lime)" strokeWidth="2.6" strokeLinecap="round" />
       <path
         d="M88 52C95 41 108 39 114 46C110 55 99 60 88 56"
-        fill="#D6E2DA"
-        stroke="#132A17"
+        fill="var(--green)"
+        stroke="var(--lime)"
         strokeWidth="1.8"
       />
     </svg>

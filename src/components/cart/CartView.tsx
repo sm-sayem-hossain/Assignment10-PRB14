@@ -108,18 +108,18 @@ export function CartView({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Delivery Rate Banner */}
-      <div className="rounded-3xl bg-[#132A17] text-[#FFFFFF] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-[22px] bg-green text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[#1C3B21] flex items-center justify-center shrink-0">
-            <Truck size={18} className="text-[#C9DC73]" />
+          <div className="w-10 h-10 rounded-2xl bg-green-dark flex items-center justify-center shrink-0">
+            <Truck size={18} className="text-lime" />
           </div>
           <div>
             <p className="text-xs sm:text-sm font-bold">
               Inside Dhaka {formatCurrency(INSIDE_DHAKA_CHARGE)} · Outside Dhaka {formatCurrency(OUTSIDE_DHAKA_CHARGE)}
             </p>
-            <p className="text-[11px] text-[#B9C7BA]">
+            <p className="text-[11px] text-white/80">
               {cartCount} {cartCount === 1 ? "item" : "items"} ready for {deliverySlot}
               {defaultAddr ? ` · Default: ${defaultAddr.thana}, ${defaultAddr.district}` : ""}
             </p>
@@ -127,7 +127,7 @@ export function CartView({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Items */}
         <div className="lg:col-span-7 space-y-4">
           {cartItems.map(({ product, quantity }) => {
@@ -137,12 +137,12 @@ export function CartView({ compact = false }: { compact?: boolean }) {
             return (
               <div
                 key={product.id}
-                className="rounded-[1.75rem] bg-[#FFFFFF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="rounded-[22px] bg-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <Link
                     href={`/shop/${product.id}`}
-                    className="relative w-20 h-20 rounded-2xl overflow-hidden bg-[#F2F3EF] shrink-0"
+                    className="relative w-20 h-20 rounded-2xl overflow-hidden bg-bg shrink-0"
                   >
                     <Image
                       src={product.image}
@@ -152,31 +152,31 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                     />
                   </Link>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium text-[#646B64] truncate">
+                    <p className="text-[11px] font-medium text-mute truncate">
                       {product.storeName} · {product.unit}
                     </p>
                     <Link href={`/shop/${product.id}`}>
-                      <h3 className="text-sm sm:text-base font-bold text-[#0D110D] hover:text-[#132A17] line-clamp-1">
+                      <h3 className="text-sm sm:text-base font-bold text-ink hover:text-lime line-clamp-1 transition-colors">
                         {product.name}
                       </h3>
                     </Link>
-                    <p className="font-mono-tabular text-xs font-semibold text-[#646B64] mt-1">
+                    <p className="font-mono-tabular text-xs font-semibold text-mute mt-1">
                       {formatCurrency(unitPrice)} each
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-4">
-                  <div className="flex items-center gap-1.5 bg-[#FFFFFF] rounded-full p-1">
+                  <div className="flex items-center gap-1.5 bg-bg rounded-full p-1">
                     <button
                       type="button"
                       onClick={() => updateQuantity(product.id, quantity - 1)}
                       aria-label="Decrease quantity"
-                      className="w-8 h-8 rounded-full hover:bg-[#FFFFFF] flex items-center justify-center text-[#0D110D] cursor-pointer"
+                      className="w-8 h-8 rounded-full hover:bg-card flex items-center justify-center text-ink cursor-pointer transition-colors"
                     >
                       <Minus size={13} />
                     </button>
-                    <span className="font-mono-tabular text-xs font-bold w-6 text-center">
+                    <span className="font-mono-tabular text-xs font-bold w-6 text-center text-ink">
                       {quantity}
                     </span>
                     <button
@@ -184,13 +184,13 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                       disabled={quantity >= product.stock}
                       onClick={() => updateQuantity(product.id, quantity + 1)}
                       aria-label="Increase quantity"
-                      className="w-8 h-8 rounded-full hover:bg-[#FFFFFF] disabled:opacity-35 flex items-center justify-center text-[#0D110D] cursor-pointer"
+                      className="w-8 h-8 rounded-full hover:bg-card disabled:opacity-35 flex items-center justify-center text-ink cursor-pointer transition-colors"
                     >
                       <Plus size={13} />
                     </button>
                   </div>
 
-                  <span className="font-mono-tabular text-base font-semibold text-[#0D110D] min-w-[72px] text-right">
+                  <span className="font-mono-tabular text-base font-semibold text-lime min-w-[72px] text-right">
                     {formatCurrency(lineTotal)}
                   </span>
 
@@ -198,7 +198,7 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                     type="button"
                     onClick={() => removeFromCart(product.id)}
                     aria-label={`Remove ${product.name}`}
-                    className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#F7EFEF] text-[#646B64] hover:text-[#8C4742] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-bg hover:bg-[#f0707a]/20 text-mute hover:text-[#f0707a] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -211,9 +211,9 @@ export function CartView({ compact = false }: { compact?: boolean }) {
         {/* Right: Summary & Delivery Slot */}
         <aside className={`lg:col-span-5 space-y-5 ${compact ? "" : "lg:sticky lg:top-28"}`}>
           {/* Delivery Window */}
-          <div className="rounded-[1.9rem] bg-[#FFFFFF] p-5 sm:p-6 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#646B64]">
-              <Clock size={13} className="text-[#132A17]" />
+          <div className="rounded-[24px] bg-card p-5 sm:p-6 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-mute">
+              <Clock size={13} className="text-lime" />
               <span>Preferred Delivery Window</span>
             </div>
             <div className="grid grid-cols-1 gap-2">
@@ -226,8 +226,8 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                     onClick={() => setDeliverySlot(slot)}
                     className={`text-left px-4 py-2.5 rounded-2xl text-xs font-semibold transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#132A17] text-[#FFFFFF]"
-                        : "bg-[#FFFFFF] text-[#3F463F] hover:bg-[#FFFFFF]"
+                        ? "bg-green text-white"
+                        : "bg-bg text-ink/85 hover:bg-sky/35"
                     }`}
                   >
                     {slot}
@@ -238,13 +238,13 @@ export function CartView({ compact = false }: { compact?: boolean }) {
           </div>
 
           {/* Coupon & Totals */}
-          <div className="rounded-[1.9rem] bg-[#FFFFFF] p-5 sm:p-6 space-y-5">
+          <div className="rounded-[24px] bg-card p-5 sm:p-6 space-y-5">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#646B64] block mb-2.5">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-mute block mb-2.5">
                 Harvest Coupon
               </span>
               {appliedCouponCode && couponEval.valid ? (
-                <div className="flex items-center justify-between bg-[#F2F3EF] text-[#132A17] px-4 py-2.5 rounded-2xl text-xs font-bold">
+                <div className="flex items-center justify-between bg-green/25 text-lime px-4 py-2.5 rounded-2xl text-xs font-bold">
                   <span className="flex items-center gap-2">
                     <Tag size={13} />
                     {appliedCouponCode} applied (-{formatCurrency(discount)})
@@ -252,7 +252,7 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                   <button
                     type="button"
                     onClick={() => setAppliedCouponCode(null)}
-                    className="p-1 hover:text-[#0D110D] cursor-pointer"
+                    className="p-1 hover:text-white cursor-pointer"
                     aria-label="Remove coupon"
                   >
                     <X size={14} />
@@ -265,11 +265,11 @@ export function CartView({ compact = false }: { compact?: boolean }) {
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     placeholder="Try GREEN10 or FRESH150"
-                    className="flex-1 rounded-2xl bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none"
+                    className="flex-1 rounded-2xl bg-bg px-4 py-2.5 text-xs text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2.5 rounded-2xl bg-[#0D110D] text-[#FFFFFF] text-xs font-bold hover:bg-[#132A17] transition-colors cursor-pointer"
+                    className="px-4 py-2.5 rounded-2xl bg-green hover:bg-green-dark text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     Apply
                   </button>
@@ -278,29 +278,29 @@ export function CartView({ compact = false }: { compact?: boolean }) {
             </div>
 
             <div className="space-y-2.5 text-xs sm:text-sm pt-2">
-              <div className="flex justify-between text-[#646B64]">
+              <div className="flex justify-between text-mute">
                 <span>Subtotal ({cartCount} items)</span>
-                <span className="font-mono-tabular font-semibold text-[#0D110D]">
+                <span className="font-mono-tabular font-semibold text-ink">
                   {formatCurrency(cartSubtotal)}
                 </span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-[#132A17]">
+                <div className="flex justify-between text-lime">
                   <span>Coupon Discount</span>
                   <span className="font-mono-tabular font-semibold">
                     −{formatCurrency(discount)}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between text-[#646B64]">
+              <div className="flex justify-between text-mute">
                 <span>Delivery ({deliveryLabel})</span>
-                <span className="font-mono-tabular font-semibold text-[#0D110D]">
+                <span className="font-mono-tabular font-semibold text-ink">
                   {formatCurrency(deliveryCharge)}
                 </span>
               </div>
-              <div className="flex justify-between items-baseline pt-3 text-base font-semibold text-[#0D110D]">
+              <div className="flex justify-between items-baseline pt-3 border-t border-border-subtle text-base font-semibold text-ink">
                 <span>Total Payable</span>
-                <span className="font-mono-tabular text-2xl">
+                <span className="font-mono-tabular text-2xl text-lime">
                   {formatCurrency(totalPayable)}
                 </span>
               </div>
@@ -309,7 +309,7 @@ export function CartView({ compact = false }: { compact?: boolean }) {
             <button
               type="button"
               onClick={handleProceed}
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#0D110D] hover:bg-[#132A17] text-[#FFFFFF] py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-green hover:bg-green-dark text-white py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight size={15} />
