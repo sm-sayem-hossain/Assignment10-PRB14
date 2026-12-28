@@ -76,7 +76,6 @@ export function AIAssistant() {
   const [showGreeting, setShowGreeting] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [activeModelLabel, setActiveModelLabel] = useState("Live AI Assistant");
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
@@ -290,14 +289,6 @@ export function AIAssistant() {
         meta?: { model?: string; label?: string; switchedFrom?: string };
       };
 
-      if (data.meta?.model) {
-        setActiveModelLabel(
-          data.meta.switchedFrom
-            ? `${data.meta.model} (failover)`
-            : data.meta.model
-        );
-      }
-
       setMessages((prev) => [
         ...prev,
         {
@@ -415,25 +406,22 @@ export function AIAssistant() {
           open ? "translate-x-0" : "translate-x-full pointer-events-none"
         }`}
       >
-        {/* Seamless Header with Collapse Button (no divider line, no separate bg) */}
-        <div className="flex items-center justify-between px-4 pt-4 pb-2 bg-bg">
+        {/* Minimal Seamless Header */}
+        <div className="flex items-center justify-between px-4 pt-4 pb-3 bg-bg">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-full bg-green flex items-center justify-center shrink-0">
               <AssistantAvatarMark className="w-6 h-6" dark />
             </div>
             <div className="flex flex-col min-w-0">
-              <div className="flex items-center gap-2 text-ink text-sm font-semibold tracking-tight leading-none">
-                <span>GreenBasket</span>
-                <span className="text-[9px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full bg-lime/20 text-lime">
-                  {user?.role === "admin"
-                    ? "Admin Copilot"
-                    : user?.role === "manager"
-                    ? "Store Copilot"
-                    : "Shopping AI"}
-                </span>
-              </div>
-              <span className="text-[10px] text-mute mt-1 truncate">
-                {activeModelLabel}
+              <span className="text-[15px] font-semibold tracking-tight text-ink leading-tight truncate">
+                GreenBasket
+              </span>
+              <span className="text-xs text-lime/85 leading-tight mt-0.5 truncate">
+                {user?.role === "admin"
+                  ? "Admin Copilot"
+                  : user?.role === "manager"
+                  ? "Store Copilot"
+                  : "Shopping Assistant"}
               </span>
             </div>
           </div>
@@ -446,10 +434,9 @@ export function AIAssistant() {
             }}
             aria-label="Collapse chat panel"
             title="Collapse panel"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card hover:bg-green/25 text-mute hover:text-lime text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+            className="p-1.5 text-mute hover:text-lime transition-colors cursor-pointer shrink-0"
           >
-            <PanelRightClose size={16} strokeWidth={1.9} />
-            <span className="hidden sm:inline">Collapse</span>
+            <PanelRightClose size={22} strokeWidth={1.8} />
           </button>
         </div>
 
