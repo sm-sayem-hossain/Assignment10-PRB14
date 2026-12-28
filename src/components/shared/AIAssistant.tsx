@@ -174,9 +174,15 @@ export function AIAssistant() {
   };
 
   const buildSmartReply = (prompt: string): { text: string; suggestions: GroceryProduct[] } => {
-    const q = prompt.toLowerCase();
-    const inStock = products.filter((p) => p.stock > 0);
+    const q = prompt.toLowerCase().trim();
+    if (/^(hi+|hello+|hey+|hlw|salam|assalam)/.test(q)) {
+      return {
+        text: "Hello! What are you looking to buy or cook today? Ask me about milk, cooking oil, recipes, or delivery fees.",
+        suggestions: [],
+      };
+    }
 
+    const inStock = products.filter((p) => p.stock > 0);
     const keywordMatches = inStock.filter((p) =>
       `${p.name} ${p.category} ${p.description} ${p.storeName}`
         .toLowerCase()
@@ -192,8 +198,8 @@ export function AIAssistant() {
     }
 
     return {
-      text: "Based on today's live stock, here are three fresh picks ready for delivery:",
-      suggestions: inStock.slice(0, 3),
+      text: "Could you share a specific grocery item, brand, recipe, or budget so I can find the best matches for you?",
+      suggestions: [],
     };
   };
 
@@ -491,6 +497,18 @@ export function AIAssistant() {
                         </button>
                       </div>
                     ))}
+
+                    {msg.suggestions.length >= 2 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          msg.suggestions?.forEach((item) => addToCart(item, 1));
+                        }}
+                        className="w-full py-2 rounded-full bg-[#C9DC73]/18 hover:bg-[#C9DC73] text-[#C9DC73] hover:text-[#142414] text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        Add all {msg.suggestions.length} items to basket
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
