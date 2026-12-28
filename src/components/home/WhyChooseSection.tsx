@@ -5,10 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import {
+  PRESS_TAP,
+  Reveal,
   RevealText,
   StaggerItem,
   useGridColumns,
 } from "@/components/shared/MotionPrimitives";
+import { motion, useReducedMotion } from "framer-motion";
 
 const WHY_CARDS = [
   {
@@ -55,24 +58,45 @@ const WHY_CARDS = [
 
 export function WhyChooseSection() {
   const gridCols = useGridColumns(1, 2, 4);
+  const prefersReduced = useReducedMotion();
 
   return (
     <section
       id="why-greenbasket"
-      className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-10 sm:py-14 scroll-mt-24 bg-bg"
+      className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-10 sm:py-14 scroll-mt-24 bg-bg space-y-5"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
-        <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-lime text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
-            Why Choose GreenBasket?
-          </span>
-          <RevealText
-            as="h2"
-            text="Designed Around Freshness & Trust"
-            className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
-            paragraph="Quality organic produce, fair local store pricing, fast home delivery, and secure checkout built into one seamless marketplace."
-            paragraphClassName="text-xs sm:text-sm text-mute max-w-lg leading-relaxed mt-3"
-          />
+      {/* Banner matching Partner Grocery Stores */}
+      <div className="rounded-[26px] bg-banner-gradient px-7 py-10 sm:px-12 sm:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-center">
+          <Reveal exitOnScroll={false}>
+            <div
+              className="text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.15] select-none"
+              aria-hidden="true"
+            >
+              🌿🧺❄️
+              <br />
+              ✨🛡️🚚
+            </div>
+          </Reveal>
+
+          <div className="flex flex-col items-center">
+            <RevealText
+              as="h2"
+              text="Designed Around Freshness & Trust"
+              className="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-ink leading-[1.12]"
+              paragraph="Quality organic produce, fair local store pricing, fast home delivery, and secure checkout built into one seamless marketplace."
+              paragraphClassName="text-sm sm:text-base text-mute max-w-md leading-relaxed mt-3 mb-6"
+            />
+            <motion.div whileTap={prefersReduced ? undefined : PRESS_TAP}>
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2 rounded-full bg-green hover:bg-green-dark text-white px-7 py-3 text-sm font-semibold transition-colors"
+              >
+                <span>Explore marketplace</span>
+                <ArrowRight size={15} />
+              </Link>
+            </motion.div>
+          </div>
         </div>
       </div>
 

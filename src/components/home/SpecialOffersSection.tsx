@@ -10,6 +10,7 @@ import { formatCurrency, getDiscountPercent, OFFER_CARD_COLORS } from "@/lib/uti
 import {
   MOTION_EASE,
   PRESS_TAP,
+  Reveal,
   RevealText,
   StaggerItem,
   useGridColumns,
@@ -27,20 +28,40 @@ export function SpecialOffersSection() {
   return (
     <section
       id="offers"
-      className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-10 sm:py-14 scroll-mt-24"
+      className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-10 sm:py-14 scroll-mt-24 space-y-5"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
-        <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-lime text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
-            Seasonal Reductions
-          </span>
-          <RevealText
-            as="h2"
-            text="Special Offers"
-            className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
-            paragraph="Direct harvest surpluses and weekly partner reductions across fresh produce, pantry staples, and wild catch."
-            paragraphClassName="text-xs sm:text-sm text-mute max-w-md leading-relaxed mt-3"
-          />
+      {/* Banner matching Partner Grocery Stores */}
+      <div className="rounded-[26px] bg-banner-gradient px-7 py-10 sm:px-12 sm:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-center">
+          <Reveal exitOnScroll={false}>
+            <div
+              className="text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.15] select-none"
+              aria-hidden="true"
+            >
+              🏷️🥭🍓
+              <br />
+              🍯🥑🍊💰
+            </div>
+          </Reveal>
+
+          <div className="flex flex-col items-center">
+            <RevealText
+              as="h2"
+              text="Special Offers"
+              className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-ink leading-[1.12]"
+              paragraph="Direct harvest surpluses and weekly partner reductions across fresh produce, pantry staples, and wild catch."
+              paragraphClassName="text-sm sm:text-base text-mute max-w-md leading-relaxed mt-3 mb-6"
+            />
+            <motion.div whileTap={prefersReduced ? undefined : PRESS_TAP}>
+              <Link
+                href="/shop?sort=savings"
+                className="inline-flex items-center gap-2 rounded-full bg-green hover:bg-green-dark text-white px-7 py-3 text-sm font-semibold transition-colors"
+              >
+                <span>View all offers</span>
+                <ArrowRight size={15} />
+              </Link>
+            </motion.div>
+          </div>
         </div>
       </div>
 
