@@ -408,15 +408,15 @@ export function AIAssistant() {
         )}
       </AnimatePresence>
 
-      {/* Docked Full-Height Dark-Mode Right Panel */}
+      {/* Docked Full-Height Seamless Dark-Mode Right Panel */}
       <aside
         aria-label="GreenBasket AI Right Panel"
-        className={`fixed top-0 right-0 z-[1999] w-full sm:w-[400px] h-[100dvh] flex flex-col box-border bg-bg border-l border-border-subtle shadow-[-16px_0_48px_-20px_rgba(0,0,0,0.6)] transition-transform duration-[320ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+        className={`fixed top-0 right-0 z-[1999] w-full sm:w-[400px] h-[100dvh] flex flex-col box-border bg-bg shadow-[-16px_0_48px_-24px_rgba(0,0,0,0.55)] transition-transform duration-[320ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
           open ? "translate-x-0" : "translate-x-full pointer-events-none"
         }`}
       >
-        {/* Dark Header with Collapse Button */}
-        <div className="flex items-center justify-between px-4 py-3.5 bg-card border-b border-border-subtle">
+        {/* Seamless Header with Collapse Button (no divider line, no separate bg) */}
+        <div className="flex items-center justify-between px-4 pt-4 pb-2 bg-bg">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-full bg-green flex items-center justify-center shrink-0">
               <AssistantAvatarMark className="w-6 h-6" dark />
@@ -446,7 +446,7 @@ export function AIAssistant() {
             }}
             aria-label="Collapse chat panel"
             title="Collapse panel"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-bg hover:bg-green/25 text-mute hover:text-lime text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card hover:bg-green/25 text-mute hover:text-lime text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
           >
             <PanelRightClose size={16} strokeWidth={1.9} />
             <span className="hidden sm:inline">Collapse</span>
@@ -481,7 +481,7 @@ export function AIAssistant() {
                       ? "bg-lime/25 text-white ring-1 ring-lime/50 rounded-2xl"
                       : isUser
                       ? "bg-green text-white rounded-[18px_18px_4px_18px]"
-                      : "bg-card text-ink border border-border-subtle/80 rounded-[4px_18px_18px_18px]"
+                      : "bg-card text-ink rounded-[4px_18px_18px_18px]"
                   }`}
                 >
                   {msg.replyTo && (
@@ -516,7 +516,7 @@ export function AIAssistant() {
                     {msg.suggestions.map((item) => (
                       <div
                         key={item.id}
-                        className="rounded-2xl bg-card border border-border-subtle/80 hover:border-lime/35 transition-all p-2.5 flex items-center justify-between gap-2.5"
+                        className="rounded-2xl bg-card hover:bg-green/15 transition-all p-2.5 flex items-center justify-between gap-2.5"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-bg shrink-0">
@@ -574,7 +574,7 @@ export function AIAssistant() {
           })}
 
           {loading && (
-            <div className="self-start flex gap-1.5 px-4 py-3.5 bg-card border border-border-subtle/80 rounded-[18px_18px_18px_4px]">
+            <div className="self-start flex gap-1.5 px-4 py-3.5 bg-card rounded-[18px_18px_18px_4px]">
               <span className="w-[7px] h-[7px] rounded-full bg-lime animate-bounce" />
               <span className="w-[7px] h-[7px] rounded-full bg-lime animate-bounce [animation-delay:0.16s]" />
               <span className="w-[7px] h-[7px] rounded-full bg-lime animate-bounce [animation-delay:0.32s]" />
@@ -584,8 +584,8 @@ export function AIAssistant() {
 
         {/* Telegram-Style Quote Reply Bar */}
         <div
-          className={`bg-card border-l-[3px] border-lime px-4 flex items-center justify-between overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-            replyTarget ? "max-h-20 opacity-100 py-2.5" : "max-h-0 opacity-0 py-0"
+          className={`bg-bg border-l-[3px] border-lime mx-4 pl-3 pr-2 flex items-center justify-between overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+            replyTarget ? "max-h-20 opacity-100 py-2" : "max-h-0 opacity-0 py-0"
           }`}
         >
           <div className="min-w-0 pr-3">
@@ -606,27 +606,27 @@ export function AIAssistant() {
           </button>
         </div>
 
-        {/* Quick Prompts Row */}
-        <div className="bg-card px-3.5 pt-2.5 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-border-subtle">
+        {/* Quick Prompts Row (seamless, borderless) */}
+        <div className="bg-bg px-4 pt-2 flex gap-1.5 overflow-x-auto no-scrollbar">
           {quickPrompts.map((prompt) => (
             <button
               key={prompt}
               type="button"
               onClick={() => void handleSend(prompt)}
-              className="shrink-0 px-3 py-1.5 rounded-full bg-bg hover:bg-green text-[10.5px] font-medium text-ink/85 hover:text-white border border-border-subtle/70 transition-colors cursor-pointer"
+              className="shrink-0 px-3 py-1.5 rounded-full bg-card hover:bg-green text-[10.5px] font-medium text-ink/85 hover:text-white transition-colors cursor-pointer"
             >
               {prompt}
             </button>
           ))}
         </div>
 
-        {/* Bottom Input Wrap */}
+        {/* Bottom Input Wrap (seamless, borderless) */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             void handleSend();
           }}
-          className="px-3.5 pt-2.5 pb-4 flex items-center gap-2 bg-card"
+          className="px-4 pt-2.5 pb-4 flex items-center gap-2 bg-bg"
         >
           <input
             ref={inputRef}
@@ -634,7 +634,7 @@ export function AIAssistant() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask anything about groceries..."
-            className="flex-1 rounded-full bg-bg border border-border-subtle px-4 py-2.5 text-[13px] text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35 transition-all"
+            className="flex-1 rounded-full bg-card px-4 py-2.5 text-[13px] text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/30 transition-all"
           />
           <button
             type="submit"
@@ -657,7 +657,7 @@ export function AIAssistant() {
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.14 }}
             style={{ left: contextMenu.x, top: contextMenu.y }}
-            className="fixed z-[2000] min-w-[152px] rounded-xl bg-card border border-border-subtle shadow-[0_14px_38px_-8px_rgba(0,0,0,0.6)] py-1.5"
+            className="fixed z-[2000] min-w-[152px] rounded-xl bg-card shadow-[0_14px_38px_-8px_rgba(0,0,0,0.6)] py-1.5"
           >
             <button
               type="button"
