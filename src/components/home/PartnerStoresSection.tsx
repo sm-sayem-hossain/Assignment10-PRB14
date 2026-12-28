@@ -60,7 +60,7 @@ export function PartnerStoresSection() {
             />
             <motion.div whileTap={prefersReduced ? undefined : PRESS_TAP}>
               <Link
-                href="/shop"
+                href="/shop?view=stores"
                 className="inline-flex items-center gap-2 rounded-full bg-green hover:bg-green-dark text-white px-7 py-3 text-sm font-semibold transition-colors"
               >
                 <span>Explore all stores</span>

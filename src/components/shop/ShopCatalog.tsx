@@ -61,6 +61,11 @@ export function ShopCatalog() {
       initialCategory={searchParams.get("category") || "All"}
       initialStore={searchParams.get("store") || "All"}
       initialSort={searchParams.get("sort") || "featured"}
+      initialFilter={
+        (searchParams.get("filter") as "all" | "in-stock" | "offers" | "organic") ||
+        "all"
+      }
+      initialViewStores={searchParams.get("view") === "stores"}
     />
   );
 }
@@ -69,10 +74,14 @@ function ShopCatalogInner({
   initialCategory,
   initialStore,
   initialSort,
+  initialFilter,
+  initialViewStores,
 }: {
   initialCategory: string;
   initialStore: string;
   initialSort: string;
+  initialFilter: "all" | "in-stock" | "offers" | "organic";
+  initialViewStores: boolean;
 }) {
   const { products } = useStoreData();
   const { stores } = useAuth();
@@ -84,7 +93,8 @@ function ShopCatalogInner({
   const [selectedStore, setSelectedStore] = useState<string>(initialStore);
   const [availabilityFilter, setAvailabilityFilter] = useState<
     "all" | "in-stock" | "offers" | "organic"
-  >("all");
+  >(initialFilter);
+  const [showStoresStrip, setShowStoresStrip] = useState<boolean>(initialViewStores);
   const [maxPrice, setMaxPrice] = useState<number>(1600);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState(initialSort);
@@ -453,6 +463,70 @@ function ShopCatalogInner({
           </div>
         </div>
       </div>
+
+      {/* Interactive Partner Stores Directory Strip (when coming from "Explore all stores") */}
+      {showStoresStrip && (
+        <div className="mb-6 rounded-[22px] bg-card p-4 sm:p-5 space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm sm:text-base font-bold text-ink">
+                Partner Grocery Stores ({stores.filter((s) => s.isActive).length})
+              </h2>
+              <p className="text-xs text-mute">
+                Pick a store to filter its fresh inventory below.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowStoresStrip(false)}
+              className="w-8 h-8 rounded-full bg-bg text-mute hover:text-ink flex items-center justify-center cursor-pointer"
+              aria-label="Hide stores strip"
+            >
+              <X size={14} />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {stores
+              .filter((s) => s.isActive)
+              .map((store) => {
+                const active = selectedStore === store.id;
+                const count = products.filter((p) => p.storeId === store.id).length;
+                return (
+                  <button
+                    key={store.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedStore(active ? "All" : store.id);
+                      setCurrentPage(1);
+                      scrollTo(catalogRef.current, 16);
+                    }}
+                    className={`rounded-2xl p-3.5 text-left transition-colors cursor-pointer ${
+                      active
+                        ? "bg-green text-white"
+                        : "bg-bg hover:bg-sky/35 text-ink"
+                    }`}
+                  >
+                    <p className="text-xs font-bold truncate">{store.name}</p>
+                    <p
+                      className={`text-[11px] truncate mt-0.5 ${
+                        active ? "text-white/80" : "text-mute"
+                      }`}
+                    >
+                      {store.location} · {store.deliveryEta}
+                    </p>
+                    <p
+                      className={`font-mono-tabular text-[11px] font-semibold mt-1.5 ${
+                        active ? "text-lime" : "text-lime"
+                      }`}
+                    >
+                      {count} items
+                    </p>
+                  </button>
+                );
+              })}
+          </div>
+        </div>
+      )}
 
       {/* Quick Tinted Category Pills */}
       <div

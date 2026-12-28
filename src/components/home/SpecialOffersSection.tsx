@@ -55,7 +55,7 @@ export function SpecialOffersSection() {
             className="shrink-0"
           >
             <Link
-              href="/shop?sort=savings"
+              href="/shop?filter=offers&sort=savings"
               className="inline-flex items-center gap-2 rounded-full bg-green hover:bg-green-dark text-white px-6 py-2.5 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
             >
               <span>View all offers</span>
