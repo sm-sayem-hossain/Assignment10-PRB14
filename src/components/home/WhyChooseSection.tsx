@@ -97,7 +97,7 @@ export function WhyChooseSection() {
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/30 to-transparent group-hover:via-ink/50 transition-opacity duration-[400ms]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08120c]/90 via-[#08120c]/50 to-[#08120c]/10 group-hover:from-[#08120c]/95 group-hover:via-[#08120c]/65 transition-all duration-[400ms]" />
 
                 <div className="absolute left-5 right-4 top-[50%] z-10">
                   <h3 className="relative text-[1.18rem] font-bold tracking-[0.02em] pb-[6px] mb-[6px]">

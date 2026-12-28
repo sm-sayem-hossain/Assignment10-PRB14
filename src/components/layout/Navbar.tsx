@@ -110,7 +110,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 w-screen h-screen bg-ink/25 backdrop-blur-sm z-40"
+            className="fixed inset-0 w-screen h-screen bg-black/45 backdrop-blur-sm z-40"
             onClick={() => setMegaOpen(false)}
           />
         )}
@@ -263,7 +263,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
                   className={`flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors ${
                     isHomeTop
                       ? "bg-lime text-hero-pale-ink hover:bg-card"
-                      : "bg-ink text-white hover:bg-green"
+                      : "bg-green text-white hover:bg-green-dark"
                   }`}
                   aria-label="Profile menu"
                 >
@@ -446,7 +446,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-ink/45 backdrop-blur-sm z-[60] md:hidden"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] md:hidden"
               onClick={() => setMobileSheetOpen(false)}
             />
             <motion.div
