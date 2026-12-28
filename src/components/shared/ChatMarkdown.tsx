@@ -21,7 +21,7 @@ function renderInline(text: string): React.ReactNode[] {
       (token.startsWith("__") && token.endsWith("__"))
     ) {
       nodes.push(
-        <strong key={key++} className="font-semibold text-[#FFFFFF]">
+        <strong key={key++} className="font-semibold text-[#0D110D]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -29,14 +29,14 @@ function renderInline(text: string): React.ReactNode[] {
       nodes.push(
         <code
           key={key++}
-          className="px-1.5 py-0.5 rounded bg-black/25 font-mono text-[11.5px] text-[#C9DC73]"
+          className="px-1.5 py-0.5 rounded bg-[#EEF1E8] font-mono text-[11.5px] text-[#1C2F1C]"
         >
           {token.slice(1, -1)}
         </code>
       );
     } else if (token.startsWith("*") && token.endsWith("*")) {
       nodes.push(
-        <em key={key++} className="italic text-[#F9FAF4]/90">
+        <em key={key++} className="italic text-[#3F463F]">
           {token.slice(1, -1)}
         </em>
       );
@@ -69,7 +69,7 @@ export function ChatMarkdown({ content }: { content: string }) {
 
     // Horizontal rule
     if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
-      blocks.push(<hr key={blockKey++} className="border-white/12 my-2" />);
+      blocks.push(<hr key={blockKey++} className="border-[#E6E8E3] my-2" />);
       i++;
       continue;
     }
@@ -80,7 +80,7 @@ export function ChatMarkdown({ content }: { content: string }) {
       blocks.push(
         <p
           key={blockKey++}
-          className="text-[13.5px] font-semibold text-[#FFFFFF] pt-1"
+          className="text-[13.5px] font-semibold text-[#0D110D] pt-1"
         >
           {renderInline(headingMatch[2])}
         </p>
@@ -99,10 +99,10 @@ export function ChatMarkdown({ content }: { content: string }) {
       blocks.push(
         <ul key={blockKey++} className="space-y-1.5 pl-0.5">
           {items.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2 leading-[1.52]">
+            <li key={idx} className="flex items-start gap-2.5 leading-[1.52]">
               <span
                 aria-hidden="true"
-                className="w-1.5 h-1.5 rounded-full bg-[#C9DC73] mt-[7px] shrink-0"
+                className="w-1.5 h-1.5 rounded-full bg-[#1C2F1C] mt-[7px] shrink-0"
               />
               <span className="min-w-0 break-words">{renderInline(item)}</span>
             </li>
@@ -124,7 +124,7 @@ export function ChatMarkdown({ content }: { content: string }) {
         <ol key={blockKey++} className="space-y-1.5 pl-0.5">
           {items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2 leading-[1.52]">
-              <span className="text-[11.5px] font-semibold font-mono-tabular text-[#C9DC73] mt-[1px] shrink-0">
+              <span className="text-[11.5px] font-semibold font-mono-tabular text-[#1C2F1C] mt-[1px] shrink-0">
                 {item.num}.
               </span>
               <span className="min-w-0 break-words">
@@ -162,11 +162,11 @@ export function ChatMarkdown({ content }: { content: string }) {
       blocks.push(
         <div
           key={blockKey++}
-          className="overflow-x-auto rounded-xl bg-black/20 my-1"
+          className="overflow-x-auto rounded-xl bg-[#F4F6EE] my-1"
         >
           <table className="w-full text-left text-[11.5px]">
             <thead>
-              <tr className="border-b border-white/10 text-[#C9DC73]">
+              <tr className="border-b border-[#E2E6DC] text-[#1C2F1C]">
                 {headers.map((h, idx) => (
                   <th key={idx} className="px-2.5 py-1.5 font-semibold whitespace-nowrap">
                     {renderInline(h)}
@@ -174,7 +174,7 @@ export function ChatMarkdown({ content }: { content: string }) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/8">
+            <tbody className="divide-y divide-[#E9EDE3]">
               {rows.map((r, rIdx) => (
                 <tr key={rIdx}>
                   {r.map((cell, cIdx) => (

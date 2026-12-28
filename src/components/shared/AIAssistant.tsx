@@ -380,7 +380,7 @@ export function AIAssistant() {
         }`}
       >
         {/* Detached Pill Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 rounded-full bg-[#142414]/92 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.24)] mb-3">
+        <div className="flex items-center justify-between px-5 py-3.5 rounded-full bg-[#1C2F1C] shadow-[0_14px_34px_-10px_rgba(20,36,20,0.42)] mb-3">
           <div className="flex items-center gap-3 min-w-0">
             <AssistantAvatarMark className="w-8 h-8 shrink-0" dark />
             <div className="flex flex-col min-w-0">
@@ -388,7 +388,7 @@ export function AIAssistant() {
                 <span>GreenBasket</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C9DC73] animate-gentle-pulse shrink-0" />
               </div>
-              <span className="text-[10px] text-[#B9C7BA] mt-1 truncate">
+              <span className="text-[10px] text-[#C6D1C3] mt-1 truncate">
                 {activeModelLabel}
               </span>
             </div>
@@ -401,16 +401,16 @@ export function AIAssistant() {
               setContextMenu(null);
             }}
             aria-label="Close chat"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#F9FAF4]/65 hover:text-[#F9FAF4] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#F9FAF4]/75 hover:bg-white/10 hover:text-[#FFFFFF] transition-colors cursor-pointer"
           >
-            <X size={20} strokeWidth={1.8} />
+            <X size={18} strokeWidth={1.8} />
           </button>
         </div>
 
-        {/* Frosted Glass Messages Container (rounded top corners) */}
+        {/* Crisp Ivory Frosted Messages Container (rounded top corners) */}
         <div
           ref={scrollRef}
-          className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-3.5 bg-[#142414]/82 backdrop-blur-2xl rounded-t-[24px] no-scrollbar"
+          className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-3.5 bg-[#F9FAF4]/96 backdrop-blur-2xl rounded-t-[24px] shadow-[0_24px_60px_-20px_rgba(20,36,20,0.28)] no-scrollbar"
         >
           {messages.map((msg) => {
             const isUser = msg.role === "user";
@@ -429,24 +429,36 @@ export function AIAssistant() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
-                  className={`max-w-[87%] px-4 py-3 text-[13.5px] leading-[1.55] shadow-[0_2px_6px_rgba(0,0,0,0.12)] transition-colors duration-300 ${
+                  className={`max-w-[87%] px-4 py-3 text-[13.5px] leading-[1.55] transition-colors duration-300 ${
                     isHighlighted
-                      ? "bg-[#F9FAF4]/30 text-[#FFFFFF]"
+                      ? "bg-[#C9DC73]/45 text-[#0D110D] shadow-sm"
                       : isUser
-                      ? "bg-[#C9DC73]/24 text-[#F9FAF4] rounded-[18px_18px_4px_18px]"
-                      : "bg-[#FFFFFF]/8 text-[#F9FAF4]/95 rounded-[4px_18px_18px_18px]"
+                      ? "bg-[#1C2F1C] text-[#F9FAF4] rounded-[18px_18px_4px_18px] shadow-[0_8px_20px_-10px_rgba(20,36,20,0.35)]"
+                      : "bg-[#FFFFFF] text-[#222822] rounded-[4px_18px_18px_18px] shadow-[0_6px_22px_-12px_rgba(20,36,20,0.16)]"
                   }`}
                 >
                   {msg.replyTo && (
                     <button
                       type="button"
                       onClick={() => scrollToMessage(msg.replyTo!.id)}
-                      className="w-full text-left border-l-[3px] border-[#C9DC73]/75 bg-black/20 hover:bg-black/30 rounded-r-md px-2.5 py-1.5 mb-2 text-[11.5px] transition-colors cursor-pointer"
+                      className={`w-full text-left border-l-[3px] rounded-r-md px-2.5 py-1.5 mb-2 text-[11.5px] transition-colors cursor-pointer ${
+                        isUser
+                          ? "border-[#C9DC73] bg-white/10 hover:bg-white/16"
+                          : "border-[#1C2F1C] bg-[#F4F6EE] hover:bg-[#EAEFE4]"
+                      }`}
                     >
-                      <div className="font-semibold text-[#C9DC73] mb-0.5">
+                      <div
+                        className={`font-semibold mb-0.5 ${
+                          isUser ? "text-[#C9DC73]" : "text-[#1C2F1C]"
+                        }`}
+                      >
                         {msg.replyTo.author}
                       </div>
-                      <div className="text-[#F9FAF4]/75 truncate max-w-[340px]">
+                      <div
+                        className={`truncate max-w-[340px] ${
+                          isUser ? "text-[#F9FAF4]/80" : "text-[#646B64]"
+                        }`}
+                      >
                         {msg.replyTo.text}
                       </div>
                     </button>
@@ -465,10 +477,10 @@ export function AIAssistant() {
                     {msg.suggestions.map((item) => (
                       <div
                         key={item.id}
-                        className="rounded-2xl bg-[#FFFFFF]/10 hover:bg-[#FFFFFF]/14 transition-colors p-2.5 flex items-center justify-between gap-2.5"
+                        className="rounded-2xl bg-[#FFFFFF] hover:bg-[#FDFDFB] transition-all p-2.5 flex items-center justify-between gap-2.5 shadow-[0_6px_20px_-12px_rgba(20,36,20,0.18)]"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#1C2F1C] shrink-0">
+                          <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-[#F4F6EE] shrink-0">
                             <Image
                               src={item.image}
                               alt={item.name}
@@ -481,12 +493,12 @@ export function AIAssistant() {
                             <Link
                               href={`/shop/${item.id}`}
                               onClick={() => setOpen(false)}
-                              className="text-xs font-semibold text-[#F9FAF4] hover:text-[#C9DC73] line-clamp-1 flex items-center gap-1 transition-colors"
+                              className="text-xs font-semibold text-[#0D110D] hover:text-[#1C2F1C] line-clamp-1 flex items-center gap-1 transition-colors"
                             >
                               <span className="truncate">{item.name}</span>
-                              <ArrowUpRight size={11} className="shrink-0" />
+                              <ArrowUpRight size={11} className="shrink-0 text-[#646B64]" />
                             </Link>
-                            <p className="text-[10.5px] text-[#B9C7BA] font-mono-tabular">
+                            <p className="text-[11px] text-[#646B64] font-mono-tabular mt-0.5">
                               {item.unit} · {formatCurrency(item.discountPrice ?? item.price)}
                             </p>
                           </div>
@@ -496,7 +508,7 @@ export function AIAssistant() {
                           type="button"
                           onClick={() => addToCart(item, 1)}
                           aria-label={`Add ${item.name} to basket`}
-                          className="w-8 h-8 rounded-full bg-[#C9DC73] hover:bg-[#F9FAF4] text-[#142414] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                          className="w-8 h-8 rounded-full bg-[#1C2F1C] hover:bg-[#0D110D] text-[#F9FAF4] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                         >
                           <ShoppingBag size={13} />
                         </button>
@@ -509,7 +521,7 @@ export function AIAssistant() {
                         onClick={() => {
                           msg.suggestions?.forEach((item) => addToCart(item, 1));
                         }}
-                        className="w-full py-2 rounded-full bg-[#C9DC73]/18 hover:bg-[#C9DC73] text-[#C9DC73] hover:text-[#142414] text-[11px] font-semibold transition-colors cursor-pointer"
+                        className="w-full py-2.5 rounded-full bg-[#1C2F1C]/8 hover:bg-[#1C2F1C] text-[#1C2F1C] hover:text-[#F9FAF4] text-[11px] font-semibold transition-colors cursor-pointer"
                       >
                         Add all {msg.suggestions.length} items to basket
                       </button>
@@ -521,25 +533,25 @@ export function AIAssistant() {
           })}
 
           {loading && (
-            <div className="self-start flex gap-1.5 px-4 py-3.5 bg-[#FFFFFF]/10 rounded-[18px_18px_18px_4px]">
-              <span className="w-[7px] h-[7px] rounded-full bg-[#F9FAF4]/50 animate-bounce" />
-              <span className="w-[7px] h-[7px] rounded-full bg-[#F9FAF4]/50 animate-bounce [animation-delay:0.16s]" />
-              <span className="w-[7px] h-[7px] rounded-full bg-[#F9FAF4]/50 animate-bounce [animation-delay:0.32s]" />
+            <div className="self-start flex gap-1.5 px-4 py-3.5 bg-[#FFFFFF] rounded-[18px_18px_18px_4px] shadow-[0_6px_20px_-12px_rgba(20,36,20,0.16)]">
+              <span className="w-[7px] h-[7px] rounded-full bg-[#1C2F1C]/65 animate-bounce" />
+              <span className="w-[7px] h-[7px] rounded-full bg-[#1C2F1C]/65 animate-bounce [animation-delay:0.16s]" />
+              <span className="w-[7px] h-[7px] rounded-full bg-[#1C2F1C]/65 animate-bounce [animation-delay:0.32s]" />
             </div>
           )}
         </div>
 
         {/* Telegram-Style Quote Reply Bar */}
         <div
-          className={`bg-[#142414]/94 backdrop-blur-xl border-l-[3px] border-[#C9DC73] px-4 flex items-center justify-between overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+          className={`bg-[#FFFFFF] border-l-[3px] border-[#1C2F1C] px-4 flex items-center justify-between overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
             replyTarget ? "max-h-20 opacity-100 py-2.5" : "max-h-0 opacity-0 py-0"
           }`}
         >
           <div className="min-w-0 pr-3">
-            <div className="text-[11px] font-semibold text-[#C9DC73]">
+            <div className="text-[11px] font-semibold text-[#1C2F1C]">
               Reply to {replyTarget?.role === "user" ? "You" : "GreenBasket AI"}
             </div>
-            <div className="text-xs text-[#F9FAF4]/75 truncate max-w-[390px]">
+            <div className="text-xs text-[#646B64] truncate max-w-[390px]">
               {replyTarget?.text}
             </div>
           </div>
@@ -547,20 +559,20 @@ export function AIAssistant() {
             type="button"
             onClick={() => setReplyTarget(null)}
             aria-label="Cancel reply"
-            className="text-[#F9FAF4]/60 hover:text-[#F9FAF4] cursor-pointer shrink-0"
+            className="text-[#646B64] hover:text-[#0D110D] cursor-pointer shrink-0"
           >
             <X size={16} />
           </button>
         </div>
 
         {/* Quick Prompts Row */}
-        <div className="bg-[#142414]/86 backdrop-blur-2xl px-4 pt-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="bg-[#F9FAF4]/96 backdrop-blur-2xl px-4 pt-2.5 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-[#E9EDE3]">
           {QUICK_PROMPTS.map((prompt) => (
             <button
               key={prompt}
               type="button"
               onClick={() => void handleSend(prompt)}
-              className="shrink-0 px-3 py-1.5 rounded-full bg-[#FFFFFF]/8 hover:bg-[#FFFFFF]/16 text-[10.5px] font-medium text-[#DCE5DA] transition-colors cursor-pointer"
+              className="shrink-0 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#1C2F1C] text-[10.5px] font-medium text-[#3F463F] hover:text-[#F9FAF4] shadow-[0_2px_10px_-6px_rgba(20,36,20,0.2)] transition-colors cursor-pointer"
             >
               {prompt}
             </button>
@@ -573,7 +585,7 @@ export function AIAssistant() {
             e.preventDefault();
             void handleSend();
           }}
-          className="px-4 pt-3.5 pb-5 flex items-center gap-2.5 bg-[#142414]/88 backdrop-blur-2xl rounded-b-[24px]"
+          className="px-4 pt-3 pb-4 flex items-center gap-2.5 bg-[#F9FAF4]/96 backdrop-blur-2xl rounded-b-[24px] shadow-[0_24px_50px_-20px_rgba(20,36,20,0.28)]"
         >
           <input
             ref={inputRef}
@@ -581,13 +593,13 @@ export function AIAssistant() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask anything about groceries..."
-            className="flex-1 rounded-full bg-[#FFFFFF]/7 focus:bg-[#FFFFFF]/12 px-5 py-2.5 text-[13.5px] text-[#F9FAF4] placeholder:text-[#F9FAF4]/35 focus:outline-none focus:ring-2 focus:ring-[#C9DC73]/30 transition-all"
+            className="flex-1 rounded-full bg-[#FFFFFF] px-5 py-2.5 text-[13.5px] text-[#0D110D] placeholder:text-[#7A817A] shadow-[0_2px_12px_-6px_rgba(20,36,20,0.16)] focus:outline-none focus:ring-2 focus:ring-[#1C2F1C]/20 transition-all"
           />
           <button
             type="submit"
             disabled={!input.trim() || loading}
             aria-label="Send message"
-            className="w-[42px] h-[42px] rounded-full bg-[#FFFFFF]/10 hover:bg-[#C9DC73] hover:text-[#142414] disabled:opacity-40 text-[#F9FAF4] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="w-[42px] h-[42px] rounded-full bg-[#1C2F1C] hover:bg-[#0D110D] disabled:opacity-40 text-[#F9FAF4] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             <ArrowRight size={17} />
           </button>
@@ -604,14 +616,14 @@ export function AIAssistant() {
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.14 }}
             style={{ left: contextMenu.x, top: contextMenu.y }}
-            className="fixed z-[2000] min-w-[152px] rounded-xl bg-[#142414]/95 backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.45)] py-1.5"
+            className="fixed z-[2000] min-w-[152px] rounded-xl bg-[#FFFFFF] shadow-[0_14px_38px_-8px_rgba(20,36,20,0.3)] py-1.5"
           >
             <button
               type="button"
               onClick={() => handleStartReply(contextMenu.msg)}
-              className="w-full px-4 py-2.5 text-left text-xs font-medium text-[#F9FAF4] hover:bg-[#FFFFFF]/10 flex items-center gap-2.5 cursor-pointer transition-colors"
+              className="w-full px-4 py-2.5 text-left text-xs font-medium text-[#0D110D] hover:bg-[#F4F6EE] flex items-center gap-2.5 cursor-pointer transition-colors"
             >
-              <CornerUpLeft size={14} className="text-[#C9DC73]" />
+              <CornerUpLeft size={14} className="text-[#1C2F1C]" />
               <span>Reply</span>
             </button>
           </motion.div>
