@@ -1,23 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f9faf4;
-  --bg-surface: #ffffff;
-  --bg-forest: #1c2f1c;
-  --bg-forest-deep: #142414;
-  --ink-primary: #0d110d;
-  --ink-muted: #646b64;
-  --accent-lime: #c9dc73;
-  --border-subtle: #e6e8e3;
+  /* Core Palette */
+  --bg: #f7faf6;
+  --card: #ffffff;
+  --ink: #10231a;
+  --mute: #66756c;
+  --green: #14653f;
+  --green-dark: #0f5434;
+  --lime: #b8f26a;
+  --sky: #cfeaf6;
+  --hero-gradient: linear-gradient(#0f5434, #2f8a58 55%, #d9f2d0);
+  --banner-gradient: linear-gradient(#cfeaf6, #ffffff);
+  --hero-pale-ink: #0c2e1d;
+
+  /* Category Tints */
+  --tint-vegetable: #5cc46a;
+  --tint-fruit: #4bb8e8;
+  --tint-dairy: #9b86f0;
+  --tint-bakery: #f0707a;
+  --tint-meat: #e879b0;
+  --tint-drinks: #f2b632;
+
+  /* Offer Cards */
+  --offer-1: #14653f;
+  --offer-2: #b92f5c;
+  --offer-3: #b56a00;
+
+  /* Borders & Compatibility Aliases */
+  --border-subtle: #dde6df;
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--card);
+  --bg-forest: var(--green);
+  --bg-forest-deep: var(--green-dark);
+  --ink-primary: var(--ink);
+  --ink-muted: var(--mute);
+  --accent-lime: var(--lime);
 }
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-green: var(--green);
+  --color-green-dark: var(--green-dark);
+  --color-lime: var(--lime);
+  --color-sky: var(--sky);
+  --color-hero-pale-ink: var(--hero-pale-ink);
+  --color-border-subtle: var(--border-subtle);
+  --color-tint-vegetable: var(--tint-vegetable);
+  --color-tint-fruit: var(--tint-fruit);
+  --color-tint-dairy: var(--tint-dairy);
+  --color-tint-bakery: var(--tint-bakery);
+  --color-tint-meat: var(--tint-meat);
+  --color-tint-drinks: var(--tint-drinks);
+  --color-offer-1: var(--offer-1);
+  --color-offer-2: var(--offer-2);
+  --color-offer-3: var(--offer-3);
+  --font-sans: var(--font-sans), "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.bg-hero-gradient {
+  background: var(--hero-gradient);
+}
+
+.bg-banner-gradient {
+  background: var(--banner-gradient);
+}
+
+.category-tint {
+  background-color: color-mix(in srgb, var(--cat-tint, var(--green)) 28%, var(--card));
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
+  background-color: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans), "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -70,7 +129,7 @@ input[type="range"].gb-range {
 input[type="range"].gb-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
-  background: #e1e4de;
+  background: var(--border-subtle);
 }
 
 input[type="range"].gb-range::-webkit-slider-thumb {
@@ -79,9 +138,9 @@ input[type="range"].gb-range::-webkit-slider-thumb {
   height: 16px;
   width: 16px;
   border-radius: 9999px;
-  background: #132a17;
+  background: var(--green);
   margin-top: -6px;
-  box-shadow: 0 2px 8px rgba(13, 17, 13, 0.25);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 25%, transparent);
   transition: transform 0.15s ease;
 }
 
@@ -95,8 +154,8 @@ input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #f4f6ee inset;
-  -webkit-text-fill-color: #0d110d;
-  caret-color: #0d110d;
+  -webkit-box-shadow: 0 0 0 1000px color-mix(in srgb, var(--bg) 92%, var(--lime)) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
   transition: background-color 5000s ease-in-out 0s;
 }

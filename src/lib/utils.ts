@@ -20,3 +20,30 @@ export function getDiscountPercent(price: number, discountPrice?: number): numbe
   if (!discountPrice || discountPrice >= price) return 0;
   return Math.round(((price - discountPrice) / price) * 100);
 }
+
+export function getCategoryTintVar(category: string): string {
+  switch (category) {
+    case "Fresh Produce":
+      return "var(--tint-vegetable)";
+    case "Dairy & Eggs":
+      return "var(--tint-dairy)";
+    case "Bakery & Grains":
+      return "var(--tint-bakery)";
+    case "Meat & Seafood":
+      return "var(--tint-meat)";
+    case "Beverages":
+      return "var(--tint-drinks)";
+    case "Pantry Essentials":
+      return "var(--tint-fruit)";
+    case "Artisan Snacks":
+      return "var(--tint-bakery)";
+    default:
+      return "var(--tint-vegetable)";
+  }
+}
+
+export const OFFER_CARD_COLORS = [
+  "var(--offer-1)",
+  "var(--offer-2)",
+  "var(--offer-3)",
+] as const;

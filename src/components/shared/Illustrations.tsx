@@ -7,9 +7,9 @@ export function GreenBasketLogoMark({
   className?: string;
   dark?: boolean;
 }) {
-  const primary = dark ? "#F9FAF4" : "#1C2F1C";
-  const cutout = dark ? "#1C2F1C" : "#F9FAF4";
-  const accent = "#C9DC73";
+  const primary = dark ? "var(--bg)" : "var(--green)";
+  const cutout = dark ? "var(--green)" : "var(--bg)";
+  const accent = "var(--lime)";
 
   return (
     <svg
@@ -54,9 +54,9 @@ export function AssistantAvatarMark({
   className?: string;
   dark?: boolean;
 }) {
-  const body = dark ? "#F9FAF4" : "#1C2F1C";
-  const cut = dark ? "#142414" : "#F9FAF4";
-  const accent = "#C9DC73";
+  const body = dark ? "var(--bg)" : "var(--green)";
+  const cut = dark ? "var(--green-dark)" : "var(--bg)";
+  const accent = "var(--lime)";
 
   return (
     <svg

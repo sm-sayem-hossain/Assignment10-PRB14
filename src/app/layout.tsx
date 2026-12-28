@@ -30,7 +30,7 @@ export default function RootLayout({
       lang="en"
       className={`${workSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8F9F5] text-[#0D110D]">
+      <body className="min-h-full flex flex-col bg-bg text-ink">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>
