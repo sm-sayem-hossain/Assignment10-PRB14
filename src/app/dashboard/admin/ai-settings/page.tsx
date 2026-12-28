@@ -16,6 +16,16 @@ interface AiModelOption {
   note: string;
 }
 
+interface GroqRateLimitInfo {
+  limitRequests?: number | null;
+  remainingRequests?: number | null;
+  resetRequests?: string | null;
+  limitTokens?: number | null;
+  remainingTokens?: number | null;
+  resetTokens?: string | null;
+  updatedAt?: string;
+}
+
 interface AiProviderItem {
   id: string;
   label: string;
@@ -32,6 +42,7 @@ interface AiProviderItem {
   lastError: string | null;
   lastUsedAt: string | null;
   cooldownUntil: string | null;
+  rateLimits?: GroqRateLimitInfo | null;
 }
 
 interface AiStatusPayload {
@@ -436,6 +447,111 @@ export default function AdminAiSettingsPage() {
                     </p>
                   </div>
                 </div>
+
+                {/* Live Groq Rate Limit Quota */}
+                {(() => {
+                  const rl = item.rateLimits;
+                  if (
+                    !rl ||
+                    (rl.limitRequests == null && rl.limitTokens == null)
+                  ) {
+                    return (
+                      <div className="rounded-2xl bg-bg/70 px-4 py-3 text-[11px] text-mute flex items-center gap-2">
+                        <Activity size={13} className="text-lime/70 shrink-0" />
+                        <span>
+                          Click <strong className="text-ink">Test</strong> or send a chat message to load live Groq rate limits.
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  const reqPct =
+                    rl.limitRequests && rl.remainingRequests != null
+                      ? Math.max(
+                          0,
+                          Math.min(100, Math.round((rl.remainingRequests / rl.limitRequests) * 100))
+                        )
+                      : null;
+                  const tokPct =
+                    rl.limitTokens && rl.remainingTokens != null
+                      ? Math.max(
+                          0,
+                          Math.min(100, Math.round((rl.remainingTokens / rl.limitTokens) * 100))
+                        )
+                      : null;
+                  const barTone = (pct: number) =>
+                    pct <= 10
+                      ? "bg-[#f0707a]"
+                      : pct <= 25
+                      ? "bg-[#f2b632]"
+                      : "bg-lime";
+
+                  return (
+                    <div className="rounded-2xl bg-bg p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-lime flex items-center gap-1.5">
+                          <Activity size={12} />
+                          Live Groq Quota
+                        </span>
+                        {rl.updatedAt && (
+                          <span className="text-[10px] text-mute font-mono-tabular">
+                            {new Date(rl.updatedAt).toLocaleTimeString([], {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                              second: "2-digit",
+                            })}
+                          </span>
+                        )}
+                      </div>
+
+                      {reqPct !== null && (
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between text-[11px] gap-2">
+                            <span className="text-mute">Requests Remaining</span>
+                            <span className="font-mono-tabular font-semibold text-ink">
+                              {rl.remainingRequests?.toLocaleString()} /{" "}
+                              {rl.limitRequests?.toLocaleString()}
+                              {rl.resetRequests ? (
+                                <span className="text-mute font-normal">
+                                  {" "}· resets {rl.resetRequests}
+                                </span>
+                              ) : null}
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-card overflow-hidden">
+                            <div
+                              className={`h-full rounded-full transition-all duration-500 ${barTone(reqPct)}`}
+                              style={{ width: `${reqPct}%` }}
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {tokPct !== null && (
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between text-[11px] gap-2">
+                            <span className="text-mute">Tokens Remaining</span>
+                            <span className="font-mono-tabular font-semibold text-ink">
+                              {rl.remainingTokens?.toLocaleString()} /{" "}
+                              {rl.limitTokens?.toLocaleString()}
+                              {rl.resetTokens ? (
+                                <span className="text-mute font-normal">
+                                  {" "}· resets {rl.resetTokens}
+                                </span>
+                              ) : null}
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-card overflow-hidden">
+                            <div
+                              className={`h-full rounded-full transition-all duration-500 ${barTone(tokPct)}`}
+                              style={{ width: `${tokPct}%` }}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {item.lastError && (
                   <div className="text-[11px] text-[#f0707a] bg-[#f0707a]/15 rounded-2xl px-3.5 py-2.5 space-y-2">
