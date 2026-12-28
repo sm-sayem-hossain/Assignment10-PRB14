@@ -33,6 +33,16 @@ interface AdminAnalyticsStats {
 }
 
 const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const STAT_TINTS = [
+  "#5cc46a",
+  "#4bb8e8",
+  "#9b86f0",
+  "#f0707a",
+  "#e879b0",
+  "#f2b632",
+  "#b8f26a",
+  "#5cc46a",
+] as const;
 
 export default function AdminOverviewPage() {
   const { users, stores } = useAuth();
@@ -118,9 +128,9 @@ export default function AdminOverviewPage() {
     ).length;
     const cancelled = orders.filter((o) => o.orderStatus === "Cancel").length;
     return [
-      { label: "Delivered", value: delivered, color: "#132A17" },
-      { label: "In Progress", value: active, color: "#739162" },
-      { label: "Cancelled", value: cancelled, color: "#D2D8CE" },
+      { label: "Delivered", value: delivered, color: "#5cc46a" },
+      { label: "In Progress", value: active, color: "#f2b632" },
+      { label: "Cancelled", value: cancelled, color: "#f0707a" },
     ];
   }, [orders]);
 
@@ -130,25 +140,29 @@ export default function AdminOverviewPage() {
       title="Platform Overview"
       subtitle="Live marketplace metrics across partner stores, orders, and successful payments"
     >
-      <div className="space-y-8">
-        {/* 8 Required Metrics */}
+      <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
-          {stats.map((stat) => {
+          {stats.map((stat, idx) => {
             const Icon = stat.icon;
+            const tint = STAT_TINTS[idx % STAT_TINTS.length];
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                style={{ "--cat-tint": tint } as React.CSSProperties}
+                className="category-tint rounded-[22px] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#646B64]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink/80">
                     {stat.label}
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#132A17] flex items-center justify-center">
+                  <div
+                    style={{ backgroundColor: tint }}
+                    className="w-8 h-8 rounded-xl text-[#0c1812] flex items-center justify-center shrink-0"
+                  >
                     <Icon size={15} />
                   </div>
                 </div>
-                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-[#0D110D]">
+                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-ink">
                   {stat.value}
                 </span>
               </div>
@@ -177,14 +191,14 @@ export default function AdminOverviewPage() {
         </div>
 
         {/* Recent Orders Table */}
-        <div className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8">
-          <h3 className="text-lg font-semibold tracking-tight text-[#0D110D] mb-5">
+        <div className="rounded-[24px] bg-card p-6 sm:p-8">
+          <h3 className="text-lg font-semibold tracking-tight text-ink mb-5">
             Recent Marketplace Orders
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#646B64]">
+                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute">
                   <th className="pb-4 pr-4">Order</th>
                   <th className="pb-4 pr-4">Customer</th>
                   <th className="pb-4 pr-4">Store</th>
@@ -193,21 +207,21 @@ export default function AdminOverviewPage() {
                   <th className="pb-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E8E3]">
+              <tbody className="divide-y divide-border-subtle">
                 {orders.slice(0, 6).map((order) => (
-                  <tr key={order.id} className="hover:bg-[#FFFFFF]/50 transition-colors">
-                    <td className="py-3.5 pr-4 font-mono-tabular font-bold text-[#0D110D]">
+                  <tr key={order.id} className="hover:bg-bg/60 transition-colors">
+                    <td className="py-3.5 pr-4 font-mono-tabular font-bold text-ink">
                       {order.orderNumber}
                     </td>
-                    <td className="py-3.5 pr-4 font-semibold">{order.customerName}</td>
-                    <td className="py-3.5 pr-4 text-[#646B64]">{order.storeName}</td>
-                    <td className="py-3.5 pr-4 font-mono-tabular font-bold">
+                    <td className="py-3.5 pr-4 font-semibold text-ink">{order.customerName}</td>
+                    <td className="py-3.5 pr-4 text-mute">{order.storeName}</td>
+                    <td className="py-3.5 pr-4 font-mono-tabular font-bold text-ink">
                       {formatCurrency(order.totalAmount)}
                     </td>
-                    <td className="py-3.5 pr-4 text-[#132A17] font-semibold">
+                    <td className="py-3.5 pr-4 text-lime font-semibold">
                       {order.paymentStatus}
                     </td>
-                    <td className="py-3.5 font-semibold text-[#0D110D]">
+                    <td className="py-3.5 font-semibold text-ink">
                       {order.orderStatus}
                     </td>
                   </tr>

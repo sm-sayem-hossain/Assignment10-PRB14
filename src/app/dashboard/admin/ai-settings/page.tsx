@@ -222,19 +222,19 @@ export default function AdminAiSettingsPage() {
       subtitle="Monitor Groq key usage, switch active models, and manage automatic failover"
     >
       {loading ? (
-        <div className="rounded-3xl bg-white p-10 text-center text-xs text-[#646B64]">
+        <div className="rounded-[24px] bg-card p-10 text-center text-xs text-mute">
           Loading live provider status...
         </div>
       ) : authNeeded ? (
         <form
           onSubmit={handleServerLogin}
-          className="max-w-md rounded-3xl bg-white p-7 space-y-4 shadow-[0_12px_36px_-18px_rgba(13,17,13,0.12)]"
+          className="max-w-md rounded-[24px] bg-card p-7 space-y-4"
         >
-          <div className="flex items-center gap-2.5 text-[#132A17]">
+          <div className="flex items-center gap-2.5 text-lime">
             <Cpu size={18} />
-            <h2 className="text-base font-semibold">Connect Live Admin Session</h2>
+            <h2 className="text-base font-semibold text-ink">Connect Live Admin Session</h2>
           </div>
-          <p className="text-xs text-[#646B64] leading-relaxed">
+          <p className="text-xs text-mute leading-relaxed">
             Authenticate with the live backend admin account (`admin@greenbasket.com`) to inspect API key health, token usage, and switch active AI models.
           </p>
           <input
@@ -243,31 +243,31 @@ export default function AdminAiSettingsPage() {
             value={adminPassword}
             onChange={(e) => setAdminPassword(e.target.value)}
             placeholder="Admin password"
-            className="w-full rounded-2xl bg-[#F8F9F5] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+            className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
           />
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-3 rounded-full bg-[#132A17] hover:bg-[#0D110D] text-white text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+            className="w-full py-3 rounded-full bg-green hover:bg-green-dark text-white text-xs font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50"
           >
             {saving ? "Connecting..." : "Connect Admin AI Console"}
           </button>
         </form>
       ) : status ? (
-        <div className="space-y-7">
+        <div className="space-y-6">
           {/* Top Controls */}
-          <div className="rounded-3xl bg-white p-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-[24px] bg-card p-6 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-6">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#646B64]">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-mute">
                   Active Model
                 </p>
-                <p className="font-mono-tabular text-sm font-semibold text-[#0D110D] mt-0.5">
+                <p className="font-mono-tabular text-sm font-semibold text-ink mt-0.5">
                   {status.config.activeModel}
                 </p>
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#646B64]">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-mute">
                   Auto Failover
                 </p>
                 <button
@@ -278,8 +278,8 @@ export default function AdminAiSettingsPage() {
                   }
                   className={`mt-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                     status.config.autoFailover
-                      ? "bg-[#132A17] text-white"
-                      : "bg-[#F2F3EF] text-[#646B64]"
+                      ? "bg-green text-white"
+                      : "bg-bg text-mute"
                   }`}
                 >
                   <Zap size={12} />
@@ -294,7 +294,7 @@ export default function AdminAiSettingsPage() {
               <button
                 type="button"
                 onClick={() => fetchStatus(token)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F8F9F5] hover:bg-[#ECEEE8] text-xs font-medium text-[#0D110D] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-bg hover:bg-green/25 text-xs font-medium text-ink cursor-pointer"
               >
                 <RefreshCw size={13} />
                 <span>Refresh</span>
@@ -303,7 +303,7 @@ export default function AdminAiSettingsPage() {
                 type="button"
                 onClick={handleResetStats}
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F8F9F5] hover:bg-[#F7EFEF] text-xs font-medium text-[#646B64] hover:text-[#8C4742] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-bg hover:bg-[#f0707a]/20 text-xs font-medium text-mute hover:text-[#f0707a] cursor-pointer"
               >
                 <RotateCcw size={13} />
                 <span>Reset Stats</span>
@@ -312,8 +312,8 @@ export default function AdminAiSettingsPage() {
           </div>
 
           {/* Model Switcher */}
-          <div className="rounded-3xl bg-white p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#0D110D]">
+          <div className="rounded-[24px] bg-card p-6 space-y-4">
+            <h2 className="text-base font-semibold text-ink">
               Instant Model Switch
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -327,20 +327,20 @@ export default function AdminAiSettingsPage() {
                     onClick={() => updateConfig({ activeModel: model.id })}
                     className={`rounded-2xl p-4 text-left transition-all cursor-pointer ${
                       active
-                        ? "bg-[#132A17] text-white"
-                        : "bg-[#F8F9F5] hover:bg-[#EFF1EC] text-[#0D110D]"
+                        ? "bg-green text-white"
+                        : "bg-bg hover:bg-sky/35 text-ink"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
                       <span className="text-[10px] uppercase tracking-[0.16em] opacity-75">
                         {model.provider}
                       </span>
-                      {active && <Check size={14} className="text-[#C9DC73]" />}
+                      {active && <Check size={14} className="text-lime" />}
                     </div>
                     <p className="text-xs font-semibold">{model.label}</p>
                     <p
                       className={`text-[11px] mt-1 ${
-                        active ? "text-white/75" : "text-[#646B64]"
+                        active ? "text-white/80" : "text-mute"
                       }`}
                     >
                       {model.note}
@@ -356,21 +356,21 @@ export default function AdminAiSettingsPage() {
             {status.providers.map((item) => (
               <div
                 key={item.id}
-                className="rounded-3xl bg-white p-6 space-y-5 flex flex-col justify-between"
+                className="rounded-[24px] bg-card p-6 space-y-5 flex flex-col justify-between"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-base font-semibold text-[#0D110D]">
+                      <h3 className="text-base font-semibold text-ink">
                         {item.label}
                       </h3>
                       {item.isActive && (
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#132A17] bg-[#C9DC73] px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-hero-pale-ink bg-lime px-2 py-0.5 rounded-full">
                           Active
                         </span>
                       )}
                     </div>
-                    <p className="font-mono-tabular text-xs text-[#646B64] mt-1">
+                    <p className="font-mono-tabular text-xs text-mute mt-1">
                       {item.maskedKey}
                     </p>
                   </div>
@@ -378,19 +378,19 @@ export default function AdminAiSettingsPage() {
                   <span
                     className={`flex items-center gap-1.5 text-xs font-medium ${
                       item.status === "healthy"
-                        ? "text-[#132A17]"
+                        ? "text-lime"
                         : item.status === "cooldown"
-                        ? "text-[#8C4742]"
-                        : "text-[#646B64]"
+                        ? "text-[#f0707a]"
+                        : "text-mute"
                     }`}
                   >
                     <span
                       className={`w-2 h-2 rounded-full ${
                         item.status === "healthy"
-                          ? "bg-[#132A17]"
+                          ? "bg-lime"
                           : item.status === "cooldown"
-                          ? "bg-[#8C4742]"
-                          : "bg-[#646B64]"
+                          ? "bg-[#f0707a]"
+                          : "bg-mute"
                       }`}
                     />
                     {item.status === "healthy"
@@ -402,42 +402,42 @@ export default function AdminAiSettingsPage() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                  <div className="rounded-2xl bg-[#F8F9F5] py-3 px-2">
-                    <p className="text-[10px] uppercase tracking-wider text-[#646B64]">
+                  <div className="rounded-2xl bg-bg py-3 px-2">
+                    <p className="text-[10px] uppercase tracking-wider text-mute">
                       Requests
                     </p>
-                    <p className="font-mono-tabular text-base font-semibold text-[#0D110D] mt-0.5">
+                    <p className="font-mono-tabular text-base font-semibold text-ink mt-0.5">
                       {item.totalRequests}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-[#F8F9F5] py-3 px-2">
-                    <p className="text-[10px] uppercase tracking-wider text-[#646B64]">
+                  <div className="rounded-2xl bg-bg py-3 px-2">
+                    <p className="text-[10px] uppercase tracking-wider text-mute">
                       Success
                     </p>
-                    <p className="font-mono-tabular text-base font-semibold text-[#132A17] mt-0.5">
+                    <p className="font-mono-tabular text-base font-semibold text-lime mt-0.5">
                       {item.successfulRequests}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-[#F8F9F5] py-3 px-2">
-                    <p className="text-[10px] uppercase tracking-wider text-[#646B64]">
+                  <div className="rounded-2xl bg-bg py-3 px-2">
+                    <p className="text-[10px] uppercase tracking-wider text-mute">
                       429 Hits
                     </p>
-                    <p className="font-mono-tabular text-base font-semibold text-[#8C4742] mt-0.5">
+                    <p className="font-mono-tabular text-base font-semibold text-[#f0707a] mt-0.5">
                       {item.rateLimitHits}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-[#F8F9F5] py-3 px-2">
-                    <p className="text-[10px] uppercase tracking-wider text-[#646B64]">
+                  <div className="rounded-2xl bg-bg py-3 px-2">
+                    <p className="text-[10px] uppercase tracking-wider text-mute">
                       Tokens
                     </p>
-                    <p className="font-mono-tabular text-base font-semibold text-[#0D110D] mt-0.5">
+                    <p className="font-mono-tabular text-base font-semibold text-ink mt-0.5">
                       {item.totalTokens}
                     </p>
                   </div>
                 </div>
 
                 {item.lastError && (
-                  <p className="text-[11px] text-[#8C4742] bg-[#F7EFEF] rounded-xl px-3 py-2 truncate">
+                  <p className="text-[11px] text-[#f0707a] bg-[#f0707a]/15 rounded-xl px-3 py-2 truncate">
                     Last error: {item.lastError}
                   </p>
                 )}
@@ -449,8 +449,8 @@ export default function AdminAiSettingsPage() {
                     onClick={() => updateConfig({ activeProviderId: item.id })}
                     className={`flex-1 py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer disabled:cursor-default ${
                       item.isActive
-                        ? "bg-[#F8F9F5] text-[#646B64]"
-                        : "bg-[#132A17] hover:bg-[#0D110D] text-white"
+                        ? "bg-bg text-mute"
+                        : "bg-green hover:bg-green-dark text-white"
                     }`}
                   >
                     {item.isActive ? "Currently Active" : "Set as Active Key"}
@@ -459,7 +459,7 @@ export default function AdminAiSettingsPage() {
                     type="button"
                     disabled={testingId === item.id}
                     onClick={() => handleTest(item.id)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F8F9F5] hover:bg-[#EFF1EC] text-xs font-medium text-[#0D110D] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-bg hover:bg-sky/35 text-xs font-medium text-ink cursor-pointer"
                   >
                     <Activity size={13} />
                     <span>{testingId === item.id ? "Testing..." : "Test"}</span>

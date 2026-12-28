@@ -42,8 +42,8 @@ export default function AdminTransactionsPage() {
                 onClick={() => setStatusFilter(status)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#132A17] text-[#FFFFFF]"
-                    : "bg-[#FFFFFF] text-[#646B64] hover:text-[#0D110D]"
+                    ? "bg-green text-white"
+                    : "bg-card text-mute hover:text-ink"
                 }`}
               >
                 {status}
@@ -61,10 +61,10 @@ export default function AdminTransactionsPage() {
             onAction={() => setStatusFilter("All")}
           />
         ) : (
-          <div className="rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 overflow-x-auto">
+          <div className="rounded-[24px] bg-card p-6 sm:p-8 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#646B64]">
+                <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute">
                   <th className="pb-4 pr-4">Transaction ID</th>
                   <th className="pb-4 pr-4">Order Number</th>
                   <th className="pb-4 pr-4">Customer</th>
@@ -74,40 +74,40 @@ export default function AdminTransactionsPage() {
                   <th className="pb-4">Payment Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E8E3]">
+              <tbody className="divide-y divide-border-subtle">
                 {filtered.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-[#FFFFFF]/60 transition-colors">
-                    <td className="py-4 pr-4 font-mono-tabular font-bold text-[#0D110D]">
+                  <tr key={tx.id} className="hover:bg-bg/60 transition-colors">
+                    <td className="py-4 pr-4 font-mono-tabular font-bold text-ink">
                       {tx.transactionId}
                     </td>
-                    <td className="py-4 pr-4 font-mono-tabular text-[#3F463F]">
+                    <td className="py-4 pr-4 font-mono-tabular text-ink/80">
                       {tx.orderNumber}
                     </td>
-                    <td className="py-4 pr-4 font-semibold">{tx.customerName}</td>
-                    <td className="py-4 pr-4 text-[#646B64]">{tx.method}</td>
-                    <td className="py-4 pr-4 font-mono-tabular font-semibold">
+                    <td className="py-4 pr-4 font-semibold text-ink">{tx.customerName}</td>
+                    <td className="py-4 pr-4 text-mute">{tx.method}</td>
+                    <td className="py-4 pr-4 font-mono-tabular font-semibold text-ink">
                       {formatCurrency(tx.amount)}
                     </td>
-                    <td className="py-4 pr-4 text-[#646B64]">
+                    <td className="py-4 pr-4 text-mute">
                       {new Date(tx.timestamp).toLocaleDateString()}
                     </td>
                     <td className="py-4">
                       <span
                         className={`inline-flex items-center gap-1.5 font-bold ${
                           tx.paymentStatus === "Paid"
-                            ? "text-[#132A17]"
+                            ? "text-lime"
                             : tx.paymentStatus === "Failed"
-                            ? "text-[#8C4742]"
-                            : "text-[#132A17]"
+                            ? "text-[#f0707a]"
+                            : "text-[#f2b632]"
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
                             tx.paymentStatus === "Paid"
-                              ? "bg-[#132A17]"
+                              ? "bg-lime"
                               : tx.paymentStatus === "Failed"
-                              ? "bg-[#8C4742]"
-                              : "bg-[#132A17]"
+                              ? "bg-[#f0707a]"
+                              : "bg-[#f2b632]"
                           }`}
                         />
                         {tx.paymentStatus}

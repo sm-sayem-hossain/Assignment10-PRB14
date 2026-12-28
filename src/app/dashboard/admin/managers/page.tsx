@@ -37,53 +37,54 @@ export default function AdminManagersPage() {
           return (
             <div
               key={mgr.id}
-              className="rounded-[2rem] bg-[#FFFFFF] p-6 flex flex-col justify-between gap-5"
+              className="rounded-[24px] bg-card p-6 flex flex-col justify-between gap-5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#F2F3EF] shrink-0">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden bg-bg shrink-0">
                     <Image
                       src={mgr.photoUrl}
                       alt={mgr.name}
                       fill
+                      unoptimized
                       className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-base font-semibold text-[#0D110D] truncate">
+                    <h3 className="text-base font-semibold text-ink truncate">
                       {mgr.name}
                     </h3>
-                    <p className="text-xs text-[#646B64] truncate">{mgr.email}</p>
+                    <p className="text-xs text-mute truncate">{mgr.email}</p>
                   </div>
                 </div>
 
                 <span
                   className={`flex items-center gap-1.5 text-xs font-bold shrink-0 ${
-                    mgr.isActive ? "text-[#132A17]" : "text-[#8C4742]"
+                    mgr.isActive ? "text-lime" : "text-[#f0707a]"
                   }`}
                 >
                   <span
                     className={`w-2 h-2 rounded-full ${
-                      mgr.isActive ? "bg-[#132A17]" : "bg-[#8C4742]"
+                      mgr.isActive ? "bg-lime" : "bg-[#f0707a]"
                     }`}
                   />
                   {mgr.isActive ? "Active" : "Inactive"}
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-[#FFFFFF] p-4 flex items-center justify-between text-xs">
+              <div className="rounded-2xl bg-bg p-4 flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Store size={15} className="text-[#132A17] shrink-0" />
+                  <Store size={15} className="text-lime shrink-0" />
                   <div className="min-w-0">
-                    <p className="font-bold text-[#0D110D] truncate">
+                    <p className="font-bold text-ink truncate">
                       {mgr.storeName || store?.name || "Assigned Market"}
                     </p>
-                    <p className="text-[11px] text-[#646B64]">
+                    <p className="text-[11px] text-mute">
                       {store?.location || "Dhaka Metro"}
                     </p>
                   </div>
                 </div>
-                <span className="font-mono-tabular font-bold text-[#0D110D] shrink-0">
+                <span className="font-mono-tabular font-bold text-ink shrink-0">
                   {itemCount} items
                 </span>
               </div>
@@ -93,8 +94,8 @@ export default function AdminManagersPage() {
                 onClick={() => handleToggle(mgr.id, mgr.name, mgr.isActive)}
                 className={`w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   mgr.isActive
-                    ? "bg-[#FFFFFF] hover:bg-[#F7EFEF] text-[#8C4742]"
-                    : "bg-[#132A17] hover:bg-[#0D110D] text-[#FFFFFF]"
+                    ? "bg-bg hover:bg-[#f0707a]/20 text-[#f0707a]"
+                    : "bg-green hover:bg-green-dark text-white"
                 }`}
               >
                 {mgr.isActive ? "Deactivate Manager" : "Activate Manager"}
