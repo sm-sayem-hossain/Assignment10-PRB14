@@ -67,7 +67,7 @@
 }
 
 .bg-banner-gradient {
-  background: var(--banner-gradient);
+  background: linear-gradient(var(--sky), var(--card));
 }
 
 .bg-catalogue-gradient {
@@ -79,7 +79,7 @@
 }
 
 .category-tint-30 {
-  background-color: color-mix(in srgb, var(--cat-tint, var(--green)) 30%, #ffffff);
+  background-color: color-mix(in srgb, var(--cat-tint, var(--green)) 28%, var(--card));
 }
 
 html,

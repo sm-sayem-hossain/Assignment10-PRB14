@@ -42,17 +42,17 @@ export function ProductCard({
     <motion.article
       whileHover={prefersReduced ? undefined : { y: -5 }}
       transition={{ duration: 0.28, ease: MOTION_EASE }}
-      className={`group flex flex-col justify-between h-full transition-all duration-300 ${
+      className={`group flex flex-col justify-between h-full transition-colors duration-300 ${
         isDark
-          ? "rounded-[24px] p-3 bg-green hover:bg-green-dark text-white"
-          : "rounded-[24px] p-3 bg-card text-ink shadow-[0_10px_30px_-20px_rgba(16,35,26,0.22)] hover:shadow-[0_18px_40px_-20px_rgba(16,35,26,0.28)]"
+          ? "rounded-[18px] p-3 bg-green hover:bg-green-dark text-white"
+          : "rounded-[18px] p-3 bg-card text-ink"
       }`}
     >
       {/* Frameless Edge-to-Edge Image with subtle category tint backdrop */}
       <Link
         href={`/shop/${product.id}`}
         style={{ "--cat-tint": tintVar } as React.CSSProperties}
-        className="relative w-full aspect-[4/4.1] rounded-[1.35rem] overflow-hidden category-tint block shadow-[0_8px_24px_-16px_rgba(16,35,26,0.22)]"
+        className="relative w-full aspect-[4/4.1] rounded-[14px] overflow-hidden category-tint block"
       >
         <Image
           src={product.image}

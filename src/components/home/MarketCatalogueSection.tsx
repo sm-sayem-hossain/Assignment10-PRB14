@@ -127,7 +127,7 @@ export function MarketCatalogueSection() {
       <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
       {/* Editorial Notched Banner with --banner-gradient & 40px image parallax */}
       <div className="mb-10 sm:mb-12">
-        <div className="relative rounded-[28px] bg-banner-gradient p-2 sm:p-3 shadow-[0_18px_45px_-26px_rgba(15,84,52,0.25)]">
+        <div className="relative rounded-[26px] bg-banner-gradient p-2 sm:p-3">
           <div className="relative w-full h-[260px] sm:h-[320px] rounded-[22px] overflow-hidden bg-green-dark">
             <ParallaxFrame distance={40} className="absolute inset-0">
               <Image
@@ -170,7 +170,7 @@ export function MarketCatalogueSection() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
         <div>
           <Reveal exitOnScroll={false}>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-banner-gradient text-green-dark text-[11px] font-semibold uppercase tracking-[0.16em] mb-3 border border-border-subtle">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
               Live Marketplace
             </span>
           </Reveal>
@@ -194,7 +194,7 @@ export function MarketCatalogueSection() {
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search products or stores..."
                 aria-label="Search products"
-                className="w-full rounded-full bg-card border border-border-subtle pl-10 pr-9 py-2.5 text-xs sm:text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-green/25"
+                className="w-full rounded-full bg-card pl-10 pr-9 py-2.5 text-xs sm:text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-green/25"
               />
               {searchText && (
                 <button
@@ -212,7 +212,7 @@ export function MarketCatalogueSection() {
               value={sortBy}
               onChange={(e) => handleSortChange(e.target.value as SortOption)}
               aria-label="Sort products"
-              className="rounded-full bg-card border border-border-subtle px-4 py-2.5 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-green/25 cursor-pointer"
+              className="rounded-full bg-card px-4 py-2.5 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-green/25 cursor-pointer"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -244,9 +244,9 @@ export function MarketCatalogueSection() {
               }
               className={`shrink-0 px-4 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 active
-                  ? "bg-green text-white shadow-sm"
+                  ? "bg-green text-white"
                   : cat.value === "All"
-                  ? "bg-card text-ink border border-border-subtle hover:border-green/40"
+                  ? "bg-card text-ink hover:bg-sky/35"
                   : "category-tint text-ink hover:brightness-95"
               }`}
             >

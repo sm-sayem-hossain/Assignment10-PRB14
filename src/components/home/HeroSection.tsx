@@ -104,7 +104,7 @@ export function HeroSection() {
       {/* Non-transformed outer rounded 28px hero block */}
       <div
         ref={heroWrapperRef}
-        className="relative overflow-hidden rounded-[28px] bg-hero-gradient px-6 sm:px-10 lg:px-14 pt-10 sm:pt-14 pb-8 sm:pb-12 shadow-[0_24px_60px_-28px_rgba(15,84,52,0.4)]"
+        className="relative overflow-hidden rounded-[28px] bg-hero-gradient px-6 sm:px-10 lg:px-14 pt-10 sm:pt-14 pb-8 sm:pb-12"
       >
         <div className="relative z-10">
           {/* Upper Dark Emerald Zone: Headline (--lime), White Subtitle, CTAs & Visuals */}
@@ -159,7 +159,7 @@ export function HeroSection() {
                 <motion.div whileTap={prefersReduced ? undefined : PRESS_TAP}>
                   <Link
                     href={slide.ctaHref}
-                    className="inline-flex items-center justify-center rounded-full bg-lime hover:bg-card text-hero-pale-ink px-7 py-3 text-xs font-semibold transition-colors shadow-[0_10px_28px_-10px_rgba(12,46,29,0.45)]"
+                    className="inline-flex items-center justify-center rounded-full bg-green hover:bg-green-dark text-white px-7 py-3 text-xs font-semibold transition-colors"
                   >
                     Shop now
                   </Link>

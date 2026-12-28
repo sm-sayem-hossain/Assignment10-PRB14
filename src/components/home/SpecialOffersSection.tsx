@@ -31,7 +31,7 @@ export function SpecialOffersSection() {
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-card border border-border-subtle text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
             Seasonal Reductions
           </span>
           <RevealText
@@ -61,7 +61,7 @@ export function SpecialOffersSection() {
                 whileHover={prefersReduced ? undefined : { y: -6 }}
                 transition={{ duration: 0.28, ease: MOTION_EASE }}
                 style={{ backgroundColor: offerBg }}
-                className="group rounded-[28px] text-white p-6 sm:p-7 flex flex-col justify-between h-full min-h-[430px] shadow-[0_20px_48px_-22px_rgba(16,35,26,0.45)]"
+                className="group rounded-[22px] text-white p-6 sm:p-7 flex flex-col justify-between h-full min-h-[420px]"
               >
                 {/* Top Header */}
                 <div className="flex items-start justify-between gap-3">

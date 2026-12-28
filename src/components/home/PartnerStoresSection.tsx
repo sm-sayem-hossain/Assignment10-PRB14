@@ -27,7 +27,7 @@ export function PartnerStoresSection() {
       id="partner-stores"
       className="w-full max-w-[1320px] mx-auto px-5 md:px-10 py-8 sm:py-12 scroll-mt-24"
     >
-      <div className="rounded-[28px] bg-banner-gradient p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-28px_rgba(15,84,52,0.22)]">
+      <div className="rounded-[26px] bg-banner-gradient p-6 sm:p-10 lg:p-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
             <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3 shadow-xs">
@@ -58,7 +58,7 @@ export function PartnerStoresSection() {
                   <motion.div
                     whileHover={prefersReduced ? undefined : { y: -5 }}
                     transition={{ duration: 0.28, ease: MOTION_EASE }}
-                    className="rounded-[24px] bg-card p-3.5 h-full flex flex-col justify-between shadow-[0_12px_30px_-20px_rgba(16,35,26,0.25)] transition-shadow hover:shadow-[0_20px_42px_-20px_rgba(16,35,26,0.3)]"
+                    className="rounded-[18px] bg-card p-3.5 h-full flex flex-col justify-between transition-colors"
                   >
                     <div>
                       <div className="relative h-52 w-full rounded-[18px] overflow-hidden bg-sky/40 mb-4">

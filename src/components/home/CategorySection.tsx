@@ -86,7 +86,7 @@ export function CategorySection() {
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-card border border-border-subtle text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
             Shop by Aisle
           </span>
           <RevealText
@@ -125,7 +125,7 @@ export function CategorySection() {
                 <Link
                   href={`/shop?category=${encodeURIComponent(cat.category)}`}
                   style={{ "--cat-tint": cat.tint } as React.CSSProperties}
-                  className="group category-tint-30 rounded-[28px] p-5 h-full min-h-[168px] flex flex-col justify-between shadow-[0_12px_30px_-20px_rgba(16,35,26,0.25)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-20px_rgba(16,35,26,0.32)]"
+                  className="group category-tint rounded-[22px] p-5 h-full min-h-[168px] flex flex-col justify-between transition-transform duration-300"
                 >
                   <div className="flex items-start justify-between">
                     <span
