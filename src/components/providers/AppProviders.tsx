@@ -7,6 +7,7 @@ import { StoreDataProvider } from "@/context/StoreDataContext";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { AIAssistant } from "@/components/shared/AIAssistant";
+import { SmoothScrollProvider } from "@/components/shared/SmoothScrollProvider";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -14,22 +15,24 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       <StoreDataProvider>
         <CartProvider>
           <WishlistProvider>
-            {children}
-            <AIAssistant />
-            <Toaster
-              position="bottom-right"
-              toastOptions={{
-                style: {
-                  background: "#132A17",
-                  color: "#FFFFFF",
-                  border: "none",
-                  borderRadius: "16px",
-                  boxShadow: "0 18px 40px -12px rgba(20, 25, 21, 0.35)",
-                  fontSize: "13px",
-                  fontWeight: 500,
-                },
-              }}
-            />
+            <SmoothScrollProvider>
+              {children}
+              <AIAssistant />
+              <Toaster
+                position="bottom-right"
+                toastOptions={{
+                  style: {
+                    background: "var(--green)",
+                    color: "var(--card)",
+                    border: "none",
+                    borderRadius: "16px",
+                    boxShadow: "0 18px 40px -12px rgba(16, 35, 26, 0.35)",
+                    fontSize: "13px",
+                    fontWeight: 500,
+                  },
+                }}
+              />
+            </SmoothScrollProvider>
           </WishlistProvider>
         </CartProvider>
       </StoreDataProvider>
