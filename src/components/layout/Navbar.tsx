@@ -50,13 +50,24 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
   const { wishlistCount } = useWishlist();
 
   const [isScrolled, setIsScrolled] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 12);
+      if (y > 120 && y > lastScrollY.current + 6) {
+        setNavHidden(true);
+      } else if (y < lastScrollY.current - 6 || y <= 80) {
+        setNavHidden(false);
+      }
+      lastScrollY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -74,7 +85,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
 
   const dashboardHref = getDashboardPath();
   const isShopPage = pathname.startsWith("/shop");
-  const isHomeTop = pathname === "/" && !isScrolled && !megaOpen;
+  const isHomeTop = false;
 
   const handleLogout = () => {
     logout();
@@ -107,10 +118,10 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
 
       <div
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          navHidden && !megaOpen && !profileOpen ? "-translate-y-full" : "translate-y-0"
+        } ${
           megaOpen
             ? "bg-bg"
-            : isHomeTop
-            ? "bg-green-dark text-white"
             : isScrolled
             ? "bg-bg/95 backdrop-blur-md shadow-[0_10px_30px_-24px_rgba(15,84,52,0.28)]"
             : "bg-bg"

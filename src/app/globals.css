@@ -70,8 +70,16 @@
   background: var(--banner-gradient);
 }
 
+.bg-catalogue-gradient {
+  background: linear-gradient(#e6f6e9, #f7faf6);
+}
+
 .category-tint {
   background-color: color-mix(in srgb, var(--cat-tint, var(--green)) 28%, var(--card));
+}
+
+.category-tint-30 {
+  background-color: color-mix(in srgb, var(--cat-tint, var(--green)) 30%, #ffffff);
 }
 
 html,
