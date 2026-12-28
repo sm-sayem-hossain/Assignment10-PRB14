@@ -96,7 +96,7 @@ function ShopCatalogInner({
   const responsiveCols = useGridColumns(2, 3, gridCols);
   const sortRef = useRef<HTMLDivElement>(null);
   const catalogRef = useRef<HTMLDivElement>(null);
-  const itemsPerPage = gridCols === 4 ? 12 : 9;
+  const itemsPerPage = gridCols * 8;
 
   useEffect(() => {
     const handleOpen = () => setMobileDrawerOpen(true);
