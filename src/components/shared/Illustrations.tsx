@@ -7,9 +7,9 @@ export function GreenBasketLogoMark({
   className?: string;
   dark?: boolean;
 }) {
-  const primary = dark ? "var(--bg)" : "var(--green)";
-  const cutout = dark ? "var(--green)" : "var(--bg)";
-  const accent = "var(--lime)";
+  const primary = dark ? "#eaf5ee" : "#14653f";
+  const cutout = dark ? "#14653f" : "#eaf5ee";
+  const accent = "#b8f26a";
 
   return (
     <svg
