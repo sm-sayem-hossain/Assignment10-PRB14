@@ -78,7 +78,7 @@ export function StoreDataProvider({ children }: { children: React.ReactNode }) {
     try {
       const [prodRes, cpnRes, revRes] = await Promise.all([
         apiFetch<{ success?: boolean; products?: GroceryProduct[] }>(
-          "/api/products?limit=100",
+          "/api/products?limit=500",
           { skipAuth: true }
         ),
         apiFetch<{ success?: boolean; coupons?: Coupon[] }>("/api/coupons", {

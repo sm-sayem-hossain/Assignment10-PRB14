@@ -23,7 +23,7 @@ const CATEGORIES: Array<{ label: string; value: "All" | GroceryCategory }> = [
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "rating";
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 24;
 
 export function MarketCatalogueSection() {
   const { stores } = useAuth();
@@ -238,7 +238,7 @@ export function MarketCatalogueSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-x-7 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14"
           >
             {pageItems.map((product) => (
               <ProductCard key={product.id} product={product} tone="light" />
@@ -248,7 +248,7 @@ export function MarketCatalogueSection() {
       </AnimatePresence>
 
       {/* Pagination Footer + Full Shop Link */}
-      <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-xs text-[#646B64] font-mono-tabular">
           {filteredProducts.length > 0
             ? `Showing ${startIndex + 1}–${Math.min(
@@ -259,7 +259,7 @@ export function MarketCatalogueSection() {
         </p>
 
         {totalPages > 1 && (
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             <button
               type="button"
               disabled={safePage <= 1}
@@ -271,24 +271,44 @@ export function MarketCatalogueSection() {
               <span className="hidden sm:inline">Prev</span>
             </button>
 
-            {Array.from({ length: totalPages }).map((_, idx) => {
-              const page = idx + 1;
-              const active = page === safePage;
-              return (
-                <button
-                  key={page}
-                  type="button"
-                  onClick={() => goToPage(page)}
-                  className={`w-9 h-9 rounded-full text-xs font-semibold font-mono-tabular transition-colors cursor-pointer ${
-                    active
-                      ? "bg-[#1C2F1C] text-[#F9FAF4]"
-                      : "bg-white text-[#646B64] hover:text-[#0D110D]"
-                  }`}
-                >
-                  {page}
-                </button>
-              );
-            })}
+            {Array.from({ length: totalPages })
+              .map((_, idx) => idx + 1)
+              .filter(
+                (page) =>
+                  page === 1 ||
+                  page === totalPages ||
+                  Math.abs(page - safePage) <= 1
+              )
+              .reduce<Array<number | "ellipsis">>((acc, page, idx, arr) => {
+                if (idx > 0 && page - arr[idx - 1] > 1) {
+                  acc.push("ellipsis");
+                }
+                acc.push(page);
+                return acc;
+              }, [])
+              .map((entry, idx) =>
+                entry === "ellipsis" ? (
+                  <span
+                    key={`ellipsis-${idx}`}
+                    className="px-2 text-xs text-[#646B64]"
+                  >
+                    ...
+                  </span>
+                ) : (
+                  <button
+                    key={entry}
+                    type="button"
+                    onClick={() => goToPage(entry)}
+                    className={`w-9 h-9 rounded-full text-xs font-semibold font-mono-tabular transition-colors cursor-pointer ${
+                      entry === safePage
+                        ? "bg-[#1C2F1C] text-[#F9FAF4]"
+                        : "bg-white text-[#646B64] hover:text-[#0D110D]"
+                    }`}
+                  >
+                    {entry}
+                  </button>
+                )
+              )}
 
             <button
               type="button"
