@@ -158,25 +158,52 @@ export function AIAssistant() {
     };
   }, [open]);
 
-  // Show proactive greeting dialogue box 2 seconds after landing (once per session)
+  // Proactive 2-second greeting config: never shown for admins
+  const greetingConfig =
+    user?.role === "admin"
+      ? null
+      : user?.role === "manager"
+      ? {
+          label: "Store Copilot",
+          title: "Need a hand with your store today?",
+          body: "Check low-stock items, pending orders, or get quick restock summaries.",
+        }
+      : user?.role === "customer"
+      ? {
+          label: "Shopping Assistant",
+          title: "Ready to fill your basket?",
+          body: "Ask me for meal ideas, weekly lists, or fresh deals in stock right now.",
+        }
+      : {
+          label: "GreenBasket AI",
+          title: "Looking for something fresh today?",
+          body: "Explore farm-fresh picks, compare prices, or ask for quick recipe ingredients.",
+        };
+
+  const isAdmin = user?.role === "admin";
+  const greetingDismissKey = `gb_ai_greeting_dismissed:${sessionKey}`;
+
+  // Show proactive greeting dialogue box 2 seconds after landing (once per account session, never for admin)
   useEffect(() => {
+    if (isAdmin || open) return;
+
     let dismissed = false;
     try {
-      dismissed = sessionStorage.getItem("gb_ai_greeting_dismissed") === "1";
+      dismissed = sessionStorage.getItem(greetingDismissKey) === "1";
     } catch {}
-    if (dismissed || open) return;
+    if (dismissed) return;
 
     const timer = setTimeout(() => {
       setShowGreeting(true);
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, [open]);
+  }, [open, greetingDismissKey, isAdmin]);
 
   const dismissGreeting = () => {
     setShowGreeting(false);
     try {
-      sessionStorage.setItem("gb_ai_greeting_dismissed", "1");
+      sessionStorage.setItem(greetingDismissKey, "1");
     } catch {}
   };
 
@@ -377,9 +404,9 @@ export function AIAssistant() {
 
   return (
     <>
-      {/* Proactive 2-Second Greeting Dialogue Box */}
+      {/* Proactive 2-Second Greeting Dialogue Box (guest, customer & seller only — never admin) */}
       <AnimatePresence>
-        {showGreeting && !open && (
+        {showGreeting && !open && greetingConfig && (
           <motion.div
             initial={{ opacity: 0, y: 14, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -392,7 +419,7 @@ export function AIAssistant() {
                 <div className="flex items-center gap-2">
                   <AssistantAvatarMark className="w-6 h-6 shrink-0" dark />
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-lime">
-                    GreenBasket AI
+                    {greetingConfig.label}
                   </span>
                 </div>
                 <button
@@ -411,10 +438,10 @@ export function AIAssistant() {
                 className="text-left block w-full cursor-pointer group space-y-1.5"
               >
                 <p className="text-[15px] font-semibold text-ink leading-snug group-hover:text-lime transition-colors">
-                  Looking for something fresh today?
+                  {greetingConfig.title}
                 </p>
                 <p className="text-xs text-mute leading-relaxed">
-                  Ask me for meal ideas, weekly lists, or the best deals in stock right now.
+                  {greetingConfig.body}
                 </p>
               </button>
 
