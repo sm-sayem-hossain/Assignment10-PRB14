@@ -375,7 +375,7 @@ export function AIAssistant() {
       {/* Full-Height Right Sliding Chat Sidebar (Exact Cybo4 Architecture) */}
       <aside
         aria-label="GreenBasket AI Chat Sidebar"
-        className={`fixed top-0 right-0 z-[1999] w-full sm:w-[390px] h-[100dvh] flex flex-col p-4 box-border bg-transparent transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+        className={`fixed top-0 right-0 z-[1999] w-full sm:w-[470px] lg:w-[540px] h-[100dvh] flex flex-col p-4 box-border bg-transparent transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
           open ? "translate-x-0" : "translate-x-full pointer-events-none"
         }`}
       >
@@ -446,7 +446,7 @@ export function AIAssistant() {
                       <div className="font-semibold text-[#C9DC73] mb-0.5">
                         {msg.replyTo.author}
                       </div>
-                      <div className="text-[#F9FAF4]/75 truncate max-w-[215px]">
+                      <div className="text-[#F9FAF4]/75 truncate max-w-[340px]">
                         {msg.replyTo.text}
                       </div>
                     </button>
@@ -539,7 +539,7 @@ export function AIAssistant() {
             <div className="text-[11px] font-semibold text-[#C9DC73]">
               Reply to {replyTarget?.role === "user" ? "You" : "GreenBasket AI"}
             </div>
-            <div className="text-xs text-[#F9FAF4]/75 truncate max-w-[260px]">
+            <div className="text-xs text-[#F9FAF4]/75 truncate max-w-[390px]">
               {replyTarget?.text}
             </div>
           </div>
