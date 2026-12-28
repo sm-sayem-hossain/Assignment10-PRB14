@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Activity, Check, Cpu, RefreshCw, RotateCcw, Zap } from "lucide-react";
+import { Activity, Check, Copy, Cpu, RefreshCw, RotateCcw, Zap } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 
 const API_BASE = (
@@ -51,6 +51,7 @@ export default function AdminAiSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [testingId, setTestingId] = useState<string | null>(null);
+  const [expandedErrorId, setExpandedErrorId] = useState<string | null>(null);
   const [authNeeded, setAuthNeeded] = useState(false);
   const [adminPassword, setAdminPassword] = useState("Password1");
 
@@ -437,9 +438,49 @@ export default function AdminAiSettingsPage() {
                 </div>
 
                 {item.lastError && (
-                  <p className="text-[11px] text-[#f0707a] bg-[#f0707a]/15 rounded-xl px-3 py-2 truncate">
-                    Last error: {item.lastError}
-                  </p>
+                  <div className="text-[11px] text-[#f0707a] bg-[#f0707a]/15 rounded-2xl px-3.5 py-2.5 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <p
+                        className={`min-w-0 flex-1 font-mono-tabular leading-relaxed ${
+                          expandedErrorId === item.id
+                            ? "whitespace-pre-wrap break-all"
+                            : "line-clamp-2 break-words"
+                        }`}
+                      >
+                        Last error: {item.lastError}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(item.lastError || "");
+                            toast.success("Error copied to clipboard");
+                          } catch {
+                            toast.error("Could not copy error");
+                          }
+                        }}
+                        aria-label="Copy full error"
+                        title="Copy full error"
+                        className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#f0707a]/20 hover:bg-[#f0707a]/35 text-[#ffd5d8] px-2.5 py-1 text-[10px] font-semibold cursor-pointer transition-colors"
+                      >
+                        <Copy size={11} />
+                        <span>Copy</span>
+                      </button>
+                    </div>
+                    {item.lastError.length > 90 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedErrorId((prev) =>
+                            prev === item.id ? null : item.id
+                          )
+                        }
+                        className="text-[10px] font-semibold underline underline-offset-2 text-[#ffd5d8] hover:text-white cursor-pointer"
+                      >
+                        {expandedErrorId === item.id ? "Show less" : "Show full error"}
+                      </button>
+                    )}
+                  </div>
                 )}
 
                 <div className="flex items-center gap-2.5">
