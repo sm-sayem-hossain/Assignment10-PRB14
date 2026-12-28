@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { useCart } from "@/context/CartContext";
 import { AssistantAvatarMark } from "@/components/shared/Illustrations";
@@ -37,16 +38,38 @@ const API_BASE = (
 let assistantMsgCounter = 1;
 const nextMsgId = (prefix: string) => `${prefix}-${assistantMsgCounter++}`;
 
-const QUICK_PROMPTS = [
-  "Weekly healthy shopping list",
-  "Dinner meal ingredients",
-  "Cooking oil comparison",
-  "Milk options in stock",
-];
+const QUICK_PROMPTS_BY_ROLE = {
+  admin: [
+    "Platform summary right now",
+    "Total revenue & active orders",
+    "How many subscribers do we have?",
+    "Low stock & out of stock count",
+  ],
+  manager: [
+    "Which items are low stock?",
+    "My store sales summary",
+    "Active orders in my store",
+    "Restocking priorities today",
+  ],
+  customer: [
+    "Weekly healthy shopping list",
+    "Dinner meal ingredients",
+    "Cooking oil comparison",
+    "Milk options in stock",
+  ],
+} as const;
 
 export function AIAssistant() {
+  const { user } = useAuth();
   const { products } = useStoreData();
   const { addToCart } = useCart();
+
+  const quickPrompts =
+    user?.role === "admin"
+      ? QUICK_PROMPTS_BY_ROLE.admin
+      : user?.role === "manager"
+      ? QUICK_PROMPTS_BY_ROLE.manager
+      : QUICK_PROMPTS_BY_ROLE.customer;
 
   const [open, setOpen] = useState(false);
   const [showGreeting, setShowGreeting] = useState(false);
@@ -234,13 +257,18 @@ export function AIAssistant() {
     scrollToBottom();
 
     try {
-      const historyPayload = messages.slice(-8).map((m) => ({
+      const historyPayload = messages.slice(-4).map((m) => ({
         role: m.role,
-        text: m.text,
+        text: m.text.slice(0, 360),
       }));
+      const token =
+        typeof window !== "undefined" ? localStorage.getItem("gb_api_token") : null;
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+
       const res = await fetch(`${API_BASE}/api/ai/chat`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           message: contextualMessage,
           history: historyPayload,
@@ -385,7 +413,13 @@ export function AIAssistant() {
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-2 text-[#F9FAF4] text-sm font-semibold tracking-tight leading-none">
                 <span>GreenBasket</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C9DC73] animate-gentle-pulse shrink-0" />
+                <span className="text-[9px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full bg-[#b8f26a]/20 text-[#b8f26a]">
+                  {user?.role === "admin"
+                    ? "Admin Copilot"
+                    : user?.role === "manager"
+                    ? "Store Copilot"
+                    : "Shopping AI"}
+                </span>
               </div>
               <span className="text-[10px] text-[#C6D1C3] mt-1 truncate">
                 {activeModelLabel}
@@ -566,7 +600,7 @@ export function AIAssistant() {
 
         {/* Quick Prompts Row */}
         <div className="bg-[#F9FAF4]/96 backdrop-blur-2xl px-4 pt-2.5 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-[#E9EDE3]">
-          {QUICK_PROMPTS.map((prompt) => (
+          {quickPrompts.map((prompt) => (
             <button
               key={prompt}
               type="button"
