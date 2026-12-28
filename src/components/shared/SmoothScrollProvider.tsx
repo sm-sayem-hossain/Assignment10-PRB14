@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import { ReactLenis, useLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
 import { useReducedMotion } from "framer-motion";
 import { NAVBAR_HEIGHT } from "@/components/shared/MotionPrimitives";
 
@@ -15,6 +17,7 @@ export function useSmoothScrollTo() {
       const offset = -(NAVBAR_HEIGHT + extraOffset);
 
       if (lenis) {
+        lenis.resize();
         lenis.scrollTo(target, {
           offset,
           immediate: Boolean(prefersReduced),
@@ -38,12 +41,35 @@ export function useSmoothScrollTo() {
   );
 }
 
+function ScrollRouteSync() {
+  const pathname = usePathname();
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (!lenis) return;
+    if (!window.location.hash) {
+      lenis.scrollTo(0, { immediate: true });
+    }
+    const id = requestAnimationFrame(() => lenis.resize());
+    return () => cancelAnimationFrame(id);
+  }, [pathname, lenis]);
+
+  return null;
+}
+
 function AnchorScrollHandler() {
   const scrollTo = useSmoothScrollTo();
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
         return;
       }
       const anchor = (e.target as HTMLElement | null)?.closest("a");
@@ -80,24 +106,20 @@ function AnchorScrollHandler() {
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
-    return (
-      <>
-        <AnchorScrollHandler />
-        {children}
-      </>
-    );
-  }
+  const options = useMemo(
+    () => ({
+      lerp: prefersReduced ? 1 : 0.1,
+      smoothWheel: !prefersReduced,
+      syncTouch: false,
+      autoRaf: true,
+      anchors: false,
+    }),
+    [prefersReduced]
+  );
 
   return (
-    <ReactLenis
-      root
-      options={{
-        lerp: 0.1,
-        smoothWheel: true,
-        syncTouch: false,
-      }}
-    >
+    <ReactLenis root options={options}>
+      <ScrollRouteSync />
       <AnchorScrollHandler />
       {children}
     </ReactLenis>

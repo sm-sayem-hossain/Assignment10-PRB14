@@ -74,9 +74,49 @@ export function useGridColumns(base = 2, md = base, lg = 4): number {
 }
 
 /**
+ * Single shared passive scroll-bottom listener so dozens of cards
+ * don't attach individual window scroll listeners.
+ */
+type BottomListener = () => void;
+const bottomListeners = new Set<BottomListener>();
+let bottomListenerAttached = false;
+let bottomRafPending = false;
+
+function handleSharedBottomScroll() {
+  if (bottomRafPending) return;
+  bottomRafPending = true;
+  requestAnimationFrame(() => {
+    bottomRafPending = false;
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 48;
+    if (nearBottom) {
+      bottomListeners.forEach((cb) => cb());
+    }
+  });
+}
+
+function subscribeBottomGuard(cb: BottomListener) {
+  bottomListeners.add(cb);
+  if (!bottomListenerAttached && typeof window !== "undefined") {
+    bottomListenerAttached = true;
+    window.addEventListener("scroll", handleSharedBottomScroll, {
+      passive: true,
+    });
+  }
+  return () => {
+    bottomListeners.delete(cb);
+    if (bottomListeners.size === 0 && bottomListenerAttached) {
+      bottomListenerAttached = false;
+      window.removeEventListener("scroll", handleSharedBottomScroll);
+    }
+  };
+}
+
+/**
  * Tracks whether a non-transformed wrapper element is revealed:
- * - Becomes visible as soon as it enters the viewport (zero negative bottom margin so bottom content always hits 100%).
- * - Stays visible while above the viewport (so the scroll-linked exit transform handles top exit/restore cleanly).
+ * - Becomes visible as soon as it enters the viewport (no negative bottom margin so bottom content always hits 100%).
+ * - Stays visible while above the viewport (so the scroll-linked exit layer owns top fade/blur/y and smooth restore).
  * - Resets to hidden only when it exits below the bottom of the viewport, so scrolling back down replays the reveal.
  */
 function useViewportReveal(
@@ -98,7 +138,7 @@ function useViewportReveal(
       const vh = window.innerHeight || document.documentElement.clientHeight;
       const nearBottom =
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 40;
+        document.documentElement.scrollHeight - 48;
       if (rect.top < vh || nearBottom) {
         setIsVisible(true);
       } else {
@@ -117,10 +157,8 @@ function useViewportReveal(
             const bottomBoundary =
               entry.rootBounds?.bottom ?? window.innerHeight;
             if (entry.boundingClientRect.top >= bottomBoundary - 2) {
-              // Exited below viewport bottom -> reset to replay
               setIsVisible(false);
             } else if (entry.boundingClientRect.bottom <= 2) {
-              // Above viewport top -> keep revealed; scroll-linked exit layer owns it
               setIsVisible(true);
             }
           }
@@ -131,22 +169,16 @@ function useViewportReveal(
 
     observer.observe(el);
 
-    const onScrollBottomGuard = () => {
-      const nearBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 36;
-      if (nearBottom) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 60) {
-          setIsVisible(true);
-        }
+    const unsubscribeBottom = subscribeBottomGuard(() => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80) {
+        setIsVisible(true);
       }
-    };
+    });
 
-    window.addEventListener("scroll", onScrollBottomGuard, { passive: true });
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScrollBottomGuard);
+      unsubscribeBottom();
     };
   }, [ref, trigger]);
 
@@ -154,10 +186,55 @@ function useViewportReveal(
 }
 
 /**
+ * Isolated scroll-linked top-exit layer.
+ * Only mounted when exitOnScroll is true so non-exiting elements incur zero useScroll overhead.
+ * Keeps filter as "none" when progress <= 0.01 so browsers don't allocate blur layers for idle cards.
+ */
+function ScrollExitLayer({
+  targetRef,
+  isMobile,
+  className = "",
+  children,
+}: {
+  targetRef: React.RefObject<HTMLElement | null>;
+  isMobile: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const exitBlurMax = isMobile ? EXIT_BLUR_MOBILE : EXIT_BLUR_DESKTOP;
+
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start 0.08", "end 0"],
+  });
+
+  const exitOpacity = useTransform(scrollYProgress, [0, 1], [1, EXIT_OPACITY]);
+  const exitY = useTransform(scrollYProgress, [0, 1], [0, EXIT_Y]);
+  const exitFilter = useTransform(scrollYProgress, (p) => {
+    if (p <= 0.01) return "none";
+    const px = Math.min(1, p) * exitBlurMax;
+    return `blur(${px.toFixed(1)}px)`;
+  });
+
+  return (
+    <motion.div
+      style={{
+        opacity: exitOpacity,
+        y: exitY,
+        filter: exitFilter,
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
  * Reveal wrapper (cards, banners, buttons, images):
  * Layer 1 (outer): non-transformed measurement wrapper for useScroll & IntersectionObserver.
- * Layer 2 (middle): scroll-linked top-exit fade (0.2), blur (8px / 4px mobile), y (-30).
- * Layer 3 (inner): entrance reveal (opacity 0 -> 1, blur 12px/6px -> 0, y 48 -> 0, scale 0.95 -> 1).
+ * Layer 2 (optional): scroll-linked top-exit fade (0.2), blur (8px / 4px mobile), y (-30).
+ * Layer 3 (inner): entrance reveal (opacity 0 -> 1, blur 12px/6px -> none, y 48 -> 0, scale 0.95 -> 1).
  * Hover transforms must live on children inside Layer 3 so nothing overrides them.
  */
 export function Reveal({
@@ -185,20 +262,6 @@ export function Reveal({
   const isVisible = useViewportReveal(wrapperRef, trigger);
 
   const revealBlur = isMobile ? REVEAL_BLUR_MOBILE : REVEAL_BLUR_DESKTOP;
-  const exitBlurMax = isMobile ? EXIT_BLUR_MOBILE : EXIT_BLUR_DESKTOP;
-
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ["start 0.08", "end 0"],
-  });
-
-  const exitOpacity = useTransform(scrollYProgress, [0, 1], [1, EXIT_OPACITY]);
-  const exitY = useTransform(scrollYProgress, [0, 1], [0, EXIT_Y]);
-  const exitFilter = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["blur(0px)", `blur(${exitBlurMax}px)`]
-  );
 
   if (prefersReduced) {
     return (
@@ -208,53 +271,54 @@ export function Reveal({
     );
   }
 
+  const innerContent = (
+    <motion.div
+      initial={{
+        opacity: 0,
+        y,
+        scale,
+        filter: `blur(${revealBlur}px)`,
+      }}
+      animate={
+        isVisible
+          ? {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              filter: "blur(0px)",
+              transition: {
+                duration,
+                delay,
+                ease: MOTION_EASE,
+              },
+            }
+          : {
+              opacity: 0,
+              y,
+              scale,
+              filter: `blur(${revealBlur}px)`,
+              transition: { duration: 0.01 },
+            }
+      }
+      className="w-full h-full"
+    >
+      {children}
+    </motion.div>
+  );
+
   return (
     <div ref={wrapperRef} className={className}>
-      <motion.div
-        style={
-          exitOnScroll
-            ? {
-                opacity: exitOpacity,
-                y: exitY,
-                filter: exitFilter,
-              }
-            : undefined
-        }
-        className="w-full h-full will-change-[transform,opacity,filter]"
-      >
-        <motion.div
-          initial={{
-            opacity: 0,
-            y,
-            scale,
-            filter: `blur(${revealBlur}px)`,
-          }}
-          animate={
-            isVisible
-              ? {
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  filter: "blur(0px)",
-                  transition: {
-                    duration,
-                    delay,
-                    ease: MOTION_EASE,
-                  },
-                }
-              : {
-                  opacity: 0,
-                  y,
-                  scale,
-                  filter: `blur(${revealBlur}px)`,
-                  transition: { duration: 0.01 },
-                }
-          }
-          className="w-full h-full will-change-[transform,opacity,filter]"
+      {exitOnScroll ? (
+        <ScrollExitLayer
+          targetRef={wrapperRef}
+          isMobile={isMobile}
+          className="w-full h-full"
         >
-          {children}
-        </motion.div>
-      </motion.div>
+          {innerContent}
+        </ScrollExitLayer>
+      ) : (
+        innerContent
+      )}
     </div>
   );
 }
@@ -297,20 +361,6 @@ export function RevealText({
 
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
   const revealBlur = isMobile ? REVEAL_BLUR_MOBILE : REVEAL_BLUR_DESKTOP;
-  const exitBlurMax = isMobile ? EXIT_BLUR_MOBILE : EXIT_BLUR_DESKTOP;
-
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ["start 0.08", "end 0"],
-  });
-
-  const exitOpacity = useTransform(scrollYProgress, [0, 1], [1, EXIT_OPACITY]);
-  const exitY = useTransform(scrollYProgress, [0, 1], [0, EXIT_Y]);
-  const exitFilter = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["blur(0px)", `blur(${exitBlurMax}px)`]
-  );
 
   const HeadingTag = as;
   const paragraphDelay =
@@ -325,96 +375,95 @@ export function RevealText({
     );
   }
 
+  const content = (
+    <>
+      <HeadingTag className={className}>
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true" className="inline">
+          {words.map((word, i) => {
+            const isHighlighted =
+              highlightFromIndex !== undefined && i >= highlightFromIndex;
+            return (
+              <motion.span
+                key={`${word}-${i}`}
+                initial={{
+                  opacity: 0,
+                  y: 22,
+                  filter: `blur(${revealBlur}px)`,
+                }}
+                animate={
+                  isVisible
+                    ? {
+                        opacity: 1,
+                        y: 0,
+                        filter: "blur(0px)",
+                        transition: {
+                          duration: 0.65,
+                          delay: delay + i * wordDelay,
+                          ease: MOTION_EASE,
+                        },
+                      }
+                    : {
+                        opacity: 0,
+                        y: 22,
+                        filter: `blur(${revealBlur}px)`,
+                        transition: { duration: 0.01 },
+                      }
+                }
+                className={`inline-block mr-[0.26em] last:mr-0 ${
+                  isHighlighted ? highlightClassName : ""
+                }`}
+              >
+                {word}
+              </motion.span>
+            );
+          })}
+        </span>
+      </HeadingTag>
+
+      {paragraph && (
+        <motion.p
+          initial={{
+            opacity: 0,
+            y: 20,
+            filter: `blur(${isMobile ? 4 : 8}px)`,
+          }}
+          animate={
+            isVisible
+              ? {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  transition: {
+                    duration: 0.7,
+                    delay: paragraphDelay,
+                    ease: MOTION_EASE,
+                  },
+                }
+              : {
+                  opacity: 0,
+                  y: 20,
+                  filter: `blur(${isMobile ? 4 : 8}px)`,
+                  transition: { duration: 0.01 },
+                }
+          }
+          className={paragraphClassName}
+        >
+          {paragraph}
+        </motion.p>
+      )}
+    </>
+  );
+
   return (
     <div ref={wrapperRef}>
-      <motion.div
-        style={
-          exitOnScroll
-            ? {
-                opacity: exitOpacity,
-                y: exitY,
-                filter: exitFilter,
-              }
-            : undefined
-        }
-        className="will-change-[transform,opacity,filter]"
-      >
-        <HeadingTag className={className}>
-          <span className="sr-only">{text}</span>
-          <span aria-hidden="true" className="inline">
-            {words.map((word, i) => {
-              const isHighlighted =
-                highlightFromIndex !== undefined && i >= highlightFromIndex;
-              return (
-                <motion.span
-                  key={`${word}-${i}`}
-                  initial={{
-                    opacity: 0,
-                    y: 22,
-                    filter: `blur(${revealBlur}px)`,
-                  }}
-                  animate={
-                    isVisible
-                      ? {
-                          opacity: 1,
-                          y: 0,
-                          filter: "blur(0px)",
-                          transition: {
-                            duration: 0.65,
-                            delay: delay + i * wordDelay,
-                            ease: MOTION_EASE,
-                          },
-                        }
-                      : {
-                          opacity: 0,
-                          y: 22,
-                          filter: `blur(${revealBlur}px)`,
-                          transition: { duration: 0.01 },
-                        }
-                  }
-                  className={`inline-block mr-[0.26em] last:mr-0 will-change-[transform,opacity,filter] ${
-                    isHighlighted ? highlightClassName : ""
-                  }`}
-                >
-                  {word}
-                </motion.span>
-              );
-            })}
-          </span>
-        </HeadingTag>
-
-        {paragraph && (
-          <motion.p
-            initial={{
-              opacity: 0,
-              y: 20,
-              filter: `blur(${isMobile ? 4 : 8}px)`,
-            }}
-            animate={
-              isVisible
-                ? {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    transition: {
-                      duration: 0.7,
-                      delay: paragraphDelay,
-                      ease: MOTION_EASE,
-                    },
-                  }
-                : {
-                    opacity: 0,
-                    y: 20,
-                    filter: `blur(${isMobile ? 4 : 8}px)`,
-                    transition: { duration: 0.01 },
-                  }
-            }
-            className={`${paragraphClassName} will-change-[transform,opacity,filter]`}
-          >
-            {paragraph}
-          </motion.p>
-        )}
-      </motion.div>
+      {exitOnScroll ? (
+        <ScrollExitLayer targetRef={wrapperRef} isMobile={isMobile}>
+          {content}
+        </ScrollExitLayer>
+      ) : (
+        content
+      )}
     </div>
   );
 }

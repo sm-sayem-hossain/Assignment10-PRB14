@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
@@ -41,6 +42,7 @@ export function MarketCatalogueSection() {
   const { products } = useStoreData();
   const sectionRef = useRef<HTMLElement>(null);
   const scrollTo = useSmoothScrollTo();
+  const lenis = useLenis();
   const gridCols = useGridColumns(2, 2, 4);
   const prefersReduced = useReducedMotion();
 
@@ -81,6 +83,13 @@ export function MarketCatalogueSection() {
   const startIndex = (safePage - 1) * PAGE_SIZE;
   const pageItems = filteredProducts.slice(startIndex, startIndex + PAGE_SIZE);
 
+  // Keep Lenis scroll limits in sync when MongoDB items arrive or filters/pages change
+  useEffect(() => {
+    if (!lenis) return;
+    const id = requestAnimationFrame(() => lenis.resize());
+    return () => cancelAnimationFrame(id);
+  }, [lenis, pageItems.length, selectedCategory, sortBy, searchText, safePage]);
+
   const handleCategoryChange = (cat: "All" | GroceryCategory) => {
     setSelectedCategory(cat);
     setCurrentPage(1);
@@ -116,7 +125,7 @@ export function MarketCatalogueSection() {
       className="w-full max-w-[1320px] mx-auto px-5 md:px-12 py-12 sm:py-16 scroll-mt-24"
     >
       {/* Editorial Notched Banner with --banner-gradient & 40px image parallax */}
-      <Reveal className="mb-10 sm:mb-12">
+      <div className="mb-10 sm:mb-12">
         <div className="relative rounded-[2.25rem] bg-banner-gradient p-1.5 sm:p-2">
           <div className="relative w-full h-[260px] sm:h-[320px] rounded-[1.85rem] overflow-hidden bg-green-dark">
             <ParallaxFrame distance={40} className="absolute inset-0">
@@ -154,7 +163,7 @@ export function MarketCatalogueSection() {
             </p>
           </div>
         </div>
-      </Reveal>
+      </div>
 
       {/* Controls: Heading + Search + Sort */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
@@ -247,58 +256,52 @@ export function MarketCatalogueSection() {
       </div>
 
       {/* Paginated 4-Column Product Grid with Row-by-Row Stagger & Top-Exit Scroll Link */}
-      <AnimatePresence mode="wait">
-        {pageItems.length === 0 ? (
-          <motion.div
-            key="empty"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: MOTION_EASE }}
-            className="rounded-[2rem] bg-card border border-border-subtle py-16 px-6 text-center space-y-4"
-          >
-            <p className="text-base font-medium text-ink">
-              {products.length === 0
-                ? "Loading fresh groceries from partner stores..."
-                : "No groceries match your current filter."}
-            </p>
-            <p className="text-xs text-mute">
-              {products.length === 0
-                ? "Items will sharpen into view as soon as the live catalogue arrives."
-                : "Try clearing your search or choosing another aisle."}
-            </p>
-            {products.length > 0 && (
-              <motion.button
-                whileTap={prefersReduced ? undefined : PRESS_TAP}
-                type="button"
-                onClick={clearFilters}
-                className="inline-flex items-center justify-center rounded-full bg-green hover:bg-green-dark text-white px-6 py-2.5 text-xs font-medium transition-colors cursor-pointer"
-              >
-                Clear filters
-              </motion.button>
-            )}
-          </motion.div>
-        ) : (
-          <motion.div
-            key={`${selectedCategory}-${sortBy}-${searchText}-${safePage}`}
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.18 } }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-x-7 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14"
-          >
-            {pageItems.map((product, index) => (
-              <StaggerItem
-                key={product.id}
-                index={index}
-                columns={gridCols}
-                className="h-full"
-              >
-                <ProductCard product={product} tone="light" />
-              </StaggerItem>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {pageItems.length === 0 ? (
+        <motion.div
+          key="empty"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: MOTION_EASE }}
+          className="rounded-[2rem] bg-card border border-border-subtle py-16 px-6 text-center space-y-4"
+        >
+          <p className="text-base font-medium text-ink">
+            {products.length === 0
+              ? "Loading fresh groceries from partner stores..."
+              : "No groceries match your current filter."}
+          </p>
+          <p className="text-xs text-mute">
+            {products.length === 0
+              ? "Items will sharpen into view as soon as the live catalogue arrives."
+              : "Try clearing your search or choosing another aisle."}
+          </p>
+          {products.length > 0 && (
+            <motion.button
+              whileTap={prefersReduced ? undefined : PRESS_TAP}
+              type="button"
+              onClick={clearFilters}
+              className="inline-flex items-center justify-center rounded-full bg-green hover:bg-green-dark text-white px-6 py-2.5 text-xs font-medium transition-colors cursor-pointer"
+            >
+              Clear filters
+            </motion.button>
+          )}
+        </motion.div>
+      ) : (
+        <div
+          key={`${selectedCategory}-${sortBy}-${searchText}-${safePage}`}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-x-7 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14"
+        >
+          {pageItems.map((product, index) => (
+            <StaggerItem
+              key={product.id}
+              index={index}
+              columns={gridCols}
+              className="h-full"
+            >
+              <ProductCard product={product} tone="light" />
+            </StaggerItem>
+          ))}
+        </div>
+      )}
 
       {/* Pagination Footer + Full Shop Link */}
       <div className="mt-12 sm:mt-16 flex flex-col sm:flex-row items-center justify-between gap-4">
