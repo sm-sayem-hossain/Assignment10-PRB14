@@ -97,14 +97,14 @@ export default function ManagerAddProductPage() {
       title="Add New Product"
       subtitle="Publish fresh produce or pantry stock directly to your store catalogue"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-8 rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 space-y-5"
+          className="lg:col-span-8 rounded-[24px] bg-card p-6 sm:p-8 space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Product Name
               </label>
               <input
@@ -113,18 +113,18 @@ export default function ManagerAddProductPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Organic Red Bell Peppers"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Grocery Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as GroceryCategory)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -137,19 +137,19 @@ export default function ManagerAddProductPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Store Name
               </label>
               <input
                 type="text"
                 readOnly
                 value={user?.storeName || "GreenValley Harvest"}
-                className="w-full rounded-2xl bg-[#FFFFFF]/65 px-4 py-3 text-sm font-semibold text-[#646B64] focus:outline-none"
+                className="w-full rounded-2xl bg-bg/60 px-4 py-3 text-sm font-semibold text-mute focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Unit / Weight
               </label>
               <input
@@ -158,14 +158,14 @@ export default function ManagerAddProductPage() {
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
                 placeholder="e.g. 500g, 1 kg, 1 Litre"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Regular Price (৳)
               </label>
               <input
@@ -175,12 +175,12 @@ export default function ManagerAddProductPage() {
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="280"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Discounted Price (Optional)
               </label>
               <input
@@ -189,12 +189,12 @@ export default function ManagerAddProductPage() {
                 value={discountPrice}
                 onChange={(e) => setDiscountPrice(e.target.value)}
                 placeholder="240"
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Stock Quantity
               </label>
               <input
@@ -203,14 +203,14 @@ export default function ManagerAddProductPage() {
                 min={0}
                 value={stock}
                 onChange={(e) => setStock(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Product Image URL
               </label>
               <input
@@ -218,16 +218,16 @@ export default function ManagerAddProductPage() {
                 required
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Or Upload to ImgBB
               </label>
-              <label className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFFFFF] hover:bg-[#F2F3EF] px-4 py-3 text-xs font-semibold text-[#0D110D] cursor-pointer transition-colors">
-                <ImagePlus size={15} className="text-[#132A17]" />
+              <label className="flex items-center justify-center gap-2 rounded-2xl bg-bg hover:bg-green/25 px-4 py-3 text-xs font-semibold text-ink cursor-pointer transition-colors">
+                <ImagePlus size={15} className="text-lime" />
                 <span>{uploadingImage ? "Uploading..." : "Choose Image File"}</span>
                 <input
                   type="file"
@@ -242,14 +242,14 @@ export default function ManagerAddProductPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
             <div>
-              <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+              <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Harvest Origin
               </label>
               <input
                 type="text"
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value)}
-                className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
               />
             </div>
 
@@ -258,16 +258,16 @@ export default function ManagerAddProductPage() {
                 type="checkbox"
                 checked={organic}
                 onChange={(e) => setOrganic(e.target.checked)}
-                className="w-4 h-4 accent-[#132A17]"
+                className="w-4 h-4 accent-[#b8f26a]"
               />
-              <span className="text-xs font-semibold text-[#0D110D]">
+              <span className="text-xs font-semibold text-ink">
                 Certified Organic Harvest
               </span>
             </label>
           </div>
 
           <div>
-            <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-2">
+            <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
               Product Description
             </label>
             <textarea
@@ -276,13 +276,13 @@ export default function ManagerAddProductPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe freshness, tasting notes, and packaging..."
-              className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#0D110D] focus:outline-none"
+              className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 bg-[#0D110D] hover:bg-[#132A17] text-[#FFFFFF] px-7 py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 bg-green hover:bg-green-dark text-white px-7 py-4 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
           >
             <Plus size={15} />
             <span>Add Product</span>
@@ -290,11 +290,11 @@ export default function ManagerAddProductPage() {
         </form>
 
         {/* Live Card Preview */}
-        <div className="lg:col-span-4 rounded-[2rem] bg-[#132A17] text-[#FFFFFF] p-5 space-y-4">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A5BDA2] block">
+        <div className="lg:col-span-4 rounded-[24px] bg-green text-white p-5 space-y-4">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-lime block">
             Live Storefront Preview
           </span>
-          <div className="relative w-full h-56 rounded-2xl overflow-hidden bg-[#232C24]">
+          <div className="relative w-full h-56 rounded-2xl overflow-hidden bg-bg">
             <Image
               src={image}
               alt={name || "Preview"}
@@ -304,13 +304,13 @@ export default function ManagerAddProductPage() {
             />
           </div>
           <div>
-            <p className="text-[11px] text-[#9FB0A1]">
+            <p className="text-[11px] text-white/80">
               {user?.storeName || "GreenValley Harvest"} · {unit || "500g"}
             </p>
-            <h3 className="text-base font-bold text-[#FFFFFF] mt-1">
+            <h3 className="text-base font-bold text-white mt-1">
               {name || "Your Grocery Item"}
             </h3>
-            <p className="font-mono-tabular text-xl font-semibold text-[#FFFFFF] mt-2">
+            <p className="font-mono-tabular text-xl font-semibold text-lime mt-2">
               ৳{discountPrice || price || "0"}
             </p>
           </div>

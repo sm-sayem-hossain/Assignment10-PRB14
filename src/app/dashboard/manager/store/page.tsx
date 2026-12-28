@@ -70,7 +70,7 @@ export default function ManagerMyStorePage() {
         <div className="flex justify-end">
           <Link
             href="/dashboard/manager/add-product"
-            className="inline-flex items-center gap-2 bg-[#0D110D] hover:bg-[#132A17] text-[#FFFFFF] px-5 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center gap-2 bg-green hover:bg-green-dark text-white px-5 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
           >
             <Plus size={14} />
             <span>Add New Product</span>
@@ -86,14 +86,14 @@ export default function ManagerMyStorePage() {
             actionHref="/dashboard/manager/add-product"
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {storeProducts.map((product) => (
               <div
                 key={product.id}
-                className="rounded-[1.9rem] bg-[#FFFFFF] p-4 flex flex-col justify-between gap-4"
+                className="rounded-[22px] bg-card p-4 flex flex-col justify-between gap-4"
               >
                 <div className="flex gap-4 items-center">
-                  <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-[#F2F3EF] shrink-0">
+                  <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-bg shrink-0">
                     <Image
                       src={product.image}
                       alt={product.name}
@@ -102,18 +102,18 @@ export default function ManagerMyStorePage() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium text-[#646B64]">
+                    <p className="text-[11px] font-medium text-mute">
                       {product.category} · {product.unit}
                     </p>
-                    <h3 className="text-base font-semibold text-[#0D110D] line-clamp-1">
+                    <h3 className="text-base font-semibold text-ink line-clamp-1">
                       {product.name}
                     </h3>
                     <div className="flex items-baseline gap-2 mt-1">
-                      <span className="font-mono-tabular text-base font-bold text-[#0D110D]">
+                      <span className="font-mono-tabular text-base font-bold text-ink">
                         {formatCurrency(product.discountPrice ?? product.price)}
                       </span>
                       {product.discountPrice && (
-                        <span className="font-mono-tabular text-xs line-through text-[#7A817A]">
+                        <span className="font-mono-tabular text-xs line-through text-mute">
                           {formatCurrency(product.price)}
                         </span>
                       )}
@@ -121,10 +121,10 @@ export default function ManagerMyStorePage() {
                     <p
                       className={`text-[11px] font-semibold mt-1 ${
                         product.stock === 0
-                          ? "text-[#8C4742]"
+                          ? "text-[#f0707a]"
                           : product.stock <= 6
-                          ? "text-[#132A17]"
-                          : "text-[#132A17]"
+                          ? "text-[#f2b632]"
+                          : "text-lime"
                       }`}
                     >
                       {product.stock === 0
@@ -138,7 +138,7 @@ export default function ManagerMyStorePage() {
                   <button
                     type="button"
                     onClick={() => openEditModal(product)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#0D110D] hover:text-[#FFFFFF] text-[#0D110D] py-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-bg hover:bg-green hover:text-white text-ink py-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer"
                   >
                     <Edit3 size={13} />
                     <span>Edit</span>
@@ -146,7 +146,7 @@ export default function ManagerMyStorePage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(product)}
-                    className="w-10 h-10 rounded-full bg-[#FFFFFF] hover:bg-[#F7EFEF] text-[#646B64] hover:text-[#8C4742] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-full bg-bg hover:bg-[#f0707a]/20 text-mute hover:text-[#f0707a] flex items-center justify-center transition-colors cursor-pointer"
                     aria-label={`Delete ${product.name}`}
                   >
                     <Trash2 size={14} />
@@ -167,22 +167,22 @@ export default function ManagerMyStorePage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setEditing(null)}
-              className="fixed inset-0 bg-[#0D110D]/45 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-lg rounded-[2rem] bg-[#FFFFFF] p-6 sm:p-8 shadow-2xl"
+              className="relative z-10 w-full max-w-lg rounded-[26px] bg-card p-6 sm:p-8 shadow-2xl"
             >
               <div className="flex items-center justify-between mb-5">
-                <h2 className="text-lg font-semibold text-[#0D110D]">
+                <h2 className="text-lg font-semibold text-ink">
                   Edit Product
                 </h2>
                 <button
                   type="button"
                   onClick={() => setEditing(null)}
-                  className="w-8 h-8 rounded-full bg-[#FFFFFF] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-bg text-ink flex items-center justify-center cursor-pointer"
                 >
                   <X size={15} />
                 </button>
@@ -190,7 +190,7 @@ export default function ManagerMyStorePage() {
 
               <form onSubmit={handleSaveEdit} className="space-y-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-1.5">
                     Product Name
                   </label>
                   <input
@@ -198,13 +198,13 @@ export default function ManagerMyStorePage() {
                     required
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm focus:outline-none"
+                    className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-1.5">
                       Price (৳)
                     </label>
                     <input
@@ -213,11 +213,11 @@ export default function ManagerMyStorePage() {
                       min={1}
                       value={editPrice}
                       onChange={(e) => setEditPrice(e.target.value)}
-                      className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-1.5">
                       Discounted Price
                     </label>
                     <input
@@ -226,14 +226,14 @@ export default function ManagerMyStorePage() {
                       value={editDiscountPrice}
                       onChange={(e) => setEditDiscountPrice(e.target.value)}
                       placeholder="Optional"
-                      className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/35"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-1.5">
                       Unit
                     </label>
                     <input
@@ -241,11 +241,11 @@ export default function ManagerMyStorePage() {
                       required
                       value={editUnit}
                       onChange={(e) => setEditUnit(e.target.value)}
-                      className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                    <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-1.5">
                       Stock Quantity
                     </label>
                     <input
@@ -254,26 +254,26 @@ export default function ManagerMyStorePage() {
                       min={0}
                       value={editStock}
                       onChange={(e) => setEditStock(e.target.value)}
-                      className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm focus:outline-none"
+                      className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-[#646B64] block mb-1.5">
+                  <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-1.5">
                     Description
                   </label>
                   <textarea
                     rows={3}
                     value={editDescription}
                     onChange={(e) => setEditDescription(e.target.value)}
-                    className="w-full rounded-2xl bg-[#FFFFFF] px-4 py-3 text-sm focus:outline-none"
+                    className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-[#132A17] hover:bg-[#0D110D] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="w-full py-3.5 rounded-full bg-green hover:bg-green-dark text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Save Product Changes
                 </button>

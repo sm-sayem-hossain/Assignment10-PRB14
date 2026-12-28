@@ -20,6 +20,17 @@ import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { formatCurrency } from "@/lib/utils";
 
+const STAT_TINTS = [
+  "#5cc46a",
+  "#4bb8e8",
+  "#f2b632",
+  "#f0707a",
+  "#9b86f0",
+  "#e879b0",
+  "#b8f26a",
+  "#5cc46a",
+] as const;
+
 export default function ManagerOverviewPage() {
   const { user } = useAuth();
   const { products, orders } = useStoreData();
@@ -66,9 +77,9 @@ export default function ManagerOverviewPage() {
     const low = storeProducts.filter((p) => p.stock > 0 && p.stock <= 6).length;
     const empty = storeProducts.filter((p) => p.stock <= 0).length;
     return [
-      { label: "Healthy Stock", value: healthy, color: "#132A17" },
-      { label: "Low Stock (1–6)", value: low, color: "#739162" },
-      { label: "Out of Stock", value: empty, color: "#D2D8CE" },
+      { label: "Healthy Stock", value: healthy, color: "#5cc46a" },
+      { label: "Low Stock (1–6)", value: low, color: "#f2b632" },
+      { label: "Out of Stock", value: empty, color: "#f0707a" },
     ];
   }, [storeProducts]);
 
@@ -101,25 +112,29 @@ export default function ManagerOverviewPage() {
       title={user?.storeName || "Store Overview"}
       subtitle="Inventory health, incoming store orders, and sales analytics"
     >
-      <div className="space-y-8">
-        {/* 8 Required Metrics */}
+      <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
-          {stats.map((stat) => {
+          {stats.map((stat, idx) => {
             const Icon = stat.icon;
+            const tint = STAT_TINTS[idx % STAT_TINTS.length];
             return (
               <div
                 key={stat.label}
-                className="rounded-[1.75rem] bg-[#FFFFFF] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                style={{ "--cat-tint": tint } as React.CSSProperties}
+                className="category-tint rounded-[22px] p-5 sm:p-6 flex flex-col justify-between gap-4"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#646B64]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink/80">
                     {stat.label}
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#FFFFFF] text-[#132A17] flex items-center justify-center">
+                  <div
+                    style={{ backgroundColor: tint }}
+                    className="w-8 h-8 rounded-xl text-[#0c1812] flex items-center justify-center shrink-0"
+                  >
                     <Icon size={15} />
                   </div>
                 </div>
-                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-[#0D110D]">
+                <span className="font-mono-tabular text-2xl sm:text-3xl font-semibold text-ink">
                   {stat.value}
                 </span>
               </div>
