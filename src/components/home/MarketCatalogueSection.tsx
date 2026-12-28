@@ -2,17 +2,14 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { ProductCard } from "@/components/shared/ProductCard";
 import {
   MOTION_EASE,
   PRESS_TAP,
-  ParallaxFrame,
   Reveal,
   RevealText,
   StaggerItem,
@@ -38,7 +35,6 @@ type SortOption = "featured" | "price-asc" | "price-desc" | "rating";
 const PAGE_SIZE = 24;
 
 export function MarketCatalogueSection() {
-  const { stores } = useAuth();
   const { products } = useStoreData();
   const sectionRef = useRef<HTMLElement>(null);
   const scrollTo = useSmoothScrollTo();
@@ -50,8 +46,6 @@ export function MarketCatalogueSection() {
   const [searchText, setSearchText] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [currentPage, setCurrentPage] = useState(1);
-
-  const activeStoreCount = stores.filter((s) => s.isActive).length;
 
   const filteredProducts = useMemo(() => {
     const q = searchText.trim().toLowerCase();
@@ -125,47 +119,6 @@ export function MarketCatalogueSection() {
       className="w-full bg-catalogue-gradient py-12 sm:py-16 scroll-mt-24"
     >
       <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
-      {/* Editorial Notched Banner with --banner-gradient & 40px image parallax */}
-      <div className="mb-10 sm:mb-12">
-        <div className="relative rounded-[26px] bg-banner-gradient p-2 sm:p-3">
-          <div className="relative w-full h-[260px] sm:h-[320px] rounded-[22px] overflow-hidden bg-green-dark">
-            <ParallaxFrame distance={40} className="absolute inset-0">
-              <Image
-                src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&auto=format&fit=crop&q=85"
-                alt="Fresh organic grocery market aisles"
-                fill
-                className="object-cover"
-                sizes="100vw"
-              />
-            </ParallaxFrame>
-            <div className="absolute inset-0 bg-gradient-to-t from-green-dark/90 via-green/40 to-transparent pointer-events-none" />
-
-            <div className="absolute bottom-7 left-7 sm:bottom-10 sm:left-10 max-w-md text-bg z-10">
-              <RevealText
-                as="h3"
-                text="Browse the full market"
-                className="text-2xl sm:text-3xl font-semibold tracking-tight mb-2 text-white"
-                paragraph={
-                  products.length > 0
-                    ? `${products.length} fresh items across ${activeStoreCount} active partner stores — filter by aisle and shop page by page.`
-                    : "Filter by aisle, search across partner stores, and shop fresh groceries page by page."
-                }
-                paragraphClassName="text-xs sm:text-sm text-white/88 font-normal leading-relaxed"
-                exitOnScroll={false}
-              />
-            </div>
-          </div>
-
-          {/* Signature Top-Right Notch */}
-          <div className="hidden md:block absolute right-0 -top-2 bg-bg pl-6 pb-3 pt-1 rounded-bl-3xl max-w-md z-10">
-            <p className="text-2xl lg:text-[2rem] font-normal text-ink leading-[1.15] text-right">
-              Everything fresh,
-              <span className="block">all in one aisle</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* Controls: Heading + Search + Sort */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
         <div>
