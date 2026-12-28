@@ -148,7 +148,7 @@ export function Navbar({ onFilterClick }: { onFilterClick?: () => void }) {
             )}
 
             <Link href="/" className="flex items-center gap-2 group">
-              <GreenBasketLogoMark dark={isHomeTop} className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
+              <GreenBasketLogoMark dark className="w-7 h-7 transition-transform duration-300 group-hover:scale-105" />
               <span className={`text-base sm:text-lg font-semibold tracking-tight transition-colors ${isHomeTop ? "text-white" : "text-ink"}`}>
                 GreenBasket
               </span>

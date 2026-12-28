@@ -102,26 +102,14 @@ export function ProductCard({
               className={`flex items-center gap-1.5 text-[10px] font-medium shrink-0 ${
                 outOfStock
                   ? "text-offer-2"
-                  : lowStock
-                  ? isDark
-                    ? "text-lime"
-                    : "text-offer-3"
-                  : isDark
-                  ? "text-lime"
-                  : "text-green"
+                  : "text-lime"
               }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   outOfStock
                     ? "bg-offer-2"
-                    : lowStock
-                    ? isDark
-                      ? "bg-lime"
-                      : "bg-offer-3"
-                    : isDark
-                    ? "bg-lime"
-                    : "bg-green"
+                    : "bg-lime"
                 }`}
               />
               {outOfStock ? "Sold Out" : lowStock ? `${product.stock} left` : "Fresh"}
@@ -133,7 +121,7 @@ export function ProductCard({
               className={`text-sm sm:text-[15px] font-medium leading-snug line-clamp-1 transition-colors ${
                 isDark
                   ? "text-white group-hover:text-lime"
-                  : "text-ink group-hover:text-green"
+                  : "text-ink group-hover:text-lime"
               }`}
             >
               {product.name}
@@ -152,11 +140,7 @@ export function ProductCard({
               {product.category}
             </span>
             {discountPct > 0 && (
-              <span
-                className={`text-[11px] font-semibold ${
-                  isDark ? "text-lime" : "text-green"
-                }`}
-              >
+              <span className="text-[11px] font-semibold text-lime">
                 Save {discountPct}%
               </span>
             )}

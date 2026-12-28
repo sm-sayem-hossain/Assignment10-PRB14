@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Palette */
-  --bg: #f7faf6;
-  --card: #ffffff;
-  --ink: #10231a;
-  --mute: #66756c;
+  color-scheme: dark;
+
+  /* Taza Bazar Dark Mode Core Palette */
+  --bg: #0c1812;
+  --card: #15261d;
+  --ink: #eaf5ee;
+  --mute: #9bb0a3;
   --green: #14653f;
   --green-dark: #0f5434;
   --lime: #b8f26a;
-  --sky: #cfeaf6;
+  --sky: #173846;
   --hero-gradient: linear-gradient(#0f5434, #2f8a58 55%, #d9f2d0);
-  --banner-gradient: linear-gradient(#cfeaf6, #ffffff);
+  --banner-gradient: linear-gradient(var(--sky), var(--card));
   --hero-pale-ink: #0c2e1d;
 
   /* Category Tints */
@@ -28,7 +30,7 @@
   --offer-3: #b56a00;
 
   /* Borders & Compatibility Aliases */
-  --border-subtle: #dde6df;
+  --border-subtle: #243d30;
   --bg-canvas: var(--bg);
   --bg-surface: var(--card);
   --bg-forest: var(--green);
@@ -71,7 +73,7 @@
 }
 
 .bg-catalogue-gradient {
-  background: linear-gradient(#e6f6e9, #f7faf6);
+  background: linear-gradient(#11241a, #0c1812);
 }
 
 .category-tint {
@@ -167,7 +169,7 @@ input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill,
 select:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px color-mix(in srgb, var(--bg) 92%, var(--lime)) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
   -webkit-text-fill-color: var(--ink);
   caret-color: var(--ink);
   transition: background-color 5000s ease-in-out 0s;

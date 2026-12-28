@@ -170,7 +170,7 @@ export function MarketCatalogueSection() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
         <div>
           <Reveal exitOnScroll={false}>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-card text-lime text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
               Live Marketplace
             </span>
           </Reveal>
@@ -385,7 +385,7 @@ export function MarketCatalogueSection() {
 
         <Link
           href="/shop"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-green hover:text-green-dark hover:underline underline-offset-4"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-lime hover:underline underline-offset-4"
         >
           <span>Open Full Shop</span>
           <ArrowRight size={13} />

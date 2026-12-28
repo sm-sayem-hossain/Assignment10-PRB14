@@ -31,7 +31,7 @@ export function SpecialOffersSection() {
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-lime text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
             Seasonal Reductions
           </span>
           <RevealText

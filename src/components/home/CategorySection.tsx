@@ -86,7 +86,7 @@ export function CategorySection() {
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
         <div>
-          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-card text-lime text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
             Shop by Aisle
           </span>
           <RevealText
@@ -97,7 +97,7 @@ export function CategorySection() {
         </div>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-green hover:text-green-dark transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-lime hover:opacity-80 transition-opacity"
         >
           <span>View all aisles</span>
           <ArrowUpRight size={14} />

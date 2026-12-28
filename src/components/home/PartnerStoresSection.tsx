@@ -30,7 +30,7 @@ export function PartnerStoresSection() {
       <div className="rounded-[26px] bg-banner-gradient p-6 sm:p-10 lg:p-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full bg-card text-green text-[11px] font-semibold uppercase tracking-[0.16em] mb-3 shadow-xs">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-card text-lime text-[11px] font-semibold uppercase tracking-[0.16em] mb-3">
               Neighborhood Collective
             </span>
             <RevealText
@@ -83,7 +83,7 @@ export function PartnerStoresSection() {
                       </div>
 
                       <div className="px-1">
-                        <h3 className="text-lg font-semibold text-ink group-hover:text-green transition-colors">
+                        <h3 className="text-lg font-semibold text-ink group-hover:text-lime transition-colors">
                           {store.name}
                         </h3>
                         <p className="text-xs text-mute mt-1 leading-relaxed">
@@ -94,10 +94,10 @@ export function PartnerStoresSection() {
 
                     <div className="flex items-center justify-between pt-4 mt-4 px-1 text-xs border-t border-border-subtle">
                       <span className="text-mute flex items-center gap-1.5">
-                        <MapPin size={12} className="text-green" />
+                        <MapPin size={12} className="text-lime" />
                         {store.location}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-green">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-lime">
                         <span>{itemCount} items</span>
                         <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                       </span>
