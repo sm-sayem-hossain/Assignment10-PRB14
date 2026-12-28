@@ -196,32 +196,32 @@ export default function AdminOverviewPage() {
             Recent Marketplace Orders
           </h3>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-separate border-spacing-y-1">
+            <table className="w-full text-left text-xs">
               <thead>
                 <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute">
-                  <th className="pb-3 pl-4 pr-4">Order</th>
-                  <th className="pb-3 pr-4">Customer</th>
-                  <th className="pb-3 pr-4">Store</th>
-                  <th className="pb-3 pr-4">Total</th>
-                  <th className="pb-3 pr-4">Payment</th>
-                  <th className="pb-3 pr-4">Status</th>
+                  <th className="pb-4 pl-4 pr-3">Order</th>
+                  <th className="pb-4 px-3">Customer</th>
+                  <th className="pb-4 px-3">Store</th>
+                  <th className="pb-4 px-3">Total</th>
+                  <th className="pb-4 px-3">Payment</th>
+                  <th className="pb-4 pl-3 pr-4">Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-border-subtle/60">
                 {orders.slice(0, 6).map((order) => (
-                  <tr key={order.id} className="hover:bg-white/[0.04] transition-colors">
-                    <td className="py-3.5 pl-4 pr-4 font-mono-tabular font-bold text-ink first:rounded-l-2xl">
+                  <tr key={order.id} className="hover:bg-green/15 transition-colors">
+                    <td className="py-3.5 pl-4 pr-3 font-mono-tabular font-bold text-ink first:rounded-l-2xl">
                       {order.orderNumber}
                     </td>
-                    <td className="py-3.5 pr-4 font-semibold text-ink">{order.customerName}</td>
-                    <td className="py-3.5 pr-4 text-mute">{order.storeName}</td>
-                    <td className="py-3.5 pr-4 font-mono-tabular font-bold text-ink">
+                    <td className="py-3.5 px-3 font-semibold text-ink">{order.customerName}</td>
+                    <td className="py-3.5 px-3 text-mute">{order.storeName}</td>
+                    <td className="py-3.5 px-3 font-mono-tabular font-bold text-ink">
                       {formatCurrency(order.totalAmount)}
                     </td>
-                    <td className="py-3.5 pr-4 text-lime font-semibold">
+                    <td className="py-3.5 px-3 text-lime font-semibold">
                       {order.paymentStatus}
                     </td>
-                    <td className="py-3.5 pr-4 font-semibold text-ink last:rounded-r-2xl">
+                    <td className="py-3.5 pl-3 pr-4 font-semibold text-ink last:rounded-r-2xl">
                       {order.orderStatus}
                     </td>
                   </tr>

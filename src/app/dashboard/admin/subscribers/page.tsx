@@ -194,34 +194,34 @@ export default function AdminSubscribersPage() {
           />
         ) : (
           <div className="rounded-[24px] bg-card p-6 sm:p-7 overflow-x-auto">
-            <table className="w-full text-left text-xs border-separate border-spacing-y-1">
+            <table className="w-full text-left text-xs">
               <thead>
                 <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute">
-                  <th className="pb-3 pl-4 pr-4">#</th>
-                  <th className="pb-3 pr-4">Email Address</th>
-                  <th className="pb-3 pr-4">Source</th>
-                  <th className="pb-3 pr-4">Subscribed Date</th>
-                  <th className="pb-3 pl-4 pr-4 text-right">Action</th>
+                  <th className="pb-4 pl-4 pr-3">#</th>
+                  <th className="pb-4 px-3">Email Address</th>
+                  <th className="pb-4 px-3">Source</th>
+                  <th className="pb-4 px-3">Subscribed Date</th>
+                  <th className="pb-4 pl-3 pr-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-border-subtle/60">
                 {filtered.map((sub, idx) => (
-                  <tr key={sub.id} className="group hover:bg-white/[0.04] transition-colors">
-                    <td className="py-3.5 pl-4 pr-4 font-mono-tabular text-mute first:rounded-l-2xl">
+                  <tr key={sub.id} className="group hover:bg-green/15 transition-colors">
+                    <td className="py-3.5 pl-4 pr-3 font-mono-tabular text-mute first:rounded-l-2xl">
                       {idx + 1}
                     </td>
-                    <td className="py-3.5 pr-4 font-semibold text-ink">
+                    <td className="py-3.5 px-3 font-semibold text-ink">
                       {sub.email}
                     </td>
-                    <td className="py-3.5 pr-4">
+                    <td className="py-3.5 px-3">
                       <span className="inline-block px-2.5 py-0.5 rounded-full bg-green/25 text-lime text-[10px] font-bold uppercase tracking-wider">
                         {sub.source}
                       </span>
                     </td>
-                    <td className="py-3.5 pr-4 text-mute font-mono-tabular">
+                    <td className="py-3.5 px-3 text-mute font-mono-tabular">
                       {new Date(sub.subscribedAt).toLocaleString()}
                     </td>
-                    <td className="py-3.5 pl-4 pr-4 text-right last:rounded-r-2xl">
+                    <td className="py-3.5 pl-3 pr-4 text-right last:rounded-r-2xl">
                       <button
                         type="button"
                         disabled={deletingId === sub.id}

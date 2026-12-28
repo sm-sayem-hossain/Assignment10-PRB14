@@ -62,36 +62,36 @@ export default function AdminTransactionsPage() {
           />
         ) : (
           <div className="rounded-[24px] bg-card p-6 sm:p-8 overflow-x-auto">
-            <table className="w-full text-left text-xs border-separate border-spacing-y-1">
+            <table className="w-full text-left text-xs">
               <thead>
                 <tr className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute">
-                  <th className="pb-3 pl-4 pr-4">Transaction ID</th>
-                  <th className="pb-3 pr-4">Order Number</th>
-                  <th className="pb-3 pr-4">Customer</th>
-                  <th className="pb-3 pr-4">Method</th>
-                  <th className="pb-3 pr-4">Amount</th>
-                  <th className="pb-3 pr-4">Date</th>
-                  <th className="pb-3 pr-4">Payment Status</th>
+                  <th className="pb-4 pl-4 pr-3">Transaction ID</th>
+                  <th className="pb-4 px-3">Order Number</th>
+                  <th className="pb-4 px-3">Customer</th>
+                  <th className="pb-4 px-3">Method</th>
+                  <th className="pb-4 px-3">Amount</th>
+                  <th className="pb-4 px-3">Date</th>
+                  <th className="pb-4 pl-3 pr-4">Payment Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-border-subtle/60">
                 {filtered.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-white/[0.04] transition-colors">
-                    <td className="py-3.5 pl-4 pr-4 font-mono-tabular font-bold text-ink first:rounded-l-2xl">
+                  <tr key={tx.id} className="hover:bg-green/15 transition-colors">
+                    <td className="py-4 pl-4 pr-3 font-mono-tabular font-bold text-ink first:rounded-l-2xl">
                       {tx.transactionId}
                     </td>
-                    <td className="py-3.5 pr-4 font-mono-tabular text-ink/80">
+                    <td className="py-4 px-3 font-mono-tabular text-ink/80">
                       {tx.orderNumber}
                     </td>
-                    <td className="py-3.5 pr-4 font-semibold text-ink">{tx.customerName}</td>
-                    <td className="py-3.5 pr-4 text-mute">{tx.method}</td>
-                    <td className="py-3.5 pr-4 font-mono-tabular font-semibold text-ink">
+                    <td className="py-4 px-3 font-semibold text-ink">{tx.customerName}</td>
+                    <td className="py-4 px-3 text-mute">{tx.method}</td>
+                    <td className="py-4 px-3 font-mono-tabular font-semibold text-ink">
                       {formatCurrency(tx.amount)}
                     </td>
-                    <td className="py-3.5 pr-4 text-mute">
+                    <td className="py-4 px-3 text-mute">
                       {new Date(tx.timestamp).toLocaleDateString()}
                     </td>
-                    <td className="py-3.5 pr-4 last:rounded-r-2xl">
+                    <td className="py-4 pl-3 pr-4 last:rounded-r-2xl">
                       <span
                         className={`inline-flex items-center gap-1.5 font-bold ${
                           tx.paymentStatus === "Paid"
