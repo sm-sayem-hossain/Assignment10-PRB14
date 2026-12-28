@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useStoreData } from "@/context/StoreDataContext";
 import { useCart } from "@/context/CartContext";
+import { AssistantAvatarMark } from "@/components/shared/Illustrations";
 import { formatCurrency } from "@/lib/utils";
 import type { GroceryProduct } from "@/types";
 
@@ -47,6 +48,7 @@ export function AIAssistant() {
   const { addToCart } = useCart();
 
   const [open, setOpen] = useState(false);
+  const [showGreeting, setShowGreeting] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [activeModelLabel, setActiveModelLabel] = useState("Live AI Assistant");
@@ -81,6 +83,33 @@ export function AIAssistant() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // Show proactive greeting dialogue box 2 seconds after landing (once per session)
+  useEffect(() => {
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem("gb_ai_greeting_dismissed") === "1";
+    } catch {}
+    if (dismissed || open) return;
+
+    const timer = setTimeout(() => {
+      setShowGreeting(true);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [open]);
+
+  const dismissGreeting = () => {
+    setShowGreeting(false);
+    try {
+      sessionStorage.setItem("gb_ai_greeting_dismissed", "1");
+    } catch {}
+  };
+
+  const openAssistant = () => {
+    dismissGreeting();
+    setOpen(true);
+  };
 
   useEffect(() => {
     const closeCtx = (e: MouseEvent) => {
@@ -255,16 +284,61 @@ export function AIAssistant() {
 
   return (
     <>
-      {/* Minimal Floating Pill Launcher with Live Pulsing Dot (Cybo4 style) */}
-      <button
+      {/* Proactive 2-Second Greeting Dialogue Box */}
+      <AnimatePresence>
+        {showGreeting && !open && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.94 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-[136px] md:bottom-[88px] right-5 md:right-7 z-40 max-w-[260px]"
+          >
+            <div className="relative rounded-2xl bg-[#F9FAF4] text-[#0D110D] shadow-[0_18px_42px_-12px_rgba(20,36,20,0.32)] p-3.5 pr-8">
+              <button
+                type="button"
+                onClick={dismissGreeting}
+                aria-label="Dismiss greeting"
+                className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center text-[#646B64] hover:text-[#0D110D] hover:bg-[#ECEFE7] transition-colors cursor-pointer"
+              >
+                <X size={13} />
+              </button>
+
+              <button
+                type="button"
+                onClick={openAssistant}
+                className="text-left block w-full cursor-pointer group"
+              >
+                <p className="text-xs font-semibold text-[#1C2F1C] leading-snug group-hover:underline">
+                  Need help finding groceries?
+                </p>
+                <p className="text-[11px] text-[#646B64] mt-1 leading-relaxed">
+                  Tell me what you want to buy or cook — tap to chat.
+                </p>
+              </button>
+
+              {/* Subtle dialogue tail pointing down to the assistant launcher */}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 right-6 w-3 h-3 bg-[#F9FAF4] rotate-45 shadow-[3px_3px_6px_-2px_rgba(20,36,20,0.12)]"
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Floating Assistant Launcher with Custom Assistant Mark */}
+      <motion.button
         type="button"
-        onClick={() => setOpen(true)}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.96 }}
+        onClick={openAssistant}
         aria-label="Open AI Grocery Assistant"
-        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 inline-flex items-center gap-2.5 bg-[#142414]/92 backdrop-blur-md hover:bg-[#1C2F1C] text-[#F9FAF4] px-5 py-3 rounded-full shadow-[0_14px_34px_-10px_rgba(20,36,20,0.5)] transition-colors cursor-pointer"
+        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 w-[56px] h-[56px] rounded-full bg-[#142414] hover:bg-[#1C2F1C] text-[#F9FAF4] shadow-[0_16px_36px_-10px_rgba(20,36,20,0.55)] flex items-center justify-center transition-colors cursor-pointer"
       >
-        <span className="text-xs font-semibold tracking-wide">Chat</span>
-        <span className="w-2 h-2 rounded-full bg-[#C9DC73] animate-gentle-pulse" />
-      </button>
+        <AssistantAvatarMark className="w-8 h-8" dark />
+        <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-[#C9DC73] ring-2 ring-[#142414] animate-gentle-pulse" />
+      </motion.button>
 
       {/* Dim Backdrop Overlay */}
       <AnimatePresence>
@@ -291,15 +365,18 @@ export function AIAssistant() {
         }`}
       >
         {/* Detached Pill Header */}
-        <div className="flex items-center justify-between px-6 py-4 rounded-full bg-[#142414]/92 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.24)] mb-3">
-          <div className="flex flex-col min-w-0">
-            <div className="flex items-center gap-2.5 text-[#F9FAF4] text-base font-semibold tracking-tight leading-none">
-              <span>GreenBasket</span>
-              <span className="w-2 h-2 rounded-full bg-[#C9DC73] animate-gentle-pulse shrink-0" />
+        <div className="flex items-center justify-between px-5 py-3.5 rounded-full bg-[#142414]/92 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.24)] mb-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <AssistantAvatarMark className="w-8 h-8 shrink-0" dark />
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center gap-2 text-[#F9FAF4] text-sm font-semibold tracking-tight leading-none">
+                <span>GreenBasket</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C9DC73] animate-gentle-pulse shrink-0" />
+              </div>
+              <span className="text-[10px] text-[#B9C7BA] mt-1 truncate">
+                {activeModelLabel}
+              </span>
             </div>
-            <span className="text-[10px] text-[#B9C7BA] mt-1 truncate">
-              {activeModelLabel}
-            </span>
           </div>
 
           <button
