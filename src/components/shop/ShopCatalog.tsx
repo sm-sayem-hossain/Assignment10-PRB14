@@ -223,12 +223,12 @@ function ShopCatalogInner({
       : stores.find((s) => s.id === selectedStore)?.name ?? null;
 
   const renderFilterSidebar = () => (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Search Box */}
       <div className="relative">
         <Search
-          size={15}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-mute"
+          size={14}
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mute"
         />
         <input
           type="text"
@@ -238,26 +238,26 @@ function ShopCatalogInner({
             setCurrentPage(1);
           }}
           placeholder="Search produce, pantry, store..."
-          className="w-full bg-card rounded-full pl-11 pr-9 py-3 text-xs font-medium text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/40 transition-all"
+          className="w-full bg-card rounded-full pl-10 pr-9 py-2.5 text-xs font-medium text-ink placeholder:text-mute focus:outline-none focus:ring-2 focus:ring-lime/40 transition-all"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-mute hover:text-ink cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink cursor-pointer"
             aria-label="Clear search"
           >
-            <X size={14} />
+            <X size={13} />
           </button>
         )}
       </div>
 
       {/* Category Filter */}
-      <div className="rounded-[22px] bg-card p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute block mb-3 px-2">
+      <div className="rounded-[20px] bg-card p-3">
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute block mb-2 px-2">
           Aisles & Categories
         </span>
-        <div className="space-y-1">
+        <div className="space-y-0.5">
           {CATEGORIES.map((category) => {
             const count =
               category === "All"
@@ -273,15 +273,15 @@ function ShopCatalogInner({
                   setSelectedCategory(category);
                   setCurrentPage(1);
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
                   active
                     ? "bg-green text-white font-bold"
                     : "text-ink/85 hover:bg-bg font-medium"
                 }`}
               >
-                <span>{category}</span>
+                <span className="truncate">{category}</span>
                 <span
-                  className={`font-mono-tabular text-[11px] ${
+                  className={`font-mono-tabular text-[10px] ${
                     active ? "text-lime" : "text-mute"
                   }`}
                 >
@@ -294,51 +294,31 @@ function ShopCatalogInner({
       </div>
 
       {/* Store Filter */}
-      <div className="rounded-[22px] bg-card p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute block mb-3 px-2">
+      <div className="rounded-[20px] bg-card p-3">
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute block mb-2 px-2">
           Partner Grocers
         </span>
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedStore("All");
-              setCurrentPage(1);
-            }}
-            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
-              selectedStore === "All"
-                ? "bg-green text-white font-bold"
-                : "text-ink/85 hover:bg-bg font-medium"
-            }`}
-          >
-            <span>All Partner Stores</span>
-          </button>
-          {stores.map((store) => {
-            const active = selectedStore === store.id;
-            return (
-              <button
-                key={store.id}
-                type="button"
-                onClick={() => {
-                  setSelectedStore(store.id);
-                  setCurrentPage(1);
-                }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
-                  active
-                    ? "bg-green text-white font-bold"
-                    : "text-ink/85 hover:bg-bg font-medium"
-                }`}
-              >
-                <span className="truncate">{store.name}</span>
-              </button>
-            );
-          })}
-        </div>
+        <select
+          value={selectedStore}
+          onChange={(e) => {
+            setSelectedStore(e.target.value);
+            setCurrentPage(1);
+          }}
+          aria-label="Filter by partner store"
+          className="w-full rounded-xl bg-bg px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-lime/35 cursor-pointer"
+        >
+          <option value="All">All Partner Stores</option>
+          {stores.map((store) => (
+            <option key={store.id} value={store.id}>
+              {store.name}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Dietary & Stock Quick Filter */}
-      <div className="rounded-[22px] bg-card p-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute block mb-3 px-2">
+      <div className="rounded-[20px] bg-card p-3">
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute block mb-2 px-2">
           Preference & Availability
         </span>
         <div className="grid grid-cols-2 gap-1.5">
@@ -357,7 +337,7 @@ function ShopCatalogInner({
                   setAvailabilityFilter(opt.id as typeof availabilityFilter);
                   setCurrentPage(1);
                 }}
-                className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                className={`py-1.5 px-2.5 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer ${
                   active
                     ? "bg-green text-white"
                     : "bg-bg text-ink/85 hover:bg-sky/40"
@@ -371,9 +351,9 @@ function ShopCatalogInner({
       </div>
 
       {/* Price Ceiling Slider */}
-      <div className="rounded-[22px] bg-card p-4">
-        <div className="flex items-center justify-between mb-3 px-1">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mute">
+      <div className="rounded-[20px] bg-card p-3">
+        <div className="flex items-center justify-between mb-2 px-1">
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute">
             Max Price
           </span>
           <span className="font-mono-tabular text-xs font-bold text-lime">
@@ -393,7 +373,7 @@ function ShopCatalogInner({
           className="w-full gb-range"
           aria-label="Filter maximum price"
         />
-        <div className="flex justify-between text-[10px] text-mute mt-1.5 font-mono-tabular">
+        <div className="flex justify-between text-[10px] text-mute mt-1 font-mono-tabular">
           <span>৳150</span>
           <span>৳1,600</span>
         </div>
@@ -559,10 +539,7 @@ function ShopCatalogInner({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
         {/* Desktop Sidebar */}
-        <aside
-          data-lenis-prevent
-          className="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar lg:pb-6"
-        >
+        <aside className="hidden lg:block lg:col-span-3 lg:sticky lg:top-20 lg:self-start">
           {renderFilterSidebar()}
         </aside>
 

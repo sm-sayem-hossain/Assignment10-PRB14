@@ -153,9 +153,9 @@ input[type="range"].gb-range::-webkit-slider-thumb {
   height: 16px;
   width: 16px;
   border-radius: 9999px;
-  background: var(--green);
+  background: var(--lime);
   margin-top: -6px;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 25%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   transition: transform 0.15s ease;
 }
 
