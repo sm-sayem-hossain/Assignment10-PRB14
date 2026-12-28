@@ -17,17 +17,50 @@ import { BotanicalWaves } from "@/components/shared/BotanicalWaves";
 import { GreenBasketLogoMark } from "@/components/shared/Illustrations";
 import { Reveal, RevealText } from "@/components/shared/MotionPrimitives";
 import { useAuth } from "@/context/AuthContext";
+import { apiFetch } from "@/lib/api";
+import { toast } from "sonner";
 
 export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
   const { stores } = useAuth();
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+  const [alreadySub, setAlreadySub] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
+    const trimmed = email.trim().toLowerCase();
+    if (!trimmed || submitting) return;
+
+    setSubmitting(true);
+    try {
+      const res = await apiFetch<{
+        success?: boolean;
+        alreadySubscribed?: boolean;
+        message?: string;
+      }>("/api/subscribers", {
+        method: "POST",
+        skipAuth: true,
+        body: JSON.stringify({ email: trimmed }),
+      });
+
+      if (!res.ok) {
+        toast.error(res.data.message || "Could not subscribe right now. Please try again.");
+        return;
+      }
+
+      setAlreadySub(Boolean(res.data.alreadySubscribed));
       setSubscribed(true);
       setEmail("");
+      toast.success(
+        res.data.alreadySubscribed
+          ? "You are already subscribed!"
+          : "Subscribed to Harvest Dispatch!"
+      );
+    } catch {
+      toast.error("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -74,7 +107,9 @@ export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
                     <CheckCircle2 className="w-6 h-6 text-lime shrink-0" />
                     <div>
                       <div className="text-xs font-semibold">
-                        Subscribed to Harvest Dispatch
+                        {alreadySub
+                          ? "Already Subscribed to Harvest Dispatch"
+                          : "Subscribed to Harvest Dispatch"}
                       </div>
                       <div className="text-[11px] text-white/70">
                         Seasonal market notes will arrive every Thursday morning.
@@ -97,10 +132,11 @@ export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
                       />
                       <button
                         type="submit"
-                        className="group relative h-full rounded-full p-1 shrink-0 cursor-pointer active:scale-95 transition-transform"
+                        disabled={submitting}
+                        className="group relative h-full rounded-full p-1 shrink-0 cursor-pointer active:scale-95 transition-transform disabled:opacity-60"
                       >
                         <div className="relative h-full bg-white text-hero-pale-ink px-6 sm:px-7 rounded-full flex items-center justify-center gap-2 text-xs font-semibold tracking-wide hover:bg-lime transition-colors">
-                          <span>Subscribe</span>
+                          <span>{submitting ? "Saving..." : "Subscribe"}</span>
                           <ArrowUpRight
                             size={14}
                             className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
