@@ -559,7 +559,10 @@ function ShopCatalogInner({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 lg:sticky lg:top-24">
+        <aside
+          data-lenis-prevent
+          className="hidden lg:block lg:col-span-3 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar lg:pb-6"
+        >
           {renderFilterSidebar()}
         </aside>
 
