@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ImagePlus, Plus } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { CustomSelect } from "@/components/shared/CustomSelect";
 import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { uploadImageToImgBB } from "@/lib/imgbb";
@@ -121,17 +122,13 @@ export default function ManagerAddProductPage() {
               <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Grocery Category
               </label>
-              <select
+              <CustomSelect
                 value={category}
-                onChange={(e) => setCategory(e.target.value as GroceryCategory)}
-                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
-              >
-                {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setCategory(val as GroceryCategory)}
+                ariaLabel="Grocery category"
+                variant="field"
+                options={CATEGORIES.map((cat) => ({ value: cat, label: cat }))}
+              />
             </div>
           </div>
 

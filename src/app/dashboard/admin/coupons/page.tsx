@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { toast } from "sonner";
 import { Plus, Tag } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { CustomSelect } from "@/components/shared/CustomSelect";
 import { useStoreData } from "@/context/StoreDataContext";
 import { formatCurrency } from "@/lib/utils";
 
@@ -67,16 +68,16 @@ export default function AdminCouponsPage() {
               <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">
                 Type
               </label>
-              <select
+              <CustomSelect
                 value={discountType}
-                onChange={(e) =>
-                  setDiscountType(e.target.value as "percent" | "flat")
-                }
-                className="w-full rounded-2xl bg-bg px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-lime/35"
-              >
-                <option value="percent">Percentage (%)</option>
-                <option value="flat">Flat Amount (৳)</option>
-              </select>
+                onChange={(val) => setDiscountType(val as "percent" | "flat")}
+                ariaLabel="Discount type"
+                variant="field"
+                options={[
+                  { value: "percent", label: "Percentage (%)" },
+                  { value: "flat", label: "Flat Amount (৳)" },
+                ]}
+              />
             </div>
             <div>
               <label className="text-xs font-bold uppercase tracking-[0.14em] text-mute block mb-2">

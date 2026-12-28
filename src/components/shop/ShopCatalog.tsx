@@ -22,6 +22,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { CustomSelect } from "@/components/shared/CustomSelect";
 import {
   MOTION_EASE,
   PRESS_TAP,
@@ -308,22 +309,23 @@ function ShopCatalogInner({
         <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-mute block mb-2 px-2">
           Partner Grocers
         </span>
-        <select
+        <CustomSelect
           value={selectedStore}
-          onChange={(e) => {
-            setSelectedStore(e.target.value);
+          onChange={(val) => {
+            setSelectedStore(val);
             setCurrentPage(1);
           }}
-          aria-label="Filter by partner store"
-          className="w-full rounded-xl bg-bg px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-lime/35 cursor-pointer"
-        >
-          <option value="All">All Partner Stores</option>
-          {stores.map((store) => (
-            <option key={store.id} value={store.id}>
-              {store.name}
-            </option>
-          ))}
-        </select>
+          ariaLabel="Filter by partner store"
+          variant="field"
+          className="w-full"
+          options={[
+            { value: "All", label: "All Partner Stores" },
+            ...stores.map((store) => ({
+              value: store.id,
+              label: store.name,
+            })),
+          ]}
+        />
       </div>
 
       {/* Dietary & Stock Quick Filter */}

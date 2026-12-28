@@ -7,6 +7,7 @@ import { useLenis } from "lenis/react";
 import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
 import { useStoreData } from "@/context/StoreDataContext";
 import { ProductCard } from "@/components/shared/ProductCard";
+import { CustomSelect } from "@/components/shared/CustomSelect";
 import {
   MOTION_EASE,
   PRESS_TAP,
@@ -161,17 +162,19 @@ export function MarketCatalogueSection() {
               )}
             </div>
 
-            <select
+            <CustomSelect
               value={sortBy}
-              onChange={(e) => handleSortChange(e.target.value as SortOption)}
-              aria-label="Sort products"
-              className="rounded-full bg-card px-4 py-2.5 text-xs font-medium text-ink focus:outline-none focus:ring-2 focus:ring-green/25 cursor-pointer"
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
-            </select>
+              onChange={(val) => handleSortChange(val as SortOption)}
+              ariaLabel="Sort products"
+              variant="pill"
+              align="right"
+              options={[
+                { value: "featured", label: "Sort: Featured" },
+                { value: "price-asc", label: "Price: Low to High" },
+                { value: "price-desc", label: "Price: High to Low" },
+                { value: "rating", label: "Top Rated" },
+              ]}
+            />
           </div>
         </Reveal>
       </div>

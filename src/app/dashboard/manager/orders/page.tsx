@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { CustomSelect } from "@/components/shared/CustomSelect";
 import { useAuth } from "@/context/AuthContext";
 import { useStoreData } from "@/context/StoreDataContext";
 import { formatCurrency } from "@/lib/utils";
@@ -132,20 +133,19 @@ export default function ManagerOrdersPage() {
                       </button>
                     )}
 
-                    <select
+                    <CustomSelect
                       value={order.orderStatus}
-                      onChange={(e) =>
-                        handleStatusChange(order.id, e.target.value as OrderStatus)
+                      onChange={(val) =>
+                        handleStatusChange(order.id, val as OrderStatus)
                       }
-                      aria-label={`Order status for ${order.orderNumber}`}
-                      className="rounded-full bg-bg px-4 py-2.5 text-xs font-semibold text-ink focus:outline-none cursor-pointer"
-                    >
-                      {ORDER_STATUSES.map((status) => (
-                        <option key={status} value={status}>
-                          {status}
-                        </option>
-                      ))}
-                    </select>
+                      ariaLabel={`Order status for ${order.orderNumber}`}
+                      variant="pill"
+                      align="right"
+                      options={ORDER_STATUSES.map((status) => ({
+                        value: status,
+                        label: status,
+                      }))}
+                    />
                   </div>
                 </div>
 
