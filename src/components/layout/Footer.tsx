@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { BotanicalWaves } from "@/components/shared/BotanicalWaves";
 import { GreenBasketLogoMark } from "@/components/shared/Illustrations";
+import { Reveal, RevealText } from "@/components/shared/MotionPrimitives";
 import { useAuth } from "@/context/AuthContext";
 
 export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
@@ -57,12 +58,14 @@ export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
                 <span className="text-[11px] font-medium tracking-[0.22em] uppercase text-lime mb-3 block">
                   Weekly Harvest Dispatch
                 </span>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-white mb-3.5 leading-tight">
-                  Join The GreenBasket Pantry Circle
-                </h3>
-                <p className="text-xs sm:text-sm text-white/70 max-w-xl leading-relaxed">
-                  Receive early seasonal produce drops, weekly meal-prep bundles, and zero-delivery-fee invitations from neighborhood partner grocers.
-                </p>
+                <RevealText
+                  as="h3"
+                  text="Join The GreenBasket Pantry Circle"
+                  className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-white mb-3.5 leading-tight"
+                  paragraph="Receive early seasonal produce drops, weekly meal-prep bundles, and zero-delivery-fee invitations from neighborhood partner grocers."
+                  paragraphClassName="text-xs sm:text-sm text-white/75 max-w-xl leading-relaxed"
+                  exitOnScroll={false}
+                />
               </div>
 
               <div className="lg:col-span-5">
@@ -111,6 +114,7 @@ export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
             </div>
 
             {/* Four Trust Pillars Inside Banner */}
+            <Reveal delay={0.12} exitOnScroll={false}>
             <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 p-4 sm:p-5 mt-10 rounded-2xl bg-green-dark/65 backdrop-blur-sm">
               <div className="flex items-center gap-3">
                 <Leaf className="w-5 h-5 text-lime shrink-0" />
@@ -157,6 +161,7 @@ export function Footer({ onDarkBase = false }: { onDarkBase?: boolean }) {
                 </div>
               </div>
             </div>
+            </Reveal>
           </div>
         </div>
       </div>

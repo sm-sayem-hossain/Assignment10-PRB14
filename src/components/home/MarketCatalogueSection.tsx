@@ -122,12 +122,13 @@ export function MarketCatalogueSection() {
     <section
       id="market-catalogue"
       ref={sectionRef}
-      className="w-full max-w-[1320px] mx-auto px-5 md:px-12 py-12 sm:py-16 scroll-mt-24"
+      className="w-full bg-catalogue-gradient py-12 sm:py-16 scroll-mt-24"
     >
+      <div className="w-full max-w-[1320px] mx-auto px-5 md:px-10">
       {/* Editorial Notched Banner with --banner-gradient & 40px image parallax */}
       <div className="mb-10 sm:mb-12">
-        <div className="relative rounded-[2.25rem] bg-banner-gradient p-1.5 sm:p-2">
-          <div className="relative w-full h-[260px] sm:h-[320px] rounded-[1.85rem] overflow-hidden bg-green-dark">
+        <div className="relative rounded-[28px] bg-banner-gradient p-2 sm:p-3 shadow-[0_18px_45px_-26px_rgba(15,84,52,0.25)]">
+          <div className="relative w-full h-[260px] sm:h-[320px] rounded-[22px] overflow-hidden bg-green-dark">
             <ParallaxFrame distance={40} className="absolute inset-0">
               <Image
                 src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&auto=format&fit=crop&q=85"
@@ -143,13 +144,13 @@ export function MarketCatalogueSection() {
               <RevealText
                 as="h3"
                 text="Browse the full market"
-                className="text-2xl sm:text-3xl font-medium tracking-tight mb-2 text-white"
+                className="text-2xl sm:text-3xl font-semibold tracking-tight mb-2 text-white"
                 paragraph={
                   products.length > 0
                     ? `${products.length} fresh items across ${activeStoreCount} active partner stores — filter by aisle and shop page by page.`
                     : "Filter by aisle, search across partner stores, and shop fresh groceries page by page."
                 }
-                paragraphClassName="text-xs sm:text-sm text-white/85 font-light leading-relaxed"
+                paragraphClassName="text-xs sm:text-sm text-white/88 font-normal leading-relaxed"
                 exitOnScroll={false}
               />
             </div>
@@ -389,6 +390,7 @@ export function MarketCatalogueSection() {
           <span>Open Full Shop</span>
           <ArrowRight size={13} />
         </Link>
+      </div>
       </div>
     </section>
   );

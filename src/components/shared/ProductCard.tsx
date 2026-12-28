@@ -42,10 +42,10 @@ export function ProductCard({
     <motion.article
       whileHover={prefersReduced ? undefined : { y: -5 }}
       transition={{ duration: 0.28, ease: MOTION_EASE }}
-      className={`group flex flex-col justify-between h-full transition-colors duration-300 ${
+      className={`group flex flex-col justify-between h-full transition-all duration-300 ${
         isDark
-          ? "rounded-[1.6rem] p-3 bg-green hover:bg-green-dark text-white"
-          : "bg-transparent text-ink"
+          ? "rounded-[24px] p-3 bg-green hover:bg-green-dark text-white"
+          : "rounded-[24px] p-3 bg-card text-ink shadow-[0_10px_30px_-20px_rgba(16,35,26,0.22)] hover:shadow-[0_18px_40px_-20px_rgba(16,35,26,0.28)]"
       }`}
     >
       {/* Frameless Edge-to-Edge Image with subtle category tint backdrop */}
