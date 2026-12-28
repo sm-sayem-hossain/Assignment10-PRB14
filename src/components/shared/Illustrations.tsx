@@ -7,8 +7,9 @@ export function GreenBasketLogoMark({
   className?: string;
   dark?: boolean;
 }) {
-  const stroke = dark ? "#FFFFFF" : "#0D110D";
-  const leaf = dark ? "#8DA889" : "#132A17";
+  const primary = dark ? "#F9FAF4" : "#1C2F1C";
+  const cutout = dark ? "#1C2F1C" : "#F9FAF4";
+  const accent = "#C9DC73";
 
   return (
     <svg
@@ -18,30 +19,30 @@ export function GreenBasketLogoMark({
       className={className}
       aria-hidden="true"
     >
-      <rect
-        width="36"
-        height="36"
-        rx="10"
-        fill={dark ? "#1F2821" : "#132A17"}
-      />
+      {/* Bold sweeping basket arch transforming into a sprouting leaf */}
       <path
-        d="M11 16.5H25L23.2 25.2C22.95 26.35 21.95 27.15 20.78 27.15H15.22C14.05 27.15 13.05 26.35 12.8 25.2L11 16.5Z"
-        stroke={dark ? "#FFFFFF" : "#FFFFFF"}
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14.5 16.5C14.5 12.8 16.4 10.5 18 10.5C19.6 10.5 21.5 12.8 21.5 16.5"
-        stroke="#FFFFFF"
-        strokeWidth="1.75"
+        d="M11 16.5C11 11.2 14.5 8.5 19 9.5"
+        stroke={primary}
+        strokeWidth="3.4"
         strokeLinecap="round"
       />
+      {/* Signature fresh leaf accent growing directly off the handle apex */}
       <path
-        d="M18 13.2C20.2 11.2 22.8 10.9 24.4 12.2C23.9 14.3 21.6 15.6 18.6 15.1"
-        fill={leaf === "#132A17" ? "#A5BDA2" : leaf}
-        opacity="0.95"
+        d="M18 11.8C19.2 6.6 24.4 4 29.8 5.4C28.8 10.8 24.2 14 18.6 12.6L18 11.8Z"
+        fill={accent}
       />
-      <circle cx="18" cy="21.5" r="1.2" fill={stroke === "#FFFFFF" ? "#FFFFFF" : "#FFFFFF"} opacity="0.85" />
+      {/* Bold minimal basket bowl (transparent background) */}
+      <path
+        d="M4.5 16.5H31.5L28.6 27.2C27.9 29.8 25.5 31.5 22.8 31.5H13.2C10.5 31.5 8.1 29.8 7.4 27.2L4.5 16.5Z"
+        fill={primary}
+      />
+      {/* Subtle geometric smile/curve cutout for modern warmth */}
+      <path
+        d="M13 22.8C15.5 25.1 20.5 25.1 23 22.8"
+        stroke={cutout}
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
