@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  ArrowRight,
   ArrowUpRight,
-  Send,
+  CornerUpLeft,
   ShoppingBag,
-  Sparkles,
   X,
 } from "lucide-react";
 import { useStoreData } from "@/context/StoreDataContext";
@@ -21,6 +21,11 @@ interface ChatMessage {
   role: "assistant" | "user";
   text: string;
   suggestions?: GroceryProduct[];
+  replyTo?: {
+    id: string;
+    author: "You" | "GreenBasket AI";
+    text: string;
+  };
 }
 
 const API_BASE = (
@@ -31,10 +36,10 @@ let assistantMsgCounter = 1;
 const nextMsgId = (prefix: string) => `${prefix}-${assistantMsgCounter++}`;
 
 const QUICK_PROMPTS = [
-  "Build a weekly healthy shopping list",
-  "Suggest fresh dinner meal groceries",
-  "Alternative for out-of-stock broccoli",
-  "Explain product units and weights",
+  "Weekly healthy shopping list",
+  "Dinner meal ingredients",
+  "Cooking oil comparison",
+  "Milk options in stock",
 ];
 
 export function AIAssistant() {
@@ -49,62 +54,99 @@ export function AIAssistant() {
     {
       id: "welcome",
       role: "assistant",
-      text: "Hello. I am the GreenBasket Grocery Assistant. Ask me for weekly pantry lists, meal-based ingredients, unit guides, or in-stock alternatives.",
+      text: "Hello. I am the GreenBasket Grocery Assistant. Ask me for weekly pantry lists, meal ingredients, brand comparisons, or in-stock alternatives.",
     },
   ]);
 
+  // Telegram-style Reply state
+  const [replyTarget, setReplyTarget] = useState<ChatMessage | null>(null);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [contextMenu, setContextMenu] = useState<{
+    x: number;
+    y: number;
+    msg: ChatMessage;
+  } | null>(null);
+
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const ctxMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const closeCtx = (e: MouseEvent) => {
+      if (ctxMenuRef.current && !ctxMenuRef.current.contains(e.target as Node)) {
+        setContextMenu(null);
+      }
+    };
+    const closeEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setContextMenu(null);
+        if (replyTarget) {
+          setReplyTarget(null);
+        } else {
+          setOpen(false);
+        }
+      }
+    };
+    if (contextMenu) document.addEventListener("click", closeCtx);
+    document.addEventListener("keydown", closeEsc);
+    return () => {
+      document.removeEventListener("click", closeCtx);
+      document.removeEventListener("keydown", closeEsc);
+    };
+  }, [contextMenu, replyTarget]);
+
+  const scrollToBottom = () => {
+    setTimeout(() => {
+      scrollRef.current?.scrollTo({
+        top: scrollRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }, 60);
+  };
+
+  const scrollToMessage = (id: string) => {
+    const el = document.getElementById(`gb-chat-msg-${id}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    setHighlightedId(id);
+    setTimeout(() => setHighlightedId(null), 1500);
+  };
+
+  const handleContextMenu = (e: React.MouseEvent, msg: ChatMessage) => {
+    e.preventDefault();
+    const menuWidth = 156;
+    const menuHeight = 52;
+    const x =
+      e.clientX + menuWidth > window.innerWidth
+        ? window.innerWidth - menuWidth - 10
+        : e.clientX;
+    const y =
+      e.clientY + menuHeight > window.innerHeight
+        ? window.innerHeight - menuHeight - 10
+        : e.clientY;
+    setContextMenu({ x, y, msg });
+  };
+
+  const handleStartReply = (msg: ChatMessage) => {
+    setReplyTarget(msg);
+    setContextMenu(null);
+    inputRef.current?.focus();
+  };
 
   const buildSmartReply = (prompt: string): { text: string; suggestions: GroceryProduct[] } => {
     const q = prompt.toLowerCase();
     const inStock = products.filter((p) => p.stock > 0);
-
-    if (q.includes("broccoli") || q.includes("alternative") || q.includes("unavailable")) {
-      const greens = inStock.filter(
-        (p) =>
-          p.category === "Fresh Produce" &&
-          !p.name.toLowerCase().includes("broccoli")
-      );
-      return {
-        text: "Young Tender Broccoli Crowns are temporarily out of stock. For similar crisp greens and iron-rich texture, I recommend Baby Spinach & Kale Medley or Heirloom Vine Tomatoes from GreenValley Harvest.",
-        suggestions: greens.slice(0, 3),
-      };
-    }
-
-    if (q.includes("unit") || q.includes("weight") || q.includes("quantity")) {
-      return {
-        text: "Here is a quick unit guide across GreenBasket stores: Produce packs like 250g Baby Spinach serve 2–3 salads, 500g Avocados contain 3 medium fruits, 1 Litre Milk covers 4 glasses, and 12 pcs Egg cartons suit a 1-week family breakfast.",
-        suggestions: inStock.slice(0, 2),
-      };
-    }
-
-    if (q.includes("meal") || q.includes("dinner") || q.includes("breakfast") || q.includes("cook")) {
-      const mealItems = inStock.filter(
-        (p) =>
-          p.name.includes("Salmon") ||
-          p.name.includes("Olive Oil") ||
-          p.name.includes("Spinach") ||
-          p.name.includes("Tomatoes")
-      );
-      return {
-        text: "For a balanced pan-seared dinner, pair Wild Atlantic Salmon Fillet with First-Press Extra Virgin Olive Oil, Heirloom Vine Tomatoes, and tender leafy greens.",
-        suggestions: mealItems.slice(0, 3),
-      };
-    }
-
-    if (q.includes("week") || q.includes("list") || q.includes("essential") || q.includes("staple")) {
-      const weekly = [
-        inStock.find((p) => p.category === "Fresh Produce"),
-        inStock.find((p) => p.category === "Dairy & Eggs"),
-        inStock.find((p) => p.category === "Bakery & Grains"),
-        inStock.find((p) => p.category === "Pantry Essentials"),
-      ].filter((x): x is GroceryProduct => Boolean(x));
-
-      return {
-        text: "Here is a curated weekly essentials basket covering fresh produce, pasture dairy, daily grains, and pantry cooking staples:",
-        suggestions: weekly.slice(0, 3),
-      };
-    }
 
     const keywordMatches = inStock.filter((p) =>
       `${p.name} ${p.category} ${p.description} ${p.storeName}`
@@ -121,7 +163,7 @@ export function AIAssistant() {
     }
 
     return {
-      text: "Based on today's fresh stock, here are three top-rated grocery picks available for 45-minute delivery:",
+      text: "Based on today's live stock, here are three fresh picks ready for delivery:",
       suggestions: inStock.slice(0, 3),
     };
   };
@@ -134,14 +176,29 @@ export function AIAssistant() {
       id: nextMsgId("u"),
       role: "user",
       text: query,
+      ...(replyTarget
+        ? {
+            replyTo: {
+              id: replyTarget.id,
+              author: replyTarget.role === "user" ? "You" : "GreenBasket AI",
+              text: replyTarget.text,
+            },
+          }
+        : {}),
     };
+
+    const contextualMessage = replyTarget
+      ? `[Replying to "${replyTarget.text.slice(0, 140)}"] ${query}`
+      : query;
 
     setMessages((prev) => [...prev, userMsg]);
     if (!rawPrompt) setInput("");
+    setReplyTarget(null);
     setLoading(true);
+    scrollToBottom();
 
     try {
-      const historyPayload = messages.slice(-6).map((m) => ({
+      const historyPayload = messages.slice(-8).map((m) => ({
         role: m.role,
         text: m.text,
       }));
@@ -149,7 +206,7 @@ export function AIAssistant() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: query,
+          message: contextualMessage,
           history: historyPayload,
         }),
       });
@@ -192,182 +249,264 @@ export function AIAssistant() {
       ]);
     } finally {
       setLoading(false);
-      setTimeout(() => {
-        scrollRef.current?.scrollTo({
-          top: scrollRef.current.scrollHeight,
-          behavior: "smooth",
-        });
-      }, 60);
+      scrollToBottom();
     }
   };
 
   return (
     <>
-      {/* Floating Launcher */}
+      {/* Minimal Floating Pill Launcher with Live Pulsing Dot (Cybo4 style) */}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(true)}
         aria-label="Open AI Grocery Assistant"
-        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 inline-flex items-center gap-2.5 bg-[#132A17] hover:bg-[#132A17] text-[#FFFFFF] px-4 py-3.5 rounded-full shadow-[0_18px_40px_-10px_rgba(20,25,21,0.45)] transition-colors cursor-pointer"
+        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 inline-flex items-center gap-2.5 bg-[#142414]/92 backdrop-blur-md hover:bg-[#1C2F1C] text-[#F9FAF4] px-5 py-3 rounded-full shadow-[0_14px_34px_-10px_rgba(20,36,20,0.5)] transition-colors cursor-pointer"
       >
-        <Sparkles size={16} className="text-[#A5BDA2]" />
-        <span className="text-xs font-bold tracking-wide hidden sm:inline">
-          Grocery Assistant
-        </span>
+        <span className="text-xs font-semibold tracking-wide">Chat</span>
+        <span className="w-2 h-2 rounded-full bg-[#C9DC73] animate-gentle-pulse" />
       </button>
 
-      {/* Assistant Drawer */}
+      {/* Dim Backdrop Overlay */}
       <AnimatePresence>
         {open && (
-          <motion.aside
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-24 md:bottom-24 right-4 md:right-7 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[75vh] rounded-[2rem] bg-[#FFFFFF] shadow-[0_32px_80px_-20px_rgba(20,25,21,0.35)] flex flex-col overflow-hidden"
-          >
-            {/* Header */}
-            <div className="bg-[#132A17] text-[#FFFFFF] px-5 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#132A17] flex items-center justify-center">
-                  <Sparkles size={15} className="text-[#A5BDA2]" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold tracking-tight">
-                    GreenBasket Assistant
-                  </p>
-                  <p className="text-[10px] text-[#9FB0A1]">
-                    {activeModelLabel}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close assistant"
-                className="w-8 h-8 rounded-full bg-[#273B29] flex items-center justify-center text-[#D2DED3] hover:text-[#FFFFFF] cursor-pointer"
-              >
-                <X size={14} />
-              </button>
-            </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={() => {
+              setOpen(false);
+              setContextMenu(null);
+            }}
+            className="fixed inset-0 bg-black/30 z-[1998]"
+          />
+        )}
+      </AnimatePresence>
 
-            {/* Messages */}
-            <div
-              ref={scrollRef}
-              className="flex-1 overflow-y-auto px-4 py-4 space-y-4 no-scrollbar"
-            >
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex flex-col ${
-                    msg.role === "user" ? "items-end" : "items-start"
+      {/* Full-Height Right Sliding Chat Sidebar (Exact Cybo4 Architecture) */}
+      <aside
+        aria-label="GreenBasket AI Chat Sidebar"
+        className={`fixed top-0 right-0 z-[1999] w-full sm:w-[390px] h-[100dvh] flex flex-col p-4 box-border bg-transparent transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+          open ? "translate-x-0" : "translate-x-full pointer-events-none"
+        }`}
+      >
+        {/* Detached Pill Header */}
+        <div className="flex items-center justify-between px-6 py-4 rounded-full bg-[#142414]/92 backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.24)] mb-3">
+          <div className="flex flex-col min-w-0">
+            <div className="flex items-center gap-2.5 text-[#F9FAF4] text-base font-semibold tracking-tight leading-none">
+              <span>GreenBasket</span>
+              <span className="w-2 h-2 rounded-full bg-[#C9DC73] animate-gentle-pulse shrink-0" />
+            </div>
+            <span className="text-[10px] text-[#B9C7BA] mt-1 truncate">
+              {activeModelLabel}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setContextMenu(null);
+            }}
+            aria-label="Close chat"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#F9FAF4]/65 hover:text-[#F9FAF4] transition-colors cursor-pointer"
+          >
+            <X size={20} strokeWidth={1.8} />
+          </button>
+        </div>
+
+        {/* Frosted Glass Messages Container (rounded top corners) */}
+        <div
+          ref={scrollRef}
+          className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-3.5 bg-[#142414]/82 backdrop-blur-2xl rounded-t-[24px] no-scrollbar"
+        >
+          {messages.map((msg) => {
+            const isUser = msg.role === "user";
+            const isHighlighted = highlightedId === msg.id;
+
+            return (
+              <div
+                key={msg.id}
+                id={`gb-chat-msg-${msg.id}`}
+                onContextMenu={(e) => handleContextMenu(e, msg)}
+                className={`flex flex-col gap-2 ${
+                  isUser ? "items-end" : "items-start"
+                }`}
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
+                  className={`max-w-[87%] px-4 py-3 text-[13.5px] leading-[1.55] shadow-[0_2px_6px_rgba(0,0,0,0.12)] transition-colors duration-300 ${
+                    isHighlighted
+                      ? "bg-[#F9FAF4]/30 text-[#FFFFFF]"
+                      : isUser
+                      ? "bg-[#C9DC73]/24 text-[#F9FAF4] rounded-[18px_18px_4px_18px]"
+                      : "bg-[#FFFFFF]/8 text-[#F9FAF4]/95 rounded-[4px_18px_18px_18px]"
                   }`}
                 >
-                  <div
-                    className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
-                      msg.role === "user"
-                        ? "bg-[#132A17] text-[#FFFFFF]"
-                        : "bg-[#FFFFFF] text-[#0D110D]"
-                    }`}
-                  >
-                    {msg.text}
-                  </div>
-
-                  {msg.suggestions && msg.suggestions.length > 0 && (
-                    <div className="w-full space-y-2 mt-2.5">
-                      {msg.suggestions.map((item) => (
-                        <div
-                          key={item.id}
-                          className="rounded-2xl bg-[#FFFFFF] p-2.5 flex items-center justify-between gap-2.5"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#F2F3EF] shrink-0">
-                              <Image
-                                src={item.image}
-                                alt={item.name}
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <Link
-                                href={`/shop/${item.id}`}
-                                onClick={() => setOpen(false)}
-                                className="text-xs font-bold text-[#0D110D] hover:text-[#132A17] line-clamp-1 flex items-center gap-1"
-                              >
-                                <span className="truncate">{item.name}</span>
-                                <ArrowUpRight size={11} className="shrink-0" />
-                              </Link>
-                              <p className="text-[10px] text-[#646B64]">
-                                {item.unit} ·{" "}
-                                {formatCurrency(item.discountPrice ?? item.price)}
-                              </p>
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => addToCart(item, 1)}
-                            aria-label={`Add ${item.name} to basket`}
-                            className="w-8 h-8 rounded-xl bg-[#0D110D] hover:bg-[#132A17] text-[#FFFFFF] flex items-center justify-center shrink-0 cursor-pointer"
-                          >
-                            <ShoppingBag size={13} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
+                  {msg.replyTo && (
+                    <button
+                      type="button"
+                      onClick={() => scrollToMessage(msg.replyTo!.id)}
+                      className="w-full text-left border-l-[3px] border-[#C9DC73]/75 bg-black/20 hover:bg-black/30 rounded-r-md px-2.5 py-1.5 mb-2 text-[11.5px] transition-colors cursor-pointer"
+                    >
+                      <div className="font-semibold text-[#C9DC73] mb-0.5">
+                        {msg.replyTo.author}
+                      </div>
+                      <div className="text-[#F9FAF4]/75 truncate max-w-[215px]">
+                        {msg.replyTo.text}
+                      </div>
+                    </button>
                   )}
-                </div>
-              ))}
 
-              {loading && (
-                <div className="bg-[#FFFFFF] rounded-2xl px-4 py-3 inline-flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#132A17] animate-bounce" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#132A17] animate-bounce [animation-delay:0.15s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#132A17] animate-bounce [animation-delay:0.3s]" />
-                </div>
-              )}
+                  <span className="whitespace-pre-wrap break-words">{msg.text}</span>
+                </motion.div>
+
+                {/* Live Product Suggestion Cards */}
+                {msg.suggestions && msg.suggestions.length > 0 && (
+                  <div className="w-[92%] space-y-2">
+                    {msg.suggestions.map((item) => (
+                      <div
+                        key={item.id}
+                        className="rounded-2xl bg-[#FFFFFF]/10 hover:bg-[#FFFFFF]/14 transition-colors p-2.5 flex items-center justify-between gap-2.5"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#1C2F1C] shrink-0">
+                            <Image
+                              src={item.image}
+                              alt={item.name}
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <Link
+                              href={`/shop/${item.id}`}
+                              onClick={() => setOpen(false)}
+                              className="text-xs font-semibold text-[#F9FAF4] hover:text-[#C9DC73] line-clamp-1 flex items-center gap-1 transition-colors"
+                            >
+                              <span className="truncate">{item.name}</span>
+                              <ArrowUpRight size={11} className="shrink-0" />
+                            </Link>
+                            <p className="text-[10.5px] text-[#B9C7BA] font-mono-tabular">
+                              {item.unit} · {formatCurrency(item.discountPrice ?? item.price)}
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => addToCart(item, 1)}
+                          aria-label={`Add ${item.name} to basket`}
+                          className="w-8 h-8 rounded-full bg-[#C9DC73] hover:bg-[#F9FAF4] text-[#142414] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                        >
+                          <ShoppingBag size={13} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {loading && (
+            <div className="self-start flex gap-1.5 px-4 py-3.5 bg-[#FFFFFF]/10 rounded-[18px_18px_18px_4px]">
+              <span className="w-[7px] h-[7px] rounded-full bg-[#F9FAF4]/50 animate-bounce" />
+              <span className="w-[7px] h-[7px] rounded-full bg-[#F9FAF4]/50 animate-bounce [animation-delay:0.16s]" />
+              <span className="w-[7px] h-[7px] rounded-full bg-[#F9FAF4]/50 animate-bounce [animation-delay:0.32s]" />
             </div>
+          )}
+        </div>
 
-            {/* Quick Prompts */}
-            <div className="px-4 pb-2 flex gap-1.5 overflow-x-auto no-scrollbar">
-              {QUICK_PROMPTS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => handleSend(prompt)}
-                  className="shrink-0 px-3 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#F2F3EF] text-[10px] font-semibold text-[#3F463F] transition-colors cursor-pointer"
-                >
-                  {prompt}
-                </button>
-              ))}
+        {/* Telegram-Style Quote Reply Bar */}
+        <div
+          className={`bg-[#142414]/94 backdrop-blur-xl border-l-[3px] border-[#C9DC73] px-4 flex items-center justify-between overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+            replyTarget ? "max-h-20 opacity-100 py-2.5" : "max-h-0 opacity-0 py-0"
+          }`}
+        >
+          <div className="min-w-0 pr-3">
+            <div className="text-[11px] font-semibold text-[#C9DC73]">
+              Reply to {replyTarget?.role === "user" ? "You" : "GreenBasket AI"}
             </div>
+            <div className="text-xs text-[#F9FAF4]/75 truncate max-w-[260px]">
+              {replyTarget?.text}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setReplyTarget(null)}
+            aria-label="Cancel reply"
+            className="text-[#F9FAF4]/60 hover:text-[#F9FAF4] cursor-pointer shrink-0"
+          >
+            <X size={16} />
+          </button>
+        </div>
 
-            {/* Input */}
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSend();
-              }}
-              className="p-3 bg-[#FFFFFF] flex items-center gap-2"
+        {/* Quick Prompts Row */}
+        <div className="bg-[#142414]/86 backdrop-blur-2xl px-4 pt-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
+          {QUICK_PROMPTS.map((prompt) => (
+            <button
+              key={prompt}
+              type="button"
+              onClick={() => void handleSend(prompt)}
+              className="shrink-0 px-3 py-1.5 rounded-full bg-[#FFFFFF]/8 hover:bg-[#FFFFFF]/16 text-[10.5px] font-medium text-[#DCE5DA] transition-colors cursor-pointer"
             >
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask for meal groceries or alternatives..."
-                className="flex-1 rounded-full bg-[#FFFFFF] px-4 py-2.5 text-xs text-[#0D110D] placeholder:text-[#7A817A] focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={!input.trim() || loading}
-                aria-label="Send message"
-                className="w-9 h-9 rounded-full bg-[#132A17] hover:bg-[#0D110D] disabled:opacity-45 text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <Send size={14} />
-              </button>
-            </form>
-          </motion.aside>
+              {prompt}
+            </button>
+          ))}
+        </div>
+
+        {/* Bottom Input Wrap (rounded bottom corners) */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void handleSend();
+          }}
+          className="px-4 pt-3.5 pb-5 flex items-center gap-2.5 bg-[#142414]/88 backdrop-blur-2xl rounded-b-[24px]"
+        >
+          <input
+            ref={inputRef}
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask anything about groceries..."
+            className="flex-1 rounded-full bg-[#FFFFFF]/7 focus:bg-[#FFFFFF]/12 px-5 py-2.5 text-[13.5px] text-[#F9FAF4] placeholder:text-[#F9FAF4]/35 focus:outline-none focus:ring-2 focus:ring-[#C9DC73]/30 transition-all"
+          />
+          <button
+            type="submit"
+            disabled={!input.trim() || loading}
+            aria-label="Send message"
+            className="w-[42px] h-[42px] rounded-full bg-[#FFFFFF]/10 hover:bg-[#C9DC73] hover:text-[#142414] disabled:opacity-40 text-[#F9FAF4] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+          >
+            <ArrowRight size={17} />
+          </button>
+        </form>
+      </aside>
+
+      {/* Right-Click Telegram Context Menu */}
+      <AnimatePresence>
+        {contextMenu && (
+          <motion.div
+            ref={ctxMenuRef}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.14 }}
+            style={{ left: contextMenu.x, top: contextMenu.y }}
+            className="fixed z-[2000] min-w-[152px] rounded-xl bg-[#142414]/95 backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.45)] py-1.5"
+          >
+            <button
+              type="button"
+              onClick={() => handleStartReply(contextMenu.msg)}
+              className="w-full px-4 py-2.5 text-left text-xs font-medium text-[#F9FAF4] hover:bg-[#FFFFFF]/10 flex items-center gap-2.5 cursor-pointer transition-colors"
+            >
+              <CornerUpLeft size={14} className="text-[#C9DC73]" />
+              <span>Reply</span>
+            </button>
+          </motion.div>
         )}
       </AnimatePresence>
     </>
