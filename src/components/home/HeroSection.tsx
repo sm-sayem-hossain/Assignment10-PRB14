@@ -65,10 +65,9 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  // Light parallax on hero backdrop image & giant background wordmark
+  // Light parallax on hero backdrop image
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
   const bgParallaxScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.15]);
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, 14]);
 
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -351,17 +350,6 @@ export function HeroSection() {
             </div>
           </motion.div>
         </div>
-
-        {/* Dedicated bottom brand wordmark row — zero overlap with any text or stats */}
-        <motion.div
-          style={prefersReduced ? undefined : { y: wordmarkY }}
-          aria-hidden="true"
-          className="pointer-events-none select-none relative z-0 -mx-6 sm:-mx-10 lg:-mx-14 -mb-8 sm:-mb-12 mt-4 sm:mt-6 flex justify-center overflow-hidden"
-        >
-          <span className="text-[15.5vw] sm:text-[13vw] lg:text-[11.5rem] font-bold tracking-[-0.05em] leading-[0.76] text-hero-pale-ink/[0.10] whitespace-nowrap translate-y-[10%]">
-            GreenBasket
-          </span>
-        </motion.div>
       </div>
     </section>
   );
