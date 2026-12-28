@@ -301,11 +301,11 @@ export function AIAssistant() {
             transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
             className="fixed bottom-[152px] md:bottom-[104px] right-5 md:right-7 z-40 w-[305px] sm:w-[335px] max-w-[calc(100vw-2.5rem)]"
           >
-            <div className="relative rounded-[1.5rem] bg-[#F9FAF4] text-[#0D110D] shadow-[0_24px_60px_-16px_rgba(10,20,10,0.44)] p-5">
+            <div className="relative rounded-[22px] bg-card text-ink border border-border-subtle shadow-[0_24px_60px_-16px_rgba(0,0,0,0.65)] p-5">
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <div className="flex items-center gap-2">
-                  <AssistantAvatarMark className="w-6 h-6 shrink-0" dark={false} />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1C2F1C]">
+                  <AssistantAvatarMark className="w-6 h-6 shrink-0" dark />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-lime">
                     GreenBasket AI
                   </span>
                 </div>
@@ -313,7 +313,7 @@ export function AIAssistant() {
                   type="button"
                   onClick={dismissGreeting}
                   aria-label="Dismiss greeting"
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-[#646B64] hover:text-[#0D110D] hover:bg-[#E9EDE3] transition-colors cursor-pointer"
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-mute hover:text-ink hover:bg-bg transition-colors cursor-pointer"
                 >
                   <X size={14} />
                 </button>
@@ -324,10 +324,10 @@ export function AIAssistant() {
                 onClick={openAssistant}
                 className="text-left block w-full cursor-pointer group space-y-1.5"
               >
-                <p className="text-[15px] font-semibold text-[#0D110D] leading-snug group-hover:text-[#1C2F1C] transition-colors">
+                <p className="text-[15px] font-semibold text-ink leading-snug group-hover:text-lime transition-colors">
                   Looking for something fresh today?
                 </p>
-                <p className="text-xs text-[#646B64] leading-relaxed">
+                <p className="text-xs text-mute leading-relaxed">
                   Ask me for meal ideas, weekly lists, or the best deals in stock right now.
                 </p>
               </button>
@@ -335,24 +335,23 @@ export function AIAssistant() {
               {/* Dialogue tail centered neatly above the launcher */}
               <span
                 aria-hidden="true"
-                className="absolute -bottom-2 right-[23px] w-4 h-4 bg-[#F9FAF4] rotate-45 shadow-[4px_4px_8px_-3px_rgba(10,20,10,0.12)]"
+                className="absolute -bottom-2 right-[23px] w-4 h-4 bg-card border-r border-b border-border-subtle rotate-45"
               />
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Floating Assistant Launcher with Custom Assistant Mark */}
+      {/* Floating Assistant Launcher with Crisp High-Contrast Mark (no live dot) */}
       <motion.button
         type="button"
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.96 }}
+        whileHover={{ scale: 1.07 }}
+        whileTap={{ scale: 0.94 }}
         onClick={openAssistant}
         aria-label="Open AI Grocery Assistant"
-        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 w-[62px] h-[62px] rounded-full bg-[#142414] hover:bg-[#1C2F1C] text-[#F9FAF4] shadow-[0_18px_40px_-10px_rgba(10,20,10,0.58)] flex items-center justify-center transition-colors cursor-pointer"
+        className="fixed bottom-20 md:bottom-7 right-5 md:right-7 z-40 w-[60px] h-[60px] rounded-full bg-green hover:bg-green-dark text-white ring-2 ring-lime/55 shadow-[0_14px_34px_-6px_rgba(20,101,63,0.65)] flex items-center justify-center transition-all cursor-pointer"
       >
-        <AssistantAvatarMark className="w-10 h-10" dark />
-        <span className="absolute bottom-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#C9DC73] ring-2 ring-[#142414] animate-gentle-pulse" />
+        <AssistantAvatarMark className="w-9 h-9" dark />
       </motion.button>
 
       {/* Dim Backdrop Overlay */}

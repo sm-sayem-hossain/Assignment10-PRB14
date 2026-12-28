@@ -54,9 +54,9 @@ export function AssistantAvatarMark({
   className?: string;
   dark?: boolean;
 }) {
-  const body = dark ? "var(--bg)" : "var(--green)";
-  const cut = dark ? "var(--green-dark)" : "var(--bg)";
-  const accent = "var(--lime)";
+  const body = dark ? "#eaf5ee" : "#14653f";
+  const cut = dark ? "#14653f" : "#eaf5ee";
+  const accent = "#b8f26a";
 
   return (
     <svg
